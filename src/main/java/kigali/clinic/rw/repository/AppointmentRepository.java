@@ -1,5 +1,6 @@
 package kigali.clinic.rw.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -73,6 +74,11 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     );
 
     Page<Appointment> findAll(Pageable pageable);
+
+    List<Appointment> findByAppointmentDateBetweenOrderByAppointmentDateAsc(
+            LocalDate start,
+            LocalDate end
+    );
 
 
 }

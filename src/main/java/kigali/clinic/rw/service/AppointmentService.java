@@ -1,5 +1,6 @@
 package kigali.clinic.rw.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -74,6 +75,8 @@ public class AppointmentService {
         return appointmentRepo.findAll(pageable);
     }
 
+
+
     //CRUD
     // CREATE
     public String saveAppointment(Appointment appointment) {
@@ -137,5 +140,16 @@ public class AppointmentService {
         appointmentRepo.deleteById(id);
 
         return "Appointment deleted successfully";
+    }
+
+    public List<Appointment> getAppointmentsBetween(
+            LocalDate start,
+            LocalDate end) {
+
+        return appointmentRepo
+                .findByAppointmentDateBetweenOrderByAppointmentDateAsc(
+                        start,
+                        end
+                );
     }
 }

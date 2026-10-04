@@ -1,5 +1,6 @@
 package kigali.clinic.rw.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -200,6 +201,26 @@ public class AppointmentController {
                 appointmentService.getAppointments(
                         page,
                         size
+                );
+
+        return new ResponseEntity<>(
+                appointments,
+                HttpStatus.OK
+        );
+    }
+
+    @GetMapping("/between")
+    public ResponseEntity<?> getAppointmentsBetween(
+            @RequestParam String start,
+            @RequestParam String end) {
+
+        LocalDate startDate = LocalDate.parse(start);
+        LocalDate endDate = LocalDate.parse(end);
+
+        List<Appointment> appointments =
+                appointmentService.getAppointmentsBetween(
+                        startDate,
+                        endDate
                 );
 
         return new ResponseEntity<>(

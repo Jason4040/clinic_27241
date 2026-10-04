@@ -54,6 +54,13 @@ public class AppointmentService {
                 );
     }
 
+    public List<Appointment> getAppointmentsByStatus(
+            AppointmentStatus status) {
+
+        return appointmentRepo
+                .findByStatusOrderByAppointmentDateAsc(status);
+    }
+
 
     //Pagination Querry
 

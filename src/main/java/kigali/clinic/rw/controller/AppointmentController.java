@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import kigali.clinic.rw.domain.AppointmentStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -168,6 +169,19 @@ public class AppointmentController {
         List<Appointment> appointments =
                 appointmentService
                         .getAppointmentsBySpecialization(name);
+
+        return new ResponseEntity<>(
+                appointments,
+                HttpStatus.OK
+        );
+    }
+
+    @GetMapping("/by-status")
+    public ResponseEntity<?> getAppointmentsByStatus(
+            @RequestParam AppointmentStatus status) {
+
+        List<Appointment> appointments =
+                appointmentService.getAppointmentsByStatus(status);
 
         return new ResponseEntity<>(
                 appointments,

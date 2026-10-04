@@ -27,6 +27,10 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
             UUID doctorId,
             AppointmentStatus status
     );
+
+    List<Appointment> findByStatusOrderByAppointmentDateAsc(
+            AppointmentStatus status
+    );
       //pending appointments whose date has passed returned as Obj
     @Query("""
     SELECT a.patient.firstName,

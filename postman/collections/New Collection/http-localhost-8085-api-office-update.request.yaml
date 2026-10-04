@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8085/api/office/update
+description: ""
+url: http://localhost:8085/api/office/update
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Emergency\",\r
+
+    \    \"officeNumber\": 104\r
+
+    }"
+order: 1790382174262

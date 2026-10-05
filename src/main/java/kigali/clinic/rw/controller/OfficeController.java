@@ -12,7 +12,8 @@ import kigali.clinic.rw.service.OfficeService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/office")
+// both the original singular path and the plural path used in the assignment work
+@RequestMapping({"/api/office", "/api/offices"})
 public class OfficeController {
 
     @Autowired
@@ -113,4 +114,24 @@ public class OfficeController {
                 HttpStatus.OK
         );
     }
+
+    // C3
+    @GetMapping("/busiest")
+    public ResponseEntity<?> getBusiestOffice() {
+
+        List<Object[]> result = officeService.getBusiestOffice();
+
+        if (result.isEmpty()) {
+            return new ResponseEntity<>(
+                    "No appointments yet",
+                    HttpStatus.OK
+            );
+        }
+
+        return new ResponseEntity<>(
+                result.get(0),
+                HttpStatus.OK
+        );
+    }
+
 }

@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import kigali.clinic.rw.domain.Patient;
+import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.PatientRepository;
 import java.util.List;
 import java.util.Optional;
@@ -14,6 +15,9 @@ public class PatientService {
 
     @Autowired
     private PatientRepository patientRepo;
+
+    @Autowired
+    private DoctorRepository doctorRepo;
 
     public String savePatient(Patient patient) {
 
@@ -65,11 +69,23 @@ public class PatientService {
         }
     }
 
+    // A1
     public List<Patient> getPatientsByLastName(String lastName) {
+        return patientRepo.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);
+    }
 
-        return patientRepo
-                .findByLastNameIgnoreCaseOrderByFirstNameAsc(
-                        lastName
-                );
+    // B4: empty Optional means the doctor does not exist
+    public Optional<List<Patient>> getPatientsOfDoctor(UUID doctorId) {
+
+        if (!doctorRepo.existsById(doctorId)) {
+            return Optional.empty();
+        }
+
+        return Optional.of(patientRepo.findPatientsOfDoctor(doctorId));
+    }
+
+    // C2
+    public List<Patient> getFrequentPatients(long min) {
+        return patientRepo.findFrequentPatients(min);
     }
 }

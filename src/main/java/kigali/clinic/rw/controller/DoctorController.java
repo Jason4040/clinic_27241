@@ -13,7 +13,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/doctor")
+// both the original singular path and the plural path used in the assignment work
+@RequestMapping({"/api/doctor", "/api/doctors"})
 public class DoctorController {
 
     @Autowired
@@ -31,8 +32,7 @@ public class DoctorController {
                 doctorService.saveDoctor    (doctor);
         if (message.contains("already exists")
                 || message.contains("already assigned")
-                || message.contains("does not exist")
-                || message.contains("must be assigned")) {
+                || message.contains("does not exist")) {
 
             return new ResponseEntity<>(
                     message,
@@ -128,5 +128,31 @@ public class DoctorController {
         );
     }
 
+    // B1
+    @GetMapping("/by-specialization")
+    public ResponseEntity<?> getDoctorsBySpecialization(
+            @RequestParam String name) {
+
+        List<Doctor> doctors =
+                doctorService.getDoctorsBySpecialization(name);
+
+        return new ResponseEntity<>(
+                doctors,
+                HttpStatus.OK
+        );
+    }
+
+    // B2
+    @GetMapping("/without-office")
+    public ResponseEntity<?> getDoctorsWithoutOffice() {
+
+        List<Doctor> doctors =
+                doctorService.getDoctorsWithoutOffice();
+
+        return new ResponseEntity<>(
+                doctors,
+                HttpStatus.OK
+        );
+    }
 
 }

@@ -15,7 +15,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/patients")
+// both the original singular path and the plural path used in the assignment work
+@RequestMapping({"/api/patient", "/api/patients"})
 public class PatientController {
 
     @Autowired
@@ -114,12 +115,48 @@ public class PatientController {
         );
     }
 
+    // A1
     @GetMapping("/by-last-name")
     public ResponseEntity<?> getPatientsByLastName(
             @RequestParam String lastName) {
 
         List<Patient> patients =
                 patientService.getPatientsByLastName(lastName);
+
+        return new ResponseEntity<>(
+                patients,
+                HttpStatus.OK
+        );
+    }
+
+    // B4
+    @GetMapping("/of-doctor/{doctorId}")
+    public ResponseEntity<?> getPatientsOfDoctor(
+            @PathVariable UUID doctorId) {
+
+        Optional<List<Patient>> patients =
+                patientService.getPatientsOfDoctor(doctorId);
+
+        if (patients.isEmpty()) {
+            return new ResponseEntity<>(
+                    "The doctor with that id does not exist",
+                    HttpStatus.NOT_FOUND
+            );
+        }
+
+        return new ResponseEntity<>(
+                patients.get(),
+                HttpStatus.OK
+        );
+    }
+
+    // C2
+    @GetMapping("/frequent")
+    public ResponseEntity<?> getFrequentPatients(
+            @RequestParam long min) {
+
+        List<Patient> patients =
+                patientService.getFrequentPatients(min);
 
         return new ResponseEntity<>(
                 patients,

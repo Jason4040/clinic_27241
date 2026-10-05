@@ -34,35 +34,34 @@ public class DoctorService {
             return "Doctor already exists";
         }
 
-        // Doctor must have an office
-        if (doctor.getOffice() == null) {
-            return "Doctor must be assigned to an office";
+        // A doctor may have no office. When one is given, it must be valid and free.
+        if (doctor.getOffice() != null) {
+
+            // Get the office number sent from Postman
+            int officeNumber =
+                    doctor.getOffice().getOfficeNumber();
+
+            // Find the REAL office from database
+            Optional<Office> office =
+                    officeRepo.findByOfficeNumber(officeNumber);
+
+            // Office doesn't exist
+            if (office.isEmpty()) {
+                return "Office with number "
+                        + officeNumber
+                        + " does not exist";
+            }
+
+            // Check whether office is already assigned
+            if (doctorRepo.existsByOffice(office.get())) {
+                return "Office with number "
+                        + officeNumber
+                        + " is already assigned to another doctor";
+            }
+
+            // Attach the real database Office to Doctor
+            doctor.setOffice(office.get());
         }
-
-        // Get the office number sent from Postman
-        int officeNumber =
-                doctor.getOffice().getOfficeNumber();
-
-        // Find the REAL office from database
-        Optional<Office> office =
-                officeRepo.findByOfficeNumber(officeNumber);
-
-        // Office doesn't exist
-        if (office.isEmpty()) {
-            return "Office with number "
-                    + officeNumber
-                    + " does not exist";
-        }
-
-        // Check whether office is already assigned
-        if (doctorRepo.existsByOffice(office.get())) {
-            return "Office with number "
-                    + officeNumber
-                    + " is already assigned to another doctor";
-        }
-
-        // Attach the real database Office to Doctor
-        doctor.setOffice(office.get());
 
         // Save doctor
         doctorRepo.save(doctor);
@@ -127,6 +126,16 @@ public class DoctorService {
         doctorRepo.deleteById(id);
 
         return "Doctor deleted successfully";
+    }
+
+    // B1
+    public List<Doctor> getDoctorsBySpecialization(String name) {
+        return doctorRepo.findBySpecializationName(name);
+    }
+
+    // B2
+    public List<Doctor> getDoctorsWithoutOffice() {
+        return doctorRepo.findDoctorsWithoutOffice();
     }
 
     public DoctorService(DoctorRepository doctorRepo) {

@@ -1,6 +1,6 @@
 package kigali.clinic.rw.domain;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -24,7 +24,7 @@ public class Appointment {
     private UUID id;
 
     @Column (name="appointment_date")
-    private Date appointmentDate;
+    private LocalDate appointmentDate;
 
     @Column (name="reason")
     private String reason;
@@ -41,11 +41,11 @@ public class Appointment {
     @JoinColumn (name="doctor_id")
     private Doctor doctor;
 
-    public Date getAppointmentDate() {
+    public LocalDate getAppointmentDate() {
         return appointmentDate;
     }
 
-    public void setAppointmentDate(Date appointmentDate) {
+    public void setAppointmentDate(LocalDate appointmentDate) {
         this.appointmentDate = appointmentDate;
     }
 
@@ -88,7 +88,5 @@ public class Appointment {
     public UUID getId() {
         return id;
     }
-
-
 
 }

@@ -1,11 +1,13 @@
 package kigali.clinic.rw.service;
 
 import java.util.Optional;
+import org.springframework.data.domain.PageRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import kigali.clinic.rw.domain.Office;
+import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.OfficeRepository;
 import java.util.List;
 
@@ -15,6 +17,9 @@ public class OfficeService {
 
      @Autowired 
    private OfficeRepository officeRepo;
+
+    @Autowired
+    private AppointmentRepository appointmentRepo;
 
    public String saveOffice(Office office){
        Optional<Office> getOneOffice = officeRepo.findByOfficeNumber(office.getOfficeNumber());
@@ -71,6 +76,9 @@ public class OfficeService {
         return "Office updated successfully";
     }
 
-
+    // C3: top row only (name, office number, appointment count); empty list = no appointments yet
+    public List<Object[]> getBusiestOffice() {
+        return appointmentRepo.findBusiestOffice(PageRequest.of(0, 1));
+    }
 
 }

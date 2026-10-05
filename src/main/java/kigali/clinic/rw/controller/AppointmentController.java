@@ -5,19 +5,23 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import kigali.clinic.rw.domain.AppointmentStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.service.AppointmentService;
 
 @RestController
-@RequestMapping("/api/appointment")
+// both the original singular path and the plural path used in the assignment work
+@RequestMapping({"/api/appointment", "/api/appointments"})
 public class AppointmentController {
 
 
@@ -35,6 +39,21 @@ public class AppointmentController {
 
         String message =
                 appointmentService.saveAppointment(appointment);
+
+        if (message.equals("Doctor is already booked on that date")) {
+            return new ResponseEntity<>(
+                    message,
+                    HttpStatus.CONFLICT
+            );
+        }
+
+        if (message.equals("Doctor not found")
+                || message.equals("Patient not found")) {
+            return new ResponseEntity<>(
+                    message,
+                    HttpStatus.NOT_FOUND
+            );
+        }
 
         return new ResponseEntity<>(
                 message,
@@ -177,6 +196,34 @@ public class AppointmentController {
         );
     }
 
+
+    //Pagination Query (bonus): /page?page=0&size=5&sort=appointmentDate,desc
+    @GetMapping("/page")
+    public ResponseEntity<?> getAppointments(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "appointmentDate,asc") String sort) {
+
+        String[] sortParts = sort.split(",");
+        String sortField = sortParts[0].trim();
+        Sort.Direction direction =
+                (sortParts.length > 1 && sortParts[1].trim().equalsIgnoreCase("desc"))
+                        ? Sort.Direction.DESC
+                        : Sort.Direction.ASC;
+
+        Pageable pageable =
+                PageRequest.of(page, size, Sort.by(direction, sortField));
+
+        Page<Appointment> appointments =
+                appointmentService.getAppointments(pageable);
+
+        return new ResponseEntity<>(
+                appointments,
+                HttpStatus.OK
+        );
+    }
+
+    // A2
     @GetMapping("/by-status")
     public ResponseEntity<?> getAppointmentsByStatus(
             @RequestParam AppointmentStatus status) {
@@ -190,25 +237,7 @@ public class AppointmentController {
         );
     }
 
-
-    //Pagination Querry
-    @GetMapping("/page")
-    public ResponseEntity<?> getAppointments(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-
-        Page<Appointment> appointments =
-                appointmentService.getAppointments(
-                        page,
-                        size
-                );
-
-        return new ResponseEntity<>(
-                appointments,
-                HttpStatus.OK
-        );
-    }
-
+    // A3
     @GetMapping("/between")
     public ResponseEntity<?> getAppointmentsBetween(
             @RequestParam String start,
@@ -218,10 +247,7 @@ public class AppointmentController {
         LocalDate endDate = LocalDate.parse(end);
 
         List<Appointment> appointments =
-                appointmentService.getAppointmentsBetween(
-                        startDate,
-                        endDate
-                );
+                appointmentService.getAppointmentsBetween(startDate, endDate);
 
         return new ResponseEntity<>(
                 appointments,
@@ -229,5 +255,46 @@ public class AppointmentController {
         );
     }
 
+    // C1
+    @GetMapping("/stats/by-status")
+    public ResponseEntity<?> countAppointmentsByStatus() {
+
+        List<Object[]> result =
+                appointmentService.countAppointmentsByStatus();
+
+        return new ResponseEntity<>(
+                result,
+                HttpStatus.OK
+        );
+    }
+
+    // C4
+    @PatchMapping("/cancel-day")
+    public ResponseEntity<?> cancelDay(
+            @RequestParam UUID doctorId,
+            @RequestParam String date) {
+
+        String message =
+                appointmentService.cancelDay(doctorId, LocalDate.parse(date));
+
+        return new ResponseEntity<>(
+                message,
+                HttpStatus.OK
+        );
+    }
+
+    // Bonus: delete old cancellations
+    @DeleteMapping("/cancelled-before")
+    public ResponseEntity<?> deleteCancelledBefore(
+            @RequestParam String date) {
+
+        String message =
+                appointmentService.deleteCancelledBefore(LocalDate.parse(date));
+
+        return new ResponseEntity<>(
+                message,
+                HttpStatus.OK
+        );
+    }
 
 }

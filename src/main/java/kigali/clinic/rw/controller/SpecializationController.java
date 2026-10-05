@@ -14,7 +14,8 @@ import kigali.clinic.rw.domain.Specialization;
 import kigali.clinic.rw.service.SpecializationService;
 
 @RestController
-@RequestMapping("/api/specialization")
+// both the original singular path and the plural path used in the assignment work
+@RequestMapping({"/api/specialization", "/api/specializations"})
 public class SpecializationController {
 
     @Autowired
@@ -159,4 +160,18 @@ public class SpecializationController {
                 HttpStatus.OK
         );
     }
+
+    // B3
+    @GetMapping("/unused")
+    public ResponseEntity<?> getUnusedSpecializations() {
+
+        List<Specialization> specializations =
+                specializationService.getUnusedSpecializations();
+
+        return new ResponseEntity<>(
+                specializations,
+                HttpStatus.OK
+        );
+    }
+
 }

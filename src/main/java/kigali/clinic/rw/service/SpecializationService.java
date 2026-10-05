@@ -124,4 +124,9 @@ public class SpecializationService {
 
         return "Doctor assigned to specialization successfully";
     }
+
+    // B3
+    public List<Specialization> getUnusedSpecializations() {
+        return specializationRepo.findUnusedSpecializations();
+    }
 }

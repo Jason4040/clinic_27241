@@ -8,6 +8,7 @@ import kigali.clinic.rw.domain.AppointmentStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -26,10 +27,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
 
     List<Appointment> findByDoctor_IdAndStatusOrderByAppointmentDateAsc(
             UUID doctorId,
-            AppointmentStatus status
-    );
-
-    List<Appointment> findByStatusOrderByAppointmentDateAsc(
             AppointmentStatus status
     );
       //pending appointments whose date has passed returned as Obj
@@ -75,11 +72,60 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
 
     Page<Appointment> findAll(Pageable pageable);
 
+    // A2 (DERIVED): appointments in a status, earliest date first
+    List<Appointment> findByStatusOrderByAppointmentDateAsc(AppointmentStatus status);
+
+    // A3 (DERIVED): appointments between two dates (both inclusive), ordered by date
     List<Appointment> findByAppointmentDateBetweenOrderByAppointmentDateAsc(
             LocalDate start,
             LocalDate end
     );
 
+    // A4 (DERIVED): is the doctor already booked on that date with a status other than the given one?
+    boolean existsByDoctor_IdAndAppointmentDateAndStatusNot(
+            UUID doctorId,
+            LocalDate appointmentDate,
+            AppointmentStatus status
+    );
 
+    // C1 (JPQL): number of appointments per status (statuses with 0 do not appear)
+    @Query("""
+    SELECT a.status, COUNT(a)
+    FROM Appointment a
+    GROUP BY a.status
+    """)
+    List<Object[]> countAppointmentsByStatus();
+
+    // C3 (JPQL): offices ranked by appointment count (Appointment -> Doctor -> Office)
+    // The service asks for page 0, size 1 so only the top row comes back.
+    @Query("""
+    SELECT o.name, o.officeNumber, COUNT(a)
+    FROM Appointment a
+    JOIN a.doctor d
+    JOIN d.office o
+    GROUP BY o.id, o.name, o.officeNumber
+    ORDER BY COUNT(a) DESC
+    """)
+    List<Object[]> findBusiestOffice(Pageable pageable);
+
+    // C4 (JPQL UPDATE): cancel everything for a doctor on a date, except COMPLETED
+    @Modifying(clearAutomatically = true)
+    @Query("""
+    UPDATE Appointment a
+    SET a.status = kigali.clinic.rw.domain.AppointmentStatus.CANCELLED
+    WHERE a.doctor.id = :doctorId
+      AND a.appointmentDate = :date
+      AND a.status <> kigali.clinic.rw.domain.AppointmentStatus.COMPLETED
+    """)
+    int cancelDayForDoctor(@Param("doctorId") UUID doctorId,
+                           @Param("date") LocalDate date);
+
+    //  (JPQL DELETE): remove CANCELLED appointments dated before :date
+    @Modifying(clearAutomatically = true)
+    @Query("""
+    DELETE FROM Appointment a
+    WHERE a.status = kigali.clinic.rw.domain.AppointmentStatus.CANCELLED
+      AND a.appointmentDate < :date
+    """)
+    int deleteCancelledBefore(@Param("date") LocalDate date);
 }
-

@@ -7,20 +7,26 @@ import java.util.UUID;
 
 import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.domain.Doctor;
+import kigali.clinic.rw.domain.Patient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.DoctorRepository;
+import kigali.clinic.rw.repository.PatientRepository;
 
 @Service
 public class AppointmentService {
     @Autowired
     private DoctorRepository doctorRepo;
+
+    @Autowired
+    private PatientRepository patientRepo;
 
     @Autowired
     private AppointmentRepository appointmentRepo;
@@ -55,31 +61,56 @@ public class AppointmentService {
                 );
     }
 
-    public List<Appointment> getAppointmentsByStatus(
-            AppointmentStatus status) {
-
-        return appointmentRepo
-                .findByStatusOrderByAppointmentDateAsc(status);
-    }
-
 
     //Pagination Querry
 
-    public Page<Appointment> getAppointments(
-            int page,
-            int size) {
-
-        Pageable pageable =
-                PageRequest.of(page, size);
+    public Page<Appointment> getAppointments(Pageable pageable) {
 
         return appointmentRepo.findAll(pageable);
     }
 
+    // A2
+    public List<Appointment> getAppointmentsByStatus(AppointmentStatus status) {
+        return appointmentRepo.findByStatusOrderByAppointmentDateAsc(status);
+    }
 
+    // A3
+    public List<Appointment> getAppointmentsBetween(LocalDate start, LocalDate end) {
+        return appointmentRepo
+                .findByAppointmentDateBetweenOrderByAppointmentDateAsc(start, end);
+    }
+
+    // C1
+    public List<Object[]> countAppointmentsByStatus() {
+        return appointmentRepo.countAppointmentsByStatus();
+    }
+
+    // C4
+    @Transactional
+    public String cancelDay(UUID doctorId, LocalDate date) {
+
+        int cancelled = appointmentRepo.cancelDayForDoctor(doctorId, date);
+
+        return cancelled + " appointments cancelled";
+    }
+
+    // Bonus: delete old cancellations
+    @Transactional
+    public String deleteCancelledBefore(LocalDate date) {
+
+        int deleted = appointmentRepo.deleteCancelledBefore(date);
+
+        return deleted + " appointments deleted";
+    }
 
     //CRUD
     // CREATE
     public String saveAppointment(Appointment appointment) {
+
+        if (appointment.getDoctor() == null || appointment.getDoctor().getId() == null) {
+            return "Doctor not found";
+        }
+
         Optional<Doctor> doctor =
                 doctorRepo.findById(appointment.getDoctor().getId());
 
@@ -87,7 +118,28 @@ public class AppointmentService {
             return "Doctor not found";
         }
 
+        if (appointment.getPatient() == null || appointment.getPatient().getId() == null) {
+            return "Patient not found";
+        }
+
+        Optional<Patient> patient =
+                patientRepo.findById(appointment.getPatient().getId());
+
+        if (patient.isEmpty()) {
+            return "Patient not found";
+        }
+
+        // A4: no double booking (CANCELLED appointments do not block the date)
+        if (appointmentRepo.existsByDoctor_IdAndAppointmentDateAndStatusNot(
+                doctor.get().getId(),
+                appointment.getAppointmentDate(),
+                AppointmentStatus.CANCELLED)) {
+
+            return "Doctor is already booked on that date";
+        }
+
         appointment.setDoctor(doctor.get());
+        appointment.setPatient(patient.get());
 
         appointmentRepo.save(appointment);
 
@@ -140,16 +192,5 @@ public class AppointmentService {
         appointmentRepo.deleteById(id);
 
         return "Appointment deleted successfully";
-    }
-
-    public List<Appointment> getAppointmentsBetween(
-            LocalDate start,
-            LocalDate end) {
-
-        return appointmentRepo
-                .findByAppointmentDateBetweenOrderByAppointmentDateAsc(
-                        start,
-                        end
-                );
     }
 }

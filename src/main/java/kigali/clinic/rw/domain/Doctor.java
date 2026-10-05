@@ -39,7 +39,7 @@ public class Doctor {
     private Office office;
 
     @ManyToMany (mappedBy = "doctors")
-
+    @JsonIgnore
     private List<Specialization> specializations = new ArrayList<>();
 
     @OneToMany (mappedBy = "doctor")
@@ -69,7 +69,7 @@ public class Doctor {
     public void setDateOfBirth(Date dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
     }
-
+    @JsonIgnore
     public List<Specialization> getSpecializations() {
         return specializations;
     }

@@ -1,0 +1,14 @@
+$kind: http-request
+name: http://localhost:8085/api/appointment/by-status?status=SCHEDULED
+description: ""
+url: http://localhost:8085/api/appointment/by-status?status=SCHEDULED
+method: GET
+queryParams:
+  status: SCHEDULED
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 4503599613565143

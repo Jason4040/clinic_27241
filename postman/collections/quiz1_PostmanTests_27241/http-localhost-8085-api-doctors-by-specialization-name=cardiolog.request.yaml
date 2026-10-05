@@ -1,0 +1,14 @@
+$kind: http-request
+name: http://localhost:8085/api/doctors/by-specialization?name=cardiology
+description: ""
+url: http://localhost:8085/api/doctors/by-specialization?name=cardiology
+method: GET
+queryParams:
+  name: cardiology
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 19000

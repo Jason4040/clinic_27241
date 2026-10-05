@@ -1,0 +1,33 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/all
+description: ""
+url: http://localhost:8085/api/appointments/all
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"appointmentDate\": \"2026-11-20\",\r
+
+    \  \"status\": \"SCHEDULED\",\r
+
+    \  \"doctor\": {\r
+
+    \    \"id\": \"3aab9f8a-86e6-4cd2-9006-8330cab451c2\"\r
+
+    \  },\r
+
+    \  \"patient\": {\r
+
+    \    \"id\": \"9c76f8fb-d8f1-4aaa-9b64-4019d36cb7e2\"\r
+
+    \  }\r
+
+    }"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 4503599626914307

@@ -1,0 +1,12 @@
+$kind: http-request
+name: http://localhost:8085/api/specialization/e481d923-3265-4000-a0a4-adbd3628c2b5/doctor/cd613cc0-5f5d-499c-9a90-5e453476b516
+description: ""
+url: http://localhost:8085/api/specialization/e481d923-3265-4000-a0a4-adbd3628c2b5/doctor/cd613cc0-5f5d-499c-9a90-5e453476b516
+method: POST
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 4467238253434216

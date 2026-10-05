@@ -1,0 +1,12 @@
+$kind: http-request
+name: http://localhost:8085/api/doctor/5b788a38-c44a-4595-bd6f-7e04b2257393
+description: ""
+url: http://localhost:8085/api/doctor/5b788a38-c44a-4595-bd6f-7e04b2257393
+method: DELETE
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 4503409846784050

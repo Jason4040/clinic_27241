@@ -1,0 +1,12 @@
+$kind: http-request
+name: http://localhost:8085/api/offices/busiest
+description: ""
+url: http://localhost:8085/api/offices/busiest
+method: GET
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 7000

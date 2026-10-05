@@ -1,0 +1,36 @@
+$kind: http-request
+name: http://localhost:8085/api/appointment/between?start=2026-10-20&end=2026-10-20
+description: ""
+url: http://localhost:8085/api/appointment/between?start=2026-10-20&end=2026-10-20
+method: GET
+queryParams:
+  start: 2026-10-20
+  end: 2026-10-20
+body:
+  type: json
+  content: "{\r
+
+    \    \"appointmentDate\": \"2026-11-2T00:00:00.000Z\",\r
+
+    \    \"status\": \"PENDING\",\r
+
+    \    \"doctor\": {\r
+
+    \        \"id\": \"cd613cc0-5f5d-499c-9a90-5e453476b516\"\r
+
+    \    },\r
+
+    \    \"patient\": {\r
+
+    \        \"id\": \"35c34b06-0eb4-421b-98d9-9117cf3d11fe\"\r
+
+    \    }\r
+
+    }"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 23000

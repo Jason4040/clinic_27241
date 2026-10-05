@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/cancel-day?doctorId=ab3260a3-ef91-4040-9de8-61ec6f4ed58f
+description: ""
+url: http://localhost:8085/api/appointments/cancel-day?doctorId=ab3260a3-ef91-4040-9de8-61ec6f4ed58f
+method: PATCH
+queryParams:
+  doctorId: ab3260a3-ef91-4040-9de8-61ec6f4ed58f
+body:
+  type: json
+  content: ""
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 4000

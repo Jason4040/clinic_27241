@@ -1,0 +1,27 @@
+$kind: http-request
+name: http://localhost:8085/api/doctor/all
+description: ""
+url: http://localhost:8085/api/doctor/all
+method: GET
+body:
+  type: json
+  content: " {\r
+
+    \        \"dateOfBirth\": \"1995-05-19T22:00:00.000Z\",\r
+
+    \        \"firstName\": \"Patience\",\r
+
+    \    \r
+
+    \        \"lastName\": \"Danis\"\r
+
+    \       \r
+
+    \    }"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 4503507019124721

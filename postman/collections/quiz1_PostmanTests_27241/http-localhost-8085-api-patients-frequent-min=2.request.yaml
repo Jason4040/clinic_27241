@@ -1,0 +1,14 @@
+$kind: http-request
+name: http://localhost:8085/api/patients/frequent?min=2
+description: ""
+url: http://localhost:8085/api/patients/frequent?min=2
+method: GET
+queryParams:
+  min: "2"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 9000

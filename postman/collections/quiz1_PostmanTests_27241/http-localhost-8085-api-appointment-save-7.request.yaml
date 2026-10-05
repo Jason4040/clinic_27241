@@ -1,0 +1,33 @@
+$kind: http-request
+name: http://localhost:8085/api/appointment/save
+description: ""
+url: http://localhost:8085/api/appointment/save
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"appointmentDate\": \"2026-10-1\",\r
+
+    \    \"status\": \"SCHEDULED\",\r
+
+    \    \"doctor\": {\r
+
+    \        \"id\": \"a5b788a38-c44a-4595-bd6f-7e04b2257393\"\r
+
+    \    },\r
+
+    \    \"patient\": {\r
+
+    \        \"id\": \"35c34b06-0eb4-421b-98d9-9117cf3d11fe\"\r
+
+    \    }\r
+
+    }"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 31000

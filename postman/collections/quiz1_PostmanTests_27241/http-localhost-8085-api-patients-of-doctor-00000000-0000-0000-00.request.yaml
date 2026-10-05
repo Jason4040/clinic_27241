@@ -1,0 +1,12 @@
+$kind: http-request
+name: http://localhost:8085/api/patients/of-doctor/00000000-0000-0000-0000-000000000000
+description: ""
+url: http://localhost:8085/api/patients/of-doctor/00000000-0000-0000-0000-000000000000
+method: GET
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 12000

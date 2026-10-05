@@ -1,0 +1,14 @@
+$kind: http-request
+name: http://localhost:8085/api/doctors/by-specialization?name=neurology
+description: ""
+url: http://localhost:8085/api/doctors/by-specialization?name=neurology
+method: GET
+queryParams:
+  name: neurology
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 17000

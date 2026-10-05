@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/between?start=2026-10-01&end=2026-10-31
+description: ""
+url: http://localhost:8085/api/appointments/between?start=2026-10-01&end=2026-10-31
+method: GET
+queryParams:
+  start: 2026-10-01
+  end: 2026-10-31
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 4503599573166578

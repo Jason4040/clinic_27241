@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonSetter;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -47,6 +48,21 @@ public class Appointment {
 
     public void setAppointmentDate(LocalDate appointmentDate) {
         this.appointmentDate = appointmentDate;
+    }
+
+    // Lenient JSON input: accepts 2026-11-02, 2026-11-2 and 2026-11-2T00:00:00.000Z
+    @JsonSetter("appointmentDate")
+    public void setAppointmentDateFromText(String text) {
+        if (text == null || text.isBlank()) {
+            this.appointmentDate = null;
+            return;
+        }
+        String datePart = text.trim().split("[T ]")[0];
+        String[] parts = datePart.split("-");
+        this.appointmentDate = LocalDate.of(
+                Integer.parseInt(parts[0]),
+                Integer.parseInt(parts[1]),
+                Integer.parseInt(parts[2]));
     }
 
     public String getReason() {

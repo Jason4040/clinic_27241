@@ -128,4 +128,14 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
       AND a.appointmentDate < :date
     """)
     int deleteCancelledBefore(@Param("date") LocalDate date);
+
+    List<Appointment> findByDoctor_IdAndAppointmentDateAndStatusNot(
+            UUID doctorId, LocalDate appointmentDate, AppointmentStatus status);
+
+    List<Appointment> findByPatient_IdAndAppointmentDateGreaterThanEqualAndStatusInOrderByAppointmentDateAsc(
+            UUID patientId, LocalDate appointmentDate, List<AppointmentStatus> statuses);
+
+    long countByAppointmentDate(LocalDate appointmentDate);
+
+    long countByStatus(AppointmentStatus status);
 }

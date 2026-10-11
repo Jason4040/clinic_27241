@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import kigali.clinic.rw.domain.Doctor;
@@ -23,4 +24,14 @@ public interface OfficeRepository extends JpaRepository<Office, UUID> {
     Optional<Office> findByDoctor(Doctor doctor);
 
     Optional<Office> findByOfficeNumber(int officeNumber);
+
+    @Query("""
+SELECT o
+FROM Office o
+WHERE NOT EXISTS (
+    SELECT d FROM Doctor d WHERE d.office = o
+)
+ORDER BY o.officeNumber
+""")
+    List<Office> findFreeOffices();
 }

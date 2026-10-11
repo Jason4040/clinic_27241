@@ -134,4 +134,12 @@ public class OfficeController {
         );
     }
 
+    @GetMapping("/free")
+    public ResponseEntity<?> getFreeOffices() {
+
+        List<Office> offices = officeService.getFreeOffices();
+
+        return new ResponseEntity<>(offices, HttpStatus.OK);
+    }
+
 }

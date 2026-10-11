@@ -81,4 +81,9 @@ public class OfficeService {
         return appointmentRepo.findBusiestOffice(PageRequest.of(0, 1));
     }
 
+    public List<Office> getFreeOffices() {
+        return officeRepo.findFreeOffices();
+    }
+
+
 }

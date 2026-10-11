@@ -1,5 +1,6 @@
 package kigali.clinic.rw.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -43,5 +44,28 @@ public interface DoctorRepository extends JpaRepository<Doctor,UUID> {
     ORDER BY d.lastName
     """)
     List<Doctor> findDoctorsWithoutOffice();
+
+    boolean existsByOfficeAndIdNot(Office office, UUID id);
+
+    @Query("""
+SELECT d
+FROM Doctor d
+WHERE LOWER(d.firstName) LIKE LOWER(CONCAT('%', :name, '%'))
+   OR LOWER(d.lastName) LIKE LOWER(CONCAT('%', :name, '%'))
+ORDER BY d.lastName
+""")
+    List<Doctor> searchByName(@Param("name") String name);
+
+    @Query("""
+SELECT d.firstName, d.lastName, COUNT(a)
+FROM Doctor d
+JOIN d.appointments a
+WHERE a.status = kigali.clinic.rw.domain.AppointmentStatus.COMPLETED
+  AND a.appointmentDate BETWEEN :start AND :end
+GROUP BY d.id, d.firstName, d.lastName
+ORDER BY COUNT(a) DESC
+""")
+    List<Object[]> findWorkload(@Param("start") LocalDate start,
+                                @Param("end") LocalDate end);
 
 }

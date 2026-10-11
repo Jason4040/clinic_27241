@@ -21,6 +21,8 @@ public interface PatientRepository extends JpaRepository<Patient, UUID> {
             Date dateOfBirth
     );
 
+
+
     // A1 (DERIVED): case-insensitive last name, sorted by first name A-Z
     List<Patient> findByLastNameIgnoreCaseOrderByFirstNameAsc(String lastName);
 
@@ -44,4 +46,6 @@ public interface PatientRepository extends JpaRepository<Patient, UUID> {
     ORDER BY COUNT(a) DESC
     """)
     List<Patient> findFrequentPatients(@Param("min") long min);
+
+    Optional<Patient> findBySsNumber(String ssNumber);
 }

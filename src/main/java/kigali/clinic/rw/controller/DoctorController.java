@@ -1,5 +1,6 @@
 package kigali.clinic.rw.controller;
 
+import kigali.clinic.rw.domain.Appointment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -8,6 +9,8 @@ import org.springframework.web.bind.annotation.*;
 
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.service.DoctorService;
+
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -153,6 +156,107 @@ public class DoctorController {
                 doctors,
                 HttpStatus.OK
         );
+    }
+
+    // A1
+    @PutMapping("/{doctorId}/specializations/{specializationId}")
+    public ResponseEntity<?> addSpecialization(
+            @PathVariable UUID doctorId,
+            @PathVariable UUID specializationId) {
+
+        String message =
+                doctorService.addSpecialization(doctorId, specializationId);
+
+        if (message.equals("The doctor with that id does not exist")
+                || message.equals("That specialization does not exist")) {
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+
+        if (message.equals("The doctor already has that specialization")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(message, HttpStatus.OK);
+    }
+
+    // A2
+    @DeleteMapping("/{doctorId}/specializations/{specializationId}")
+    public ResponseEntity<?> removeSpecialization(
+            @PathVariable UUID doctorId,
+            @PathVariable UUID specializationId) {
+
+        String message =
+                doctorService.removeSpecialization(doctorId, specializationId);
+
+        if (message.equals("The doctor with that id does not exist")
+                || message.equals("That specialization does not exist")) {
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+
+        if (message.equals("The doctor does not have that specialization")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(message, HttpStatus.OK);
+    }
+
+    // A4
+    @PatchMapping("/{doctorId}/office")
+    public ResponseEntity<?> changeOffice(
+            @PathVariable UUID doctorId,
+            @RequestParam int officeNumber) {
+
+        String message = doctorService.changeOffice(doctorId, officeNumber);
+
+        if (message.equals("The doctor with that id does not exist")
+                || message.equals("The office with that office number does not exist")) {
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+
+        if (message.equals("That office is taken by other doctor")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(message, HttpStatus.OK);
+    }
+
+    // D1
+    @GetMapping("/{doctorId}/agenda")
+    public ResponseEntity<?> getAgenda(
+            @PathVariable UUID doctorId,
+            @RequestParam String date) {
+
+        Optional<List<Appointment>> agenda =
+                doctorService.getAgenda(doctorId, LocalDate.parse(date));
+
+        if (agenda.isEmpty()) {
+            return new ResponseEntity<>(
+                    "The doctor with that id does not exist",
+                    HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(agenda.get(), HttpStatus.OK);
+    }
+
+    // D3
+    @GetMapping("/search")
+    public ResponseEntity<?> searchDoctors(@RequestParam String name) {
+
+        List<Doctor> doctors = doctorService.searchDoctors(name);
+
+        return new ResponseEntity<>(doctors, HttpStatus.OK);
+    }
+
+    // bonus
+    @GetMapping("/workload")
+    public ResponseEntity<?> getWorkload(
+            @RequestParam String start,
+            @RequestParam String end) {
+
+        List<Object[]> workload = doctorService.getWorkload(
+                LocalDate.parse(start), LocalDate.parse(end));
+
+        return new ResponseEntity<>(workload, HttpStatus.OK);
     }
 
 }

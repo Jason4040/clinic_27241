@@ -1,5 +1,6 @@
 package kigali.clinic.rw.controller;
 
+import kigali.clinic.rw.domain.Appointment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -32,10 +33,16 @@ public class PatientController {
 
         String message = patientService.savePatient(patient);
 
+        if (message.contains("already exists")) {
+            return new ResponseEntity<>(message, HttpStatus.BAD_REQUEST);
+        }
+
         return new ResponseEntity<>(
                 message,
                 HttpStatus.CREATED
         );
+
+
     }
 
     @GetMapping("/all")
@@ -160,6 +167,27 @@ public class PatientController {
 
         return new ResponseEntity<>(
                 patients,
+                HttpStatus.OK
+        );
+    }
+
+    // D2
+    @GetMapping("/{ssNumber}/upcoming")
+    public ResponseEntity<?> getUpcomingAppointments(
+            @PathVariable String ssNumber) {
+
+        Optional<List<Appointment>> appointments =
+                patientService.getUpcomingAppointments(ssNumber);
+
+        if (appointments.isEmpty()) {
+            return new ResponseEntity<>(
+                    "That patient with that ssnumber does not exist",
+                    HttpStatus.NOT_FOUND
+            );
+        }
+
+        return new ResponseEntity<>(
+                appointments.get(),
                 HttpStatus.OK
         );
     }

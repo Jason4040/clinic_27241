@@ -20,6 +20,10 @@ public class PatientService {
     private DoctorRepository doctorRepo;
 
     public String savePatient(Patient patient) {
+        if (patient.getSsNumber() != null
+                && patientRepo.findBySsNumber(patient.getSsNumber()).isPresent()) {
+            return "A patient with that ssNumber already exists";
+        }
 
         patientRepo.save(patient);
 

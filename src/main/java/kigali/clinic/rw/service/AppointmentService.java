@@ -19,6 +19,7 @@ import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.PatientRepository;
+import kigali.clinic.rw.repository.PrescriptionRepository;
 
 @Service
 public class AppointmentService {
@@ -30,6 +31,9 @@ public class AppointmentService {
 
     @Autowired
     private AppointmentRepository appointmentRepo;
+
+    @Autowired
+    private PrescriptionRepository prescriptionRepo;
 
     public List<Appointment> getPendingAppointmentsByDoctor(
             UUID doctorId) {
@@ -45,7 +49,7 @@ public class AppointmentService {
 
         return appointmentRepo.findPastPendingAppointments();
     }
-     //appointments for each doc most to least
+    //appointments for each doc most to least
     public List<Object[]> countAppointmentsPerDoctor() {
 
         return appointmentRepo.countAppointmentsPerDoctor();
@@ -128,7 +132,7 @@ public class AppointmentService {
         if (patient.isEmpty()) {
             return "Patient not found";
         }
-       //B1
+
         if (appointment.getAppointmentDate() == null) {
             return "Appointment date is required";
         }
@@ -148,6 +152,7 @@ public class AppointmentService {
 
         appointment.setDoctor(doctor.get());
         appointment.setPatient(patient.get());
+        appointment.setStatus(AppointmentStatus.SCHEDULED);
 
         appointmentRepo.save(appointment);
 
@@ -178,7 +183,6 @@ public class AppointmentService {
 
         appointmentToUpdate.setAppointmentDate(appointment.getAppointmentDate());
         appointmentToUpdate.setReason(appointment.getReason());
-        appointmentToUpdate.setStatus(appointment.getStatus());
         appointmentToUpdate.setPatient(appointment.getPatient());
         appointmentToUpdate.setDoctor(appointment.getDoctor());
 
@@ -197,8 +201,84 @@ public class AppointmentService {
             return "Appointment not found";
         }
 
+        if (prescriptionRepo.existsByAppointment_Id(id)) {
+            return "That appointment has prescriptions, delete them first";
+        }
+
         appointmentRepo.deleteById(id);
 
         return "Appointment deleted successfully";
     }
+
+    // B2
+    public String updateStatus(UUID id, AppointmentStatus newStatus) {
+
+        Optional<Appointment> appointment = appointmentRepo.findById(id);
+
+        if (appointment.isEmpty()) {
+            return "The appointment with that id does not exist";
+        }
+
+        AppointmentStatus current = appointment.get().getStatus();
+        boolean allowed = false;
+
+        if (current == AppointmentStatus.SCHEDULED
+                && (newStatus == AppointmentStatus.CONFIRMED
+                || newStatus == AppointmentStatus.CANCELLED)) {
+            allowed = true;
+        }
+
+        if (current == AppointmentStatus.CONFIRMED
+                && (newStatus == AppointmentStatus.COMPLETED
+                || newStatus == AppointmentStatus.CANCELLED)) {
+            allowed = true;
+        }
+
+        if (!allowed) {
+            return "Cannot change status from " + current + " to " + newStatus;
+        }
+
+        appointment.get().setStatus(newStatus);
+        appointmentRepo.save(appointment.get());
+
+        return "Appointment status updated successfully";
+    }
+
+    // B3
+    public String rescheduleAppointment(UUID id, LocalDate newDate) {
+
+        Optional<Appointment> appointment = appointmentRepo.findById(id);
+
+        if (appointment.isEmpty()) {
+            return "The appointment with that id does not exist";
+        }
+
+        Appointment appointmentToMove = appointment.get();
+
+        if (appointmentToMove.getStatus() == AppointmentStatus.COMPLETED
+                || appointmentToMove.getStatus() == AppointmentStatus.CANCELLED) {
+            return "A " + appointmentToMove.getStatus()
+                    + " appointment cannot be rescheduled";
+        }
+
+        if (newDate.isBefore(LocalDate.now())) {
+            return "Appointment date cannot be in the past";
+        }
+
+        if (appointmentRepo.existsByDoctor_IdAndAppointmentDateAndStatusNot(
+                appointmentToMove.getDoctor().getId(),
+                newDate,
+                AppointmentStatus.CANCELLED)) {
+
+            return "Doctor is already booked on that date";
+        }
+
+        appointmentToMove.setAppointmentDate(newDate);
+        appointmentToMove.setStatus(AppointmentStatus.SCHEDULED);
+
+        appointmentRepo.save(appointmentToMove);
+
+        return "Appointment rescheduled successfully";
+    }
+
 }

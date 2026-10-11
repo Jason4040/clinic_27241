@@ -75,6 +75,14 @@ public class Patient {
         this.appointments = appointments;
     }
 
+    public String getSsNumber() {
+        return ssNumber;
+    }
+
+    public void setSsNumber(String ssNumber) {
+        this.ssNumber = ssNumber;
+    }
+
 
     public UUID getId() {
         return id;

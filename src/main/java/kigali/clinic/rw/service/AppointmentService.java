@@ -128,6 +128,14 @@ public class AppointmentService {
         if (patient.isEmpty()) {
             return "Patient not found";
         }
+       //B1
+        if (appointment.getAppointmentDate() == null) {
+            return "Appointment date is required";
+        }
+
+        if (appointment.getAppointmentDate().isBefore(LocalDate.now())) {
+            return "Appointment date cannot be in the past";
+        }
 
         // A4: no double booking (CANCELLED appointments do not block the date)
         if (appointmentRepo.existsByDoctor_IdAndAppointmentDateAndStatusNot(

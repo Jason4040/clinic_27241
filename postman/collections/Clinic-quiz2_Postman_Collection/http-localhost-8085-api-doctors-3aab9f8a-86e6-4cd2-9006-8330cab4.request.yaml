@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:8085/api/doctors/3aab9f8a-86e6-4cd2-9006-8330cab451c2/specializations/c6f96336-d420-469c-af70-b08e6ae57
+description: ""
+url: http://localhost:8085/api/doctors/3aab9f8a-86e6-4cd2-9006-8330cab451c2/specializations/c6f96336-d420-469c-af70-b08e6ae5761e
+method: DELETE
+order: 3000

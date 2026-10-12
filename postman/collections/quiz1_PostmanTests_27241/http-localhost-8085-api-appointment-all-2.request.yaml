@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8085/api/appointment/all
+description: ""
+url: http://localhost:8085/api/appointment/all
+method: GET
+body:
+  type: json
+  content: "{\"firstName\": \"Hardith\",\r
+
+    \  \"lastName\": \"Uwase\"\r
+
+    \r
+
+    }"
+order: 4503599627367184

@@ -1,0 +1,11 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/57bfea98-5022-418e-8b21-448ef9ae0fe9/status
+description: ""
+url: http://localhost:8085/api/appointments/57bfea98-5022-418e-8b21-448ef9ae0fe9/status?status=CANCELLED
+method: PATCH
+queryParams:
+  status: CANCELLED
+body:
+  type: json
+  content: ""
+order: 9000

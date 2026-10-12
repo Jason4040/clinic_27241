@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:8085/api/offices/free
+description: ""
+url: http://localhost:8085/api/offices/free
+method: GET
+order: 5000

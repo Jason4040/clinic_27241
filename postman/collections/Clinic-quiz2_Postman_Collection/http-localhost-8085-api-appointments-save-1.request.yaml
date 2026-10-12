@@ -1,0 +1,31 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/save
+description: ""
+url: http://localhost:8085/api/appointments/save
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"appointmentDate\": \"2026-10-1\",\r
+
+    \  \"reason\": \"General consultation\",\r
+
+    \  \"status\": \"SCHEDULED\",\r
+
+    \  \"patient\": {\r
+
+    \    \"id\": \"bfa3cd72-2fca-4761-b9b7-27d76d3b24d7\"\r
+
+    \  },\r
+
+    \  \"doctor\": {\r
+
+    \    \"id\": \"5b788a38-c44a-4595-bd6f-7e04b2257393\"\r
+
+    \  }\r
+
+    }\r\n"
+order: 6000

@@ -1,0 +1,11 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/78998295-b979-4066-9c9d-948f81e96d6d/status
+description: ""
+url: http://localhost:8085/api/appointments/78998295-b979-4066-9c9d-948f81e96d6d/status?status=CONFIRMED
+method: PATCH
+queryParams:
+  status: CONFIRMED
+body:
+  type: json
+  content: ""
+order: 11000

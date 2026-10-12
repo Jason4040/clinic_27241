@@ -1,0 +1,11 @@
+$kind: http-request
+name: http://localhost:8085/api/doctors/cd613cc0-5f5d-499c-9a90-5e453476b516/office
+description: ""
+url: http://localhost:8085/api/doctors/cd613cc0-5f5d-499c-9a90-5e453476b516/office?officeNumber=0
+method: PATCH
+queryParams:
+  officeNumber: "0"
+body:
+  type: json
+  content: ""
+order: 7000

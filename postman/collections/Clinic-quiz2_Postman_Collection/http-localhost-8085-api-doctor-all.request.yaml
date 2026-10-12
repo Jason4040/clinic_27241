@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:8085/api/doctor/all
+description: ""
+url: http://localhost:8085/api/doctor/all
+method: GET
+order: 33000

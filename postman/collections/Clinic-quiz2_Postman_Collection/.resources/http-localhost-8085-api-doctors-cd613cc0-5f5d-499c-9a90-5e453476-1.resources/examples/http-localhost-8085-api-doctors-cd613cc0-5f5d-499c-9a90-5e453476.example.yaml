@@ -1,0 +1,26 @@
+$kind: http-example
+name: http://localhost:8085/api/doctors/cd613cc0-5f5d-499c-9a90-5e453476b516/agenda
+request:
+  url: http://localhost:8085/api/dashboard/summary
+  method: GET
+response:
+  statusCode: 200
+  statusText: ""
+  headers:
+    content-type: application/json
+    transfer-encoding: chunked
+    date: Mon, 12 Oct 2026 08:35:11 GMT
+    keep-alive: timeout=60
+    connection: keep-alive
+  body:
+    type: json
+    content: |-
+      {
+        "patients": 5,
+        "doctors": 4,
+        "freeOffices": 3,
+        "appointmentsToday": 0,
+        "scheduled": 1,
+        "prescriptions": 1
+      }
+order: 1000

@@ -1,0 +1,8 @@
+$kind: http-request
+name: http://localhost:8085/api/doctors/cd613cc0-5f5d-499c-9a90-5e453476b516/agenda
+description: ""
+url: http://localhost:8085/api/doctors/search?name=k
+method: GET
+queryParams:
+  name: k
+order: 28000

@@ -1,0 +1,14 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/2f592adb-0c0f-4041-aefd-027ab636fcea/reschedule
+description: ""
+url: http://localhost:8085/api/appointments/2f592adb-0c0f-4041-aefd-027ab636fcea/reschedule?newDate=2026-11-02
+method: PATCH
+queryParams:
+  newDate: 2026-11-02
+body:
+  type: json
+  content: |-
+    {
+      "newDate": "2026-11-02T10:00:00Z"
+    }
+order: 15000

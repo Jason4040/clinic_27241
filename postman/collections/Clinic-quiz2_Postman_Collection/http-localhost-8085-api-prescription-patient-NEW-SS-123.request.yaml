@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:8085/api/prescription/patient/NEW-SS-123
+description: ""
+url: http://localhost:8085/api/prescription/patient/NEW-SS-123
+method: GET
+order: 25000

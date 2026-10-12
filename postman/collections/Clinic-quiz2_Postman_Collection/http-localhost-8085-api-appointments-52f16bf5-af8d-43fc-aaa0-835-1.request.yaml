@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:8085/api/appointments/52f16bf5-af8d-43fc-aaa0-835d9efc392e
+description: ""
+url: http://localhost:8085/api/appointments/52f16bf5-af8d-43fc-aaa0-835d9efc392e
+method: DELETE
+order: 27000

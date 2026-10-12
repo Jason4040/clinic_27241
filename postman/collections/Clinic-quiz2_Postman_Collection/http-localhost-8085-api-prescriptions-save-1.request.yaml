@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://localhost:8085/api/prescriptions/save
+description: ""
+url: http://localhost:8085/api/prescriptions/save?appointmentId=57bfea98-5022-418e-8b21-448ef9ae0fe9
+method: POST
+queryParams:
+  appointmentId: 57bfea98-5022-418e-8b21-448ef9ae0fe9
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"medicineName\": \"Antibiotics\",\r
+
+    \  \"dosage\": \"1 tablet, 3 times a day\",\r
+
+    \  \"durationDays\": 7\r
+
+    }\r\n"
+order: 18000

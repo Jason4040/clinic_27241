@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8085/api/patients/update
+description: ""
+url: http://localhost:8085/api/patients/update
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"0a4efdf5-d282-40d7-b10d-42d3b9122a1b\",\r
+
+    \  \"ssNumber\": \"NEW-SS-104\"\r
+
+    }"
+order: 22000

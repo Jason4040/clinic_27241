@@ -1,0 +1,31 @@
+$kind: http-example
+name: http://localhost:8085/api/prescriptions/update/21da6c9d-92d1-4e0b-bb3b-89d2e5eeb81f
+request:
+  url: http://localhost:8085/api/prescriptions/update/21da6c9d-92d1-4e0b-bb3b-89d2e5eeb81
+  method: PUT
+  body:
+    type: json
+    content: "\r
+
+      {\r
+
+      \  \"medicineName\": \"Paracetamol\",\r
+
+      \  \"dosage\": \"1 tablet twice a day\",\r
+
+      \  \"durationDays\": 5\r
+
+      }\r\n"
+response:
+  statusCode: 404
+  statusText: ""
+  headers:
+    content-type: application/json
+    content-length: "44"
+    date: Mon, 12 Oct 2026 07:54:22 GMT
+    keep-alive: timeout=60
+    connection: keep-alive
+  body:
+    type: json
+    content: The prescription with that id does not exist
+order: 1000

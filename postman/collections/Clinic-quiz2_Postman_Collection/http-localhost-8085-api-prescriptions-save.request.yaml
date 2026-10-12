@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://localhost:8085/api/prescriptions/save
+description: ""
+url: http://localhost:8085/api/prescriptions/save?appointmentId=52f16bf5-af8d-43fc-aaa0-835d9efc392e
+method: POST
+queryParams:
+  appointmentId: 52f16bf5-af8d-43fc-aaa0-835d9efc392e
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"medicineName\": \"Amoxicillin\",\r
+
+    \  \"dosage\": \"1 tablet, 3 times a day\",\r
+
+    \  \"durationDays\": 7\r
+
+    }\r\n"
+order: 17000

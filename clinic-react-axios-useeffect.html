@@ -1,0 +1,2577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Frontend Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hl-light">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hl-dark" disabled>
+<style>
+:root{
+  --bg:#f6f8f8; --surface:#ffffff; --surface-2:#eef3f3; --text:#14201f; --muted:#5a6b69;
+  --border:#d7e2e1; --accent:#0f766e; --accent-soft:#d5f0ec; --accent-text:#0b5a54;
+  --warn:#b45309; --warn-soft:#fdf0dc; --danger:#b42318; --danger-soft:#fde4e1;
+  --info:#1d4ed8; --info-soft:#e0e9fd; --ok:#15803d; --ok-soft:#dcf3e3;
+  --code-bg:#f3f6f6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --base:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1514; --surface:#151f1e; --surface-2:#1b2827; --text:#e4eeec; --muted:#93a7a4;
+    --border:#2a3a38; --accent:#2dd4bf; --accent-soft:#123a35; --accent-text:#7ee8d9;
+    --warn:#fbbf24; --warn-soft:#3a2c10; --danger:#f87171; --danger-soft:#3b1716;
+    --info:#93b4ff; --info-soft:#18264a; --ok:#4ade80; --ok-soft:#123321;
+    --code-bg:#0f1918; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#151f1e; --surface-2:#1b2827; --text:#e4eeec; --muted:#93a7a4;
+  --border:#2a3a38; --accent:#2dd4bf; --accent-soft:#123a35; --accent-text:#7ee8d9;
+  --warn:#fbbf24; --warn-soft:#3a2c10; --danger:#f87171; --danger-soft:#3b1716;
+  --info:#93b4ff; --info-soft:#18264a; --ok:#4ade80; --ok-soft:#123321;
+  --code-bg:#0f1918; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--base);line-height:1.6}
+body.presenter{--base:20px}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:.1em .35em;border-radius:5px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px 24px 24px;border-right:1px solid var(--border)}
+nav.toc .brand{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+nav.toc .sub{color:var(--muted);font-size:.8rem;margin-bottom:18px}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li a{display:block;padding:5px 10px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.88rem}
+nav.toc li a:hover{background:var(--surface-2);color:var(--text)}
+nav.toc li a.active{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+nav.toc .group{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 10px 4px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+button{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 10px;border-radius:8px}
+button:hover{border-color:var(--accent)}
+main{padding:32px 48px 96px;min-width:0}
+header.hero{background:linear-gradient(135deg,var(--accent-soft),var(--surface));border:1px solid var(--border);border-radius:18px;padding:32px;margin-bottom:32px}
+.hero .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.hero h1{font-size:2.1rem;line-height:1.15;margin:8px 0 10px}
+.hero p{color:var(--muted);margin:0;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border)}
+section{margin:0 0 56px}
+section>h2{font-size:1.55rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+section>h2 .num{font-size:.8rem;background:var(--accent);color:var(--surface);border-radius:8px;padding:2px 8px}
+section>.lead{color:var(--muted);margin:0 0 18px}
+h3{font-size:1.15rem;margin:28px 0 8px}
+h4{margin:18px 0 6px;font-size:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.callout{border-radius:12px;padding:14px 18px;margin:14px 0;border:1px solid transparent}
+.callout b.t{display:block;margin-bottom:2px}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.callout.warn b.t{color:var(--warn)}
+.callout.danger{background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 30%,transparent)}
+.callout.danger b.t{color:var(--danger)}
+.callout.info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 30%,transparent)}
+.callout.info b.t{color:var(--info)}
+.callout.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.callout.ok b.t{color:var(--ok)}
+.callout p{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tablewrap table{margin:0}
+.m{font-family:var(--mono);font-size:.78rem;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.m.get{background:var(--info-soft);color:var(--info)}
+.m.post{background:var(--ok-soft);color:var(--ok)}
+.m.put{background:var(--warn-soft);color:var(--warn)}
+.m.del{background:var(--danger-soft);color:var(--danger)}
+.tag{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.tag.new{background:var(--ok-soft);color:var(--ok)}
+.tag.exists{background:var(--info-soft);color:var(--info)}
+.codeblock{margin:12px 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code-bg)}
+.codeblock .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--border);background:var(--surface-2);font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+.codeblock .bar button{padding:3px 9px;font-size:.75rem;flex:none}
+.codeblock pre{margin:0;padding:14px 16px;overflow-x:auto}
+.codeblock pre code{background:none;padding:0;font-size:.84rem;line-height:1.55;display:block}
+.codeblock pre code.hljs{background:transparent;padding:0}
+details.solution{border:1px dashed var(--accent);border-radius:12px;margin:14px 0;background:var(--surface)}
+details.solution>summary{cursor:pointer;padding:10px 16px;font-weight:600;color:var(--accent-text);list-style:none}
+details.solution>summary::-webkit-details-marker{display:none}
+details.solution>summary::before{content:"▸ "}
+details.solution[open]>summary::before{content:"▾ "}
+details.solution .inner{padding:0 16px 10px}
+.exercise{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:14px;padding:20px 22px;margin:22px 0;box-shadow:var(--shadow)}
+.exercise .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.exercise .head h3{margin:0}
+.exercise .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.done{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer;user-select:none}
+.done input{width:18px;height:18px;accent-color:var(--accent)}
+.exercise.is-done{border-left-color:var(--ok);opacity:.85}
+ol.steps{padding-left:22px}
+ol.steps li{margin:6px 0}
+.diagram{width:100%;height:auto;display:block}
+.diagram text{font-family:var(--font);fill:var(--text)}
+.diagram .muted{fill:var(--muted)}
+.diagram .box{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.diagram .box.acc{fill:var(--accent-soft);stroke:var(--accent)}
+.diagram .arrow{stroke:var(--accent);stroke-width:2;fill:none}
+.diagram .arrow.back{stroke:var(--muted);stroke-dasharray:5 4}
+.diagram .ah{fill:var(--accent)}
+.diagram .ah.back{fill:var(--muted)}
+.agenda{display:grid;gap:8px}
+.agenda .row{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+.agenda .row b{color:var(--accent-text);font-family:var(--mono);font-size:.85rem}
+.progress{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.progress-label{font-size:.75rem;color:var(--muted);margin-top:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:1px solid var(--border);padding-bottom:8px}
+.tabs button{border-radius:999px;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabpanel[hidden]{display:none}
+.tabpanel>.lead{color:var(--muted);margin:14px 0 4px}
+.known{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.known span{font-size:.82rem;padding:4px 10px;border-radius:8px;background:var(--ok-soft);color:var(--ok)}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc .group{display:none}
+  main{padding:20px 16px 64px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  header.hero{padding:22px}
+  .hero h1{font-size:1.6rem}
+  .agenda .row{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  nav.toc,.tabs,.tools{display:none}.layout{display:block}
+  .tabpanel[hidden]{display:block}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Lesson contents">
+  <div class="brand">🩺 Clinic Lab · Part 2</div>
+  <div class="sub">React + Axios + useEffect over the Spring Boot clinic API</div>
+  <ol>
+    <li class="group">Orientation</li>
+    <li><a href="#agenda">Today's plan</a></li>
+    <li><a href="#big-picture">The big picture</a></li>
+    <li class="group">Backend</li>
+    <li><a href="#backend-fix">A. Fix &amp; prepare</a></li>
+    <li><a href="#backend-crud">B. Full CRUD code</a></li>
+    <li><a href="#postman">B+. Test in Postman</a></li>
+    <li class="group">Concepts</li>
+    <li><a href="#useeffect">C. useEffect</a></li>
+    <li><a href="#axios">D. Axios</a></li>
+    <li class="group">Hands-on (React)</li>
+    <li><a href="#setup">E. Create the React app</a></li>
+    <li><a href="#ex1">Ex 1 · READ offices</a></li>
+    <li><a href="#ex2">Ex 2 · CREATE office</a></li>
+    <li><a href="#ex3">Ex 3 · UPDATE office</a></li>
+    <li><a href="#ex4">Ex 4 · DELETE office</a></li>
+    <li><a href="#ex5">Ex 5 · Doctors page</a></li>
+    <li><a href="#ex6">Ex 6 · Live search</a></li>
+    <li><a href="#ex7">Ex 7 · Patients (homework)</a></li>
+    <li><a href="#ex8">Ex 8 · Appointments (challenge)</a></li>
+    <li class="group">Reference</li>
+    <li><a href="#errors">Common errors</a></li>
+    <li><a href="#wrap">Self-check</a></li>
+  </ol>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="progress-label" id="progressLabel">0 / 8 exercises done</div>
+  <div class="tools">
+    <button id="btnPresenter" title="Bigger text for the projector">🔍 Presenter</button>
+    <button id="btnSolutions">👁 Show solutions</button>
+    <button id="btnTheme">🌓 Theme</button>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Web Technology &amp; Internet · ReactJS · Monday group</div>
+  <h1>Clinic Management System: the React frontend</h1>
+  <p>We already have a Spring Boot + JPA + PostgreSQL backend for the clinic (Office, Doctor, Patient, Specialization, Appointment). Today we complete its <b>CRUD</b> endpoints, then build a <b>new React project</b> that talks to it with <b>Axios</b> and loads data at the right moment with <b>useEffect</b>.</p>
+  <div class="chips">
+    <span class="chip">⚛️ New React project (Vite)</span>
+    <span class="chip">📡 Axios</span>
+    <span class="chip">🪝 useEffect + useState</span>
+    <span class="chip">🍃 Spring Boot 4 · port 1014</span>
+    <span class="chip">🐘 PostgreSQL · db <code>clinic</code></span>
+  </div>
+</header>
+
+<!-- ===================================================== AGENDA -->
+<section id="agenda">
+  <h2><span class="num">0</span> Today's plan</h2>
+  <p class="lead">A suggested flow. Adjust the timing to the class.</p>
+  <div class="agenda">
+    <div class="row"><b>Part A–B</b><span>Backend: fix the existing bugs, enable CORS, and complete CRUD for all five entities. Test every endpoint in Postman before any React.</span></div>
+    <div class="row"><b>Part C–D</b><span>Concepts: <code>useEffect</code> (when to run code) and Axios (how to call the API and read errors).</span></div>
+    <div class="row"><b>Part E</b><span>Create a brand-new project <code>clinic-frontend</code>, install Axios, and build one shared API client.</span></div>
+    <div class="row"><b>Ex 1–4</b><span>Live coding together: Office CRUD (Read → Create → Update → Delete).</span></div>
+    <div class="row"><b>Ex 5–6</b><span>Students: Doctors page (with the office relationship) and a live search.</span></div>
+    <div class="row"><b>Ex 7–8</b><span>Homework / challenge: Patients page and Appointments page.</span></div>
+  </div>
+  <div class="card">
+    <b>What you already know in React (we build on it today):</b>
+    <div class="known">
+      <span>✔ Function components &amp; <code>export default</code></span>
+      <span>✔ Props</span>
+      <span>✔ <code>useState</code></span>
+      <span>✔ Events: <code>onClick</code>, <code>onChange</code></span>
+      <span>✔ Conditional rendering: <code>? :</code></span>
+      <span>✔ Lists with <code>.map()</code></span>
+      <span>✔ Forms with inputs</span>
+    </div>
+    <p style="margin:12px 0 0"><b>New today:</b> <code>useEffect</code>, Axios, <code>async/await</code> with <code>try/catch</code>, <i>controlled</i> inputs (<code>value=</code> + <code>onChange</code>), the <code>key</code> prop, and the browser Network tab.</p>
+  </div>
+</section>
+
+<!-- ===================================================== BIG PICTURE -->
+<section id="big-picture">
+  <h2><span class="num">1</span> The big picture</h2>
+  <p class="lead">Two separate programs on two ports talk over HTTP and exchange JSON.</p>
+
+  <div class="card">
+    <svg class="diagram" viewBox="0 0 900 230" role="img" aria-label="React app on port 5173 sends HTTP requests with axios to Spring Boot on port 1014, which uses JPA to talk to PostgreSQL on port 5432">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+        <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah back"/></marker>
+      </defs>
+      <rect class="box acc" x="10" y="40" width="230" height="140" rx="14"/>
+      <text x="125" y="72" text-anchor="middle" font-weight="700" font-size="17">React (Vite)</text>
+      <text x="125" y="94" text-anchor="middle" class="muted" font-size="13">localhost:5173</text>
+      <text x="125" y="124" text-anchor="middle" font-size="13">useState → what to show</text>
+      <text x="125" y="144" text-anchor="middle" font-size="13">useEffect → when to load</text>
+      <text x="125" y="164" text-anchor="middle" font-size="13">axios → how to call</text>
+      <rect class="box acc" x="335" y="40" width="250" height="140" rx="14"/>
+      <text x="460" y="72" text-anchor="middle" font-weight="700" font-size="17">Spring Boot</text>
+      <text x="460" y="94" text-anchor="middle" class="muted" font-size="13">localhost:1014/api</text>
+      <text x="460" y="124" text-anchor="middle" font-size="13">Controller → Service</text>
+      <text x="460" y="144" text-anchor="middle" font-size="13">→ Repository (JPA)</text>
+      <text x="460" y="164" text-anchor="middle" font-size="13">CORS allows :5173</text>
+      <rect class="box" x="680" y="55" width="210" height="110" rx="14"/>
+      <text x="785" y="92" text-anchor="middle" font-weight="700" font-size="17">PostgreSQL</text>
+      <text x="785" y="114" text-anchor="middle" class="muted" font-size="13">localhost:5432 / clinic</text>
+      <text x="785" y="140" text-anchor="middle" font-size="13">office, doctor, patient…</text>
+      <path class="arrow" d="M245 90 L328 90" marker-end="url(#ah)"/>
+      <text x="287" y="80" text-anchor="middle" font-size="12">HTTP + JSON</text>
+      <path class="arrow back" d="M330 135 L248 135" marker-end="url(#ahb)"/>
+      <text x="289" y="155" text-anchor="middle" class="muted" font-size="12">status + JSON</text>
+      <path class="arrow" d="M590 100 L673 100" marker-end="url(#ah)"/>
+      <text x="632" y="90" text-anchor="middle" font-size="12">SQL</text>
+      <path class="arrow back" d="M675 128 L593 128" marker-end="url(#ahb)"/>
+      <text x="634" y="148" text-anchor="middle" class="muted" font-size="12">rows</text>
+      <text x="450" y="215" text-anchor="middle" class="muted" font-size="13">GET /api/office/all → OfficeController → OfficeService → OfficeRepository.findAll() → JSON → setOffices(...) → re-render</text>
+    </svg>
+  </div>
+
+  <h3>CRUD ↔ HTTP ↔ Spring ↔ Axios</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>CRUD</th><th>HTTP method</th><th>Spring annotation</th><th>Axios call</th><th>Success status</th></tr></thead>
+      <tbody>
+        <tr><td>Create</td><td><span class="m post">POST</span></td><td><code>@PostMapping</code> + <code>@RequestBody</code></td><td><code>axios.post(url, data)</code></td><td>201 Created</td></tr>
+        <tr><td>Read</td><td><span class="m get">GET</span></td><td><code>@GetMapping</code> (+ <code>@PathVariable</code>)</td><td><code>axios.get(url)</code></td><td>200 OK</td></tr>
+        <tr><td>Update</td><td><span class="m put">PUT</span></td><td><code>@PutMapping</code> + <code>@PathVariable</code> + <code>@RequestBody</code></td><td><code>axios.put(url, data)</code></td><td>200 OK</td></tr>
+        <tr><td>Delete</td><td><span class="m del">DELETE</span></td><td><code>@DeleteMapping</code> + <code>@PathVariable</code></td><td><code>axios.delete(url)</code></td><td>200 OK</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Status codes our API uses</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Code</th><th>Meaning in our clinic API</th></tr></thead>
+      <tbody>
+        <tr><td><b>200</b> OK</td><td>Read / update / delete worked</td></tr>
+        <tr><td><b>201</b> Created</td><td>Save worked</td></tr>
+        <tr><td><b>404</b> Not Found</td><td>The id doesn't exist (message ends with "not found")</td></tr>
+        <tr><td><b>409</b> Conflict</td><td>A business rule refused it (duplicate office number, office occupied, doctor has appointments…)</td></tr>
+        <tr><td><b>400</b> Bad Request</td><td>Wrong input: invalid UUID, missing <code>?officeNumber=</code>, wrong enum value…</td></tr>
+        <tr><td><b>500</b></td><td>A bug on the server. Read the Spring Boot console!</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== BACKEND FIX -->
+<section id="backend-fix">
+  <h2><span class="num">A</span> Fix &amp; prepare the Spring Boot project</h2>
+  <p class="lead">Project <code>clinicmanagement</code> · package <code>kigali.clinc.clinicmanagement</code> · port <code>1014</code>. Do these steps before writing new endpoints.</p>
+
+  <h3>A1 · The app must start: fix a broken derived query</h3>
+  <p>In <code>DoctorRepository</code>, the method name <code>findByFirstNameOrLastName</code> needs <b>two</b> parameters (one for <i>FirstName</i>, one for <i>LastName</i>) but declares only one. Spring Data checks derived queries at startup, so the application can fail to boot.</p>
+<script type="text/plain" class="code" data-lang="java" data-title="repository/DoctorRepository.java (change)">
+// ❌ before: the name says 2 conditions, but there is only 1 parameter
+List<Doctor> findByFirstNameOrLastName(String search);
+
+// ✅ after: one parameter per condition
+List<Doctor> findByFirstNameOrLastName(String firstName, String lastName);
+</script>
+
+  <h3>A2 · Fix the "office always exists" bug</h3>
+  <p><code>findByOfficeNumber</code> returns an <code>Optional&lt;Office&gt;</code>. An Optional is <b>never</b> <code>null</code>: it's either empty or full. So <code>!= null</code> is always true, and every save answers "already exists".</p>
+<script type="text/plain" class="code" data-lang="java" data-title="service/OfficeService.java (change)">
+// ❌ before: always true, so we never save
+if(officeRepo.findByOfficeNumber(office.getOfficeNumber()) != null){
+
+// ✅ after: use the exists method we already declared in OfficeRepository
+if(officeRepo.existsByOfficeNumber(office.getOfficeNumber())){
+</script>
+
+  <h3>A3 · Prepare the entities to be sent as JSON</h3>
+  <p>Until now we only <b>received</b> JSON. Today we also <b>return</b> entities. Jackson converts objects to JSON by calling every getter. <code>Office.getDoctor()</code> → <code>Doctor.getOffice()</code> → <code>Office.getDoctor()</code> → … loops forever, and Spring answers with a <b>500</b>. Break each loop with <code>@JsonIgnore</code> on the side we don't need. Also: Jackson only sends fields that have a <b>getter</b>, and React needs the <code>id</code> of everything.</p>
+  <div class="grid2">
+<script type="text/plain" class="code" data-lang="java" data-title="domain/Office.java (change)">
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+@OneToOne (mappedBy = "office")
+@JsonIgnore   // a doctor already shows its office
+private Doctor doctor;
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="domain/Doctor.java (change)">
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+@OneToMany (mappedBy = "doctor")
+@JsonIgnore   // load appointments with their own endpoint
+private List<Appointment> appointments = new ArrayList<>();
+</script>
+  </div>
+  <p>The other three entities need more changes, so here are the complete files. <code>Patient</code> and <code>Appointment</code> also switch from <code>java.sql.Date</code> to <code>LocalDate</code>, like <code>Doctor</code>. It's the same <code>DATE</code> column in PostgreSQL, and it matches <code>&lt;input type="date"&gt;</code> (<code>"2026-11-20"</code>) exactly.</p>
+<script type="text/plain" class="code" data-lang="java" data-title="domain/Patient.java (full)">
+package kigali.clinc.clinicmanagement.domain;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table (name="patient")
+public class Patient {
+
+    @Id
+    @GeneratedValue (strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column (name="social_security_number", unique = true)
+    private String ssNumber;
+
+    @Column (name="first_name", nullable = false)
+    private String firstName;
+
+    @Column (name="last_name")
+    private String lastName;
+
+    @Column (name="date_of_birth")
+    private LocalDate dateOfBirth;                 // was java.sql.Date
+
+    @OneToMany (mappedBy = "patient")
+    @JsonIgnore                                    // NEW: stop the JSON loop
+    private List<Appointment> appointments = new ArrayList<>();
+
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
+
+    public String getSsNumber() { return ssNumber; }
+    public void setSsNumber(String ssNumber) { this.ssNumber = ssNumber; }
+
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+
+    public LocalDate getDateOfBirth() { return dateOfBirth; }
+    public void setDateOfBirth(LocalDate dateOfBirth) { this.dateOfBirth = dateOfBirth; }
+
+    public List<Appointment> getAppointments() { return appointments; }
+    public void setAppointments(List<Appointment> appointments) { this.appointments = appointments; }
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="domain/Appointment.java (full)">
+package kigali.clinc.clinicmanagement.domain;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table (name="appointment")
+public class Appointment {
+
+    @Id
+    @GeneratedValue (strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column (name="appointment_date")
+    private LocalDate appointmentDate;             // was java.sql.Date
+
+    @Column (name="reason")
+    private String reason;
+
+    @Enumerated (EnumType.STRING)
+    @Column (name="status")
+    private AppointmentStatus status;
+
+    @ManyToOne
+    @JoinColumn (name="patient_id")
+    private Patient patient;
+
+    @ManyToOne
+    @JoinColumn (name="doctor_id")
+    private Doctor doctor;
+
+    public UUID getId() { return id; }             // NEW: React needs the id
+
+    public LocalDate getAppointmentDate() { return appointmentDate; }
+    public void setAppointmentDate(LocalDate appointmentDate) { this.appointmentDate = appointmentDate; }
+
+    public String getReason() { return reason; }
+    public void setReason(String reason) { this.reason = reason; }
+
+    public AppointmentStatus getStatus() { return status; }
+    public void setStatus(AppointmentStatus status) { this.status = status; }
+
+    public Patient getPatient() { return patient; }
+    public void setPatient(Patient patient) { this.patient = patient; }
+
+    public Doctor getDoctor() { return doctor; }
+    public void setDoctor(Doctor doctor) { this.doctor = doctor; }
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="domain/Specialization.java (full)">
+package kigali.clinc.clinicmanagement.domain;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+
+@Entity
+public class Specialization {
+
+    @Id
+    @GeneratedValue (strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column (name="name", unique = true)
+    private String name;
+
+    @ManyToMany (mappedBy = "specializations")
+    @JsonIgnore                                    // a doctor shows its specializations, not the reverse
+    private List<Doctor> doctors = new ArrayList<>();
+
+    public UUID getId() { return id; }             // NEW
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public List<Doctor> getDoctors() { return doctors; }
+}
+</script>
+  <div class="callout info"><b class="t">Discussion: entities vs DTOs</b><p><code>@JsonIgnore</code> is the quick fix. Bigger projects return <b>DTOs</b> (small classes or records holding only what the client needs) instead of entities. Keep this in mind for your final project.</p></div>
+
+  <h3>A4 · Allow the React app to call us (CORS)</h3>
+  <p>React runs on <code>http://localhost:5173</code> and Spring on <code>http://localhost:1014</code>. A different port is a different <b>origin</b>, so the browser blocks the response unless the server allows it. Create a new package <code>config</code>:</p>
+<script type="text/plain" class="code" data-lang="java" data-title="config/CorsConfig.java (new file)">
+package kigali.clinc.clinicmanagement.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class CorsConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+                .allowedOrigins("http://localhost:5173")   // the Vite dev server
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedHeaders("*");
+    }
+}
+</script>
+  <p>Alternative for a single controller: <code>@CrossOrigin(origins = "http://localhost:5173")</code> on the class. The global config means we can't forget a controller.</p>
+</section>
+
+<!-- ===================================================== BACKEND CRUD -->
+<section id="backend-crud">
+  <h2><span class="num">B</span> Complete CRUD for every entity</h2>
+  <p class="lead">Same style as our existing <code>saveOffice</code>: the <b>service</b> checks the business rules and returns a message, and the <b>controller</b> turns that message into an HTTP status. Pick an entity:</p>
+
+  <div class="tabs" role="tablist" data-tabs="crud">
+    <button role="tab" aria-selected="true" data-target="tab-office">🏢 Office</button>
+    <button role="tab" aria-selected="false" data-target="tab-spec">🎓 Specialization</button>
+    <button role="tab" aria-selected="false" data-target="tab-doctor">🩺 Doctor</button>
+    <button role="tab" aria-selected="false" data-target="tab-patient">🧑 Patient</button>
+    <button role="tab" aria-selected="false" data-target="tab-appointment">📅 Appointment</button>
+  </div>
+
+  <!-- ---------- OFFICE ---------- -->
+  <div class="tabpanel" id="tab-office" role="tabpanel">
+    <p class="lead"><code>OfficeRepository</code> needs no change. Rule: an office number is unique, and an office used by a doctor can't be deleted.</p>
+<script type="text/plain" class="code" data-lang="java" data-title="service/OfficeService.java (full)">
+package kigali.clinc.clinicmanagement.service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import kigali.clinc.clinicmanagement.domain.Office;
+import kigali.clinc.clinicmanagement.repository.DoctorRepository;
+import kigali.clinc.clinicmanagement.repository.OfficeRepository;
+
+@Service
+public class OfficeService {
+
+    @Autowired
+    private OfficeRepository officeRepo;
+
+    @Autowired
+    private DoctorRepository doctorRepo;
+
+    // CREATE
+    public String saveOffice(Office office){
+        if(officeRepo.existsByOfficeNumber(office.getOfficeNumber())){
+            return "Office with that number " + office.getOfficeNumber() + " already exists";
+        }
+        officeRepo.save(office);
+        return "Office is saved Successfully";
+    }
+
+    // READ (all)
+    public List<Office> getAllOffices(){
+        return officeRepo.findAll();
+    }
+
+    // READ (one)
+    public Optional<Office> getOfficeById(UUID id){
+        return officeRepo.findById(id);
+    }
+
+    // UPDATE
+    public String updateOffice(UUID id, Office newData){
+        Optional<Office> existing = officeRepo.findById(id);
+        if(existing.isEmpty()){
+            return "Office not found";
+        }
+        // the new number must not belong to ANOTHER office
+        Optional<Office> sameNumber = officeRepo.findByOfficeNumber(newData.getOfficeNumber());
+        if(sameNumber.isPresent() && !sameNumber.get().getId().equals(id)){
+            return "Office with that number " + newData.getOfficeNumber() + " already exists";
+        }
+        Office office = existing.get();
+        office.setName(newData.getName());
+        office.setOfficeNumber(newData.getOfficeNumber());
+        officeRepo.save(office);
+        return "Office is updated successfully";
+    }
+
+    // DELETE
+    public String deleteOffice(UUID id){
+        Optional<Office> office = officeRepo.findById(id);
+        if(office.isEmpty()){
+            return "Office not found";
+        }
+        // doctor.office_id is a foreign key to this office
+        if(doctorRepo.existsByOffice(office.get())){
+            return "Cannot delete: a doctor is assigned to this office";
+        }
+        officeRepo.delete(office.get());
+        return "Office is deleted successfully";
+    }
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="controller/OfficeController.java (full)">
+package kigali.clinc.clinicmanagement.controller;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import kigali.clinc.clinicmanagement.domain.Office;
+import kigali.clinc.clinicmanagement.service.OfficeService;
+
+@RestController
+@RequestMapping (value = "/api/office")
+public class OfficeController {
+
+    @Autowired
+    private OfficeService officeServes;
+
+    // CREATE  ->  POST /api/office/save
+    @PostMapping(value = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> saveOffice(@RequestBody Office office){
+        String returnedMessage = officeServes.saveOffice(office);
+        if(returnedMessage.equalsIgnoreCase("Office is saved Successfully")){
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
+        }
+        return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+    }
+
+    // READ ALL  ->  GET /api/office/all
+    @GetMapping(value = "/all", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Office>> getAllOffices(){
+        return new ResponseEntity<>(officeServes.getAllOffices(), HttpStatus.OK);
+    }
+
+    // READ ONE  ->  GET /api/office/{id}
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<?> getOfficeById(@PathVariable UUID id){
+        Optional<Office> office = officeServes.getOfficeById(id);
+        if(office.isPresent()){
+            return new ResponseEntity<>(office.get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Office not found", HttpStatus.NOT_FOUND);
+    }
+
+    // UPDATE  ->  PUT /api/office/update/{id}
+    @PutMapping(value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> updateOffice(@PathVariable UUID id, @RequestBody Office office){
+        String message = officeServes.updateOffice(id, office);
+        if(message.equals("Office is updated successfully")){
+            return new ResponseEntity<>(message, HttpStatus.OK);
+        }
+        if(message.equals("Office not found")){
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+    }
+
+    // DELETE  ->  DELETE /api/office/delete/{id}
+    @DeleteMapping(value = "/delete/{id}")
+    public ResponseEntity<?> deleteOffice(@PathVariable UUID id){
+        String message = officeServes.deleteOffice(id);
+        if(message.equals("Office is deleted successfully")){
+            return new ResponseEntity<>(message, HttpStatus.OK);
+        }
+        if(message.equals("Office not found")){
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+    }
+}
+</script>
+    <div class="callout info"><b class="t">Notice the repetition</b><p>Every controller method does the same <code>if / if / else</code>: success → 200/201, "not found" → 404, anything else → 409. In the other controllers we move this into a small private helper, <code>toResponse(...)</code>. It's the same logic, written once.</p></div>
+  </div>
+
+  <!-- ---------- SPECIALIZATION ---------- -->
+  <div class="tabpanel" id="tab-spec" role="tabpanel" hidden>
+    <p class="lead">New repository, service, and controller. Rule: names are unique (ignoring case), and a specialization used by a doctor can't be deleted.</p>
+<script type="text/plain" class="code" data-lang="java" data-title="repository/SpecializationRepository.java (new)">
+package kigali.clinc.clinicmanagement.repository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import kigali.clinc.clinicmanagement.domain.Specialization;
+
+@Repository
+public interface SpecializationRepository extends JpaRepository<Specialization, UUID> {
+
+    Boolean existsByNameIgnoreCase(String name);
+
+    Optional<Specialization> findByNameIgnoreCase(String name);
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="repository/DoctorRepository.java (add one method)">
+// "is there any doctor whose specializations list contains this id?"
+Boolean existsBySpecializations_Id(UUID specializationId);
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="service/SpecializationService.java (new)">
+package kigali.clinc.clinicmanagement.service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
+import kigali.clinc.clinicmanagement.domain.Specialization;
+import kigali.clinc.clinicmanagement.repository.DoctorRepository;
+import kigali.clinc.clinicmanagement.repository.SpecializationRepository;
+
+@Service
+public class SpecializationService {
+
+    private final SpecializationRepository specializationRepository;
+    private final DoctorRepository doctorRepository;
+
+    public SpecializationService(SpecializationRepository specializationRepository,
+                                 DoctorRepository doctorRepository){
+        this.specializationRepository = specializationRepository;
+        this.doctorRepository = doctorRepository;
+    }
+
+    public String saveSpecialization(Specialization specialization){
+        if(specializationRepository.existsByNameIgnoreCase(specialization.getName())){
+            return "Specialization " + specialization.getName() + " already exists";
+        }
+        specializationRepository.save(specialization);
+        return "Specialization is saved successfully";
+    }
+
+    public List<Specialization> getAllSpecializations(){
+        return specializationRepository.findAll();
+    }
+
+    public Optional<Specialization> getSpecializationById(UUID id){
+        return specializationRepository.findById(id);
+    }
+
+    public String updateSpecialization(UUID id, Specialization newData){
+        Optional<Specialization> existing = specializationRepository.findById(id);
+        if(existing.isEmpty()){
+            return "Specialization not found";
+        }
+        Optional<Specialization> sameName = specializationRepository.findByNameIgnoreCase(newData.getName());
+        if(sameName.isPresent() && !sameName.get().getId().equals(id)){
+            return "Specialization " + newData.getName() + " already exists";
+        }
+        Specialization specialization = existing.get();
+        specialization.setName(newData.getName());
+        specializationRepository.save(specialization);
+        return "Specialization is updated successfully";
+    }
+
+    public String deleteSpecialization(UUID id){
+        if(!specializationRepository.existsById(id)){
+            return "Specialization not found";
+        }
+        if(doctorRepository.existsBySpecializations_Id(id)){
+            return "Cannot delete: some doctors have this specialization";
+        }
+        specializationRepository.deleteById(id);
+        return "Specialization is deleted successfully";
+    }
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="controller/SpecializationController.java (new)">
+package kigali.clinc.clinicmanagement.controller;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import kigali.clinc.clinicmanagement.domain.Specialization;
+import kigali.clinc.clinicmanagement.service.SpecializationService;
+
+@RestController
+@RequestMapping(value = "/api/specializations")
+public class SpecializationController {
+
+    private final SpecializationService specializationService;
+
+    public SpecializationController(SpecializationService specializationService){
+        this.specializationService = specializationService;
+    }
+
+    @PostMapping(value = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> save(@RequestBody Specialization specialization){
+        String message = specializationService.saveSpecialization(specialization);
+        return toResponse(message, "Specialization is saved successfully", HttpStatus.CREATED);
+    }
+
+    @GetMapping(value = "/all", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Specialization>> getAll(){
+        return new ResponseEntity<>(specializationService.getAllSpecializations(), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<?> getById(@PathVariable UUID id){
+        Optional<Specialization> specialization = specializationService.getSpecializationById(id);
+        if(specialization.isPresent()){
+            return new ResponseEntity<>(specialization.get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Specialization not found", HttpStatus.NOT_FOUND);
+    }
+
+    @PutMapping(value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> update(@PathVariable UUID id, @RequestBody Specialization specialization){
+        String message = specializationService.updateSpecialization(id, specialization);
+        return toResponse(message, "Specialization is updated successfully", HttpStatus.OK);
+    }
+
+    @DeleteMapping(value = "/delete/{id}")
+    public ResponseEntity<String> delete(@PathVariable UUID id){
+        String message = specializationService.deleteSpecialization(id);
+        return toResponse(message, "Specialization is deleted successfully", HttpStatus.OK);
+    }
+
+    // success message → successStatus, "... not found" → 404, anything else → 409
+    private ResponseEntity<String> toResponse(String message, String successMessage, HttpStatus successStatus){
+        if(message.equals(successMessage)){
+            return new ResponseEntity<>(message, successStatus);
+        }
+        if(message.endsWith("not found")){
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+    }
+}
+</script>
+  </div>
+
+  <!-- ---------- DOCTOR ---------- -->
+  <div class="tabpanel" id="tab-doctor" role="tabpanel" hidden>
+    <p class="lead">Doctor has the most relationships: <b>one office</b> (<code>@OneToOne</code>), <b>many specializations</b> (<code>@ManyToMany</code>), and <b>many appointments</b>. The office is passed as <code>?officeNumber=</code>, as in our existing save.</p>
+<script type="text/plain" class="code" data-lang="java" data-title="repository/DoctorRepository.java (full)">
+package kigali.clinc.clinicmanagement.repository;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import kigali.clinc.clinicmanagement.domain.Doctor;
+import kigali.clinc.clinicmanagement.domain.Office;
+
+@Repository
+public interface DoctorRepository extends JpaRepository<Doctor, UUID> {
+
+    Optional<Doctor> findByOffice(Office office);
+
+    Boolean existsByOffice(Office office);
+
+    Boolean existsByFirstNameAndLastNameAndDateOfBirth(String firstName, String lastName, LocalDate dob);
+
+    List<Doctor> findByFirstNameOrLastName(String firstName, String lastName);   // FIXED (A1)
+
+    List<Doctor> findByFirstNameContainingIgnoreCase(String search);
+
+    Long countByFirstNameContainingIgnoreCase(String search);
+
+    List<Doctor> findByDateOfBirth(LocalDate search);
+
+    Boolean existsBySpecializations_Id(UUID specializationId);                  // NEW
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="service/DoctorService.java (full)">
+package kigali.clinc.clinicmanagement.service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import kigali.clinc.clinicmanagement.domain.Doctor;
+import kigali.clinc.clinicmanagement.domain.Office;
+import kigali.clinc.clinicmanagement.domain.Specialization;
+import kigali.clinc.clinicmanagement.repository.AppointmentRepository;
+import kigali.clinc.clinicmanagement.repository.DoctorRepository;
+import kigali.clinc.clinicmanagement.repository.OfficeRepository;
+import kigali.clinc.clinicmanagement.repository.SpecializationRepository;
+
+@Service
+public class DoctorService {
+
+    private final DoctorRepository doctorRepository;
+    private final OfficeRepository officeRepository;
+    private final AppointmentRepository appointmentRepository;
+    private final SpecializationRepository specializationRepository;
+
+    public DoctorService(DoctorRepository doctorRepository,
+                         OfficeRepository officeRepository,
+                         AppointmentRepository appointmentRepository,
+                         SpecializationRepository specializationRepository){
+        this.doctorRepository = doctorRepository;
+        this.officeRepository = officeRepository;
+        this.appointmentRepository = appointmentRepository;
+        this.specializationRepository = specializationRepository;
+    }
+
+    // CREATE
+    public String saveDoctor(Doctor doctor, int officeNumber){
+        if(doctorRepository.existsByFirstNameAndLastNameAndDateOfBirth(
+                doctor.getFirstName(), doctor.getLastName(), doctor.getDateOfBirth())){
+            return "This doctor is already registered";
+        }
+        Optional<Office> getOffice = officeRepository.findByOfficeNumber(officeNumber);
+        if(getOffice.isEmpty()){
+            return "The office with that number is not available";
+        }
+        if(doctorRepository.existsByOffice(getOffice.get())){
+            return "That office is occupied by someone else";
+        }
+        doctor.setOffice(getOffice.get());
+        doctorRepository.save(doctor);
+        return "Doctor is saved successfully";
+    }
+
+    // READ
+    public List<Doctor> getAllDoctors(){
+        return doctorRepository.findAll();
+    }
+
+    public Optional<Doctor> getDoctorById(UUID id){
+        return doctorRepository.findById(id);
+    }
+
+    public List<Doctor> searchDoctors(String name){
+        return doctorRepository.findByFirstNameContainingIgnoreCase(name);
+    }
+
+    // UPDATE (can also move the doctor to another office)
+    public String updateDoctor(UUID id, Doctor newData, int officeNumber){
+        Optional<Doctor> existing = doctorRepository.findById(id);
+        if(existing.isEmpty()){
+            return "Doctor not found";
+        }
+        Optional<Office> office = officeRepository.findByOfficeNumber(officeNumber);
+        if(office.isEmpty()){
+            return "The office with that number is not available";
+        }
+        // occupied by ANOTHER doctor? (keeping your own office is fine)
+        Optional<Doctor> occupant = doctorRepository.findByOffice(office.get());
+        if(occupant.isPresent() && !occupant.get().getId().equals(id)){
+            return "That office is occupied by someone else";
+        }
+        Doctor doctor = existing.get();
+        doctor.setFirstName(newData.getFirstName());
+        doctor.setLastName(newData.getLastName());
+        doctor.setDateOfBirth(newData.getDateOfBirth());
+        doctor.setOffice(office.get());
+        doctorRepository.save(doctor);
+        return "Doctor is updated successfully";
+    }
+
+    // DELETE
+    public String deleteDoctor(UUID id){
+        Optional<Doctor> doctor = doctorRepository.findById(id);
+        if(doctor.isEmpty()){
+            return "Doctor not found";
+        }
+        if(appointmentRepository.existsByDoctor(doctor.get())){
+            return "Cannot delete: this doctor has appointments";
+        }
+        doctorRepository.delete(doctor.get());   // the office becomes free again
+        return "Doctor is deleted successfully";
+    }
+
+    // MANY-TO-MANY: give a doctor a specialization
+    @Transactional
+    public String addSpecialization(UUID doctorId, UUID specializationId){
+        Optional<Doctor> doctor = doctorRepository.findById(doctorId);
+        if(doctor.isEmpty()) return "Doctor not found";
+        Optional<Specialization> specialization = specializationRepository.findById(specializationId);
+        if(specialization.isEmpty()) return "Specialization not found";
+
+        boolean alreadyHasIt = doctor.get().getSpecializations().stream()
+                .anyMatch(s -> s.getId().equals(specializationId));
+        if(alreadyHasIt){
+            return "Doctor already has this specialization";
+        }
+        doctor.get().getSpecializations().add(specialization.get());   // inserts into doctor_specialization
+        doctorRepository.save(doctor.get());
+        return "Specialization is added successfully";
+    }
+
+    // MANY-TO-MANY: remove a specialization from a doctor
+    @Transactional
+    public String removeSpecialization(UUID doctorId, UUID specializationId){
+        Optional<Doctor> doctor = doctorRepository.findById(doctorId);
+        if(doctor.isEmpty()) return "Doctor not found";
+
+        boolean removed = doctor.get().getSpecializations()
+                .removeIf(s -> s.getId().equals(specializationId));
+        if(!removed){
+            return "Specialization not found";
+        }
+        doctorRepository.save(doctor.get());
+        return "Specialization is removed successfully";
+    }
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="controller/DoctorController.java (full)">
+package kigali.clinc.clinicmanagement.controller;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import kigali.clinc.clinicmanagement.domain.Doctor;
+import kigali.clinc.clinicmanagement.service.DoctorService;
+
+@RestController
+@RequestMapping (value = "/api/doctors")
+public class DoctorController {
+
+    private final DoctorService doctorService;
+
+    public DoctorController(DoctorService doctorService){
+        this.doctorService = doctorService;
+    }
+
+    // POST /api/doctors/save?officeNumber=101
+    @PostMapping(value = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> saveDoctor(@RequestBody Doctor doctor, @RequestParam int officeNumber){
+        String message = doctorService.saveDoctor(doctor, officeNumber);
+        return toResponse(message, "Doctor is saved successfully", HttpStatus.CREATED);
+    }
+
+    // GET /api/doctors/all
+    @GetMapping(value = "/all", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Doctor>> getAllDoctors(){
+        return new ResponseEntity<>(doctorService.getAllDoctors(), HttpStatus.OK);
+    }
+
+    // GET /api/doctors/search?name=jo
+    @GetMapping(value = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Doctor>> searchDoctors(@RequestParam(defaultValue = "") String name){
+        return new ResponseEntity<>(doctorService.searchDoctors(name), HttpStatus.OK);
+    }
+
+    // GET /api/doctors/{id}
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<?> getDoctorById(@PathVariable UUID id){
+        Optional<Doctor> doctor = doctorService.getDoctorById(id);
+        if(doctor.isPresent()){
+            return new ResponseEntity<>(doctor.get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Doctor not found", HttpStatus.NOT_FOUND);
+    }
+
+    // PUT /api/doctors/update/{id}?officeNumber=102
+    @PutMapping(value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> updateDoctor(@PathVariable UUID id, @RequestBody Doctor doctor,
+                                               @RequestParam int officeNumber){
+        String message = doctorService.updateDoctor(id, doctor, officeNumber);
+        return toResponse(message, "Doctor is updated successfully", HttpStatus.OK);
+    }
+
+    // DELETE /api/doctors/delete/{id}
+    @DeleteMapping(value = "/delete/{id}")
+    public ResponseEntity<String> deleteDoctor(@PathVariable UUID id){
+        String message = doctorService.deleteDoctor(id);
+        return toResponse(message, "Doctor is deleted successfully", HttpStatus.OK);
+    }
+
+    // PUT /api/doctors/{doctorId}/specializations/{specializationId}
+    @PutMapping(value = "/{doctorId}/specializations/{specializationId}")
+    public ResponseEntity<String> addSpecialization(@PathVariable UUID doctorId, @PathVariable UUID specializationId){
+        String message = doctorService.addSpecialization(doctorId, specializationId);
+        return toResponse(message, "Specialization is added successfully", HttpStatus.OK);
+    }
+
+    // DELETE /api/doctors/{doctorId}/specializations/{specializationId}
+    @DeleteMapping(value = "/{doctorId}/specializations/{specializationId}")
+    public ResponseEntity<String> removeSpecialization(@PathVariable UUID doctorId, @PathVariable UUID specializationId){
+        String message = doctorService.removeSpecialization(doctorId, specializationId);
+        return toResponse(message, "Specialization is removed successfully", HttpStatus.OK);
+    }
+
+    private ResponseEntity<String> toResponse(String message, String successMessage, HttpStatus successStatus){
+        if(message.equals(successMessage)){
+            return new ResponseEntity<>(message, successStatus);
+        }
+        if(message.endsWith("not found")){
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+    }
+}
+</script>
+    <div class="callout info"><b class="t">Why <code>/search</code> and <code>/all</code> don't clash with <code>/{id}</code></b><p>Spring prefers the most specific match: a literal path (<code>/search</code>) wins over a variable (<code>/{id}</code>).</p></div>
+  </div>
+
+  <!-- ---------- PATIENT ---------- -->
+  <div class="tabpanel" id="tab-patient" role="tabpanel" hidden>
+    <p class="lead">We had a repository and <code>savePatient</code>, but no controller. Rule: the social security number is unique, and a patient with appointments can't be deleted.</p>
+<script type="text/plain" class="code" data-lang="java" data-title="repository/PatientRepository.java (full)">
+package kigali.clinc.clinicmanagement.repository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import kigali.clinc.clinicmanagement.domain.Patient;
+
+@Repository
+public interface PatientRepository extends JpaRepository<Patient, UUID> {
+
+    Boolean existsBySsNumber(String ssNumber);
+
+    Optional<Patient> findBySsNumber(String ssNumber);   // NEW (for update)
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="service/PatientService.java (full)">
+package kigali.clinc.clinicmanagement.service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
+import kigali.clinc.clinicmanagement.domain.Patient;
+import kigali.clinc.clinicmanagement.repository.AppointmentRepository;
+import kigali.clinc.clinicmanagement.repository.PatientRepository;
+
+@Service
+public class PatientService {
+
+    private final PatientRepository patientRepository;
+    private final AppointmentRepository appointmentRepository;
+
+    public PatientService(PatientRepository patientRepository, AppointmentRepository appointmentRepository){
+        this.patientRepository = patientRepository;
+        this.appointmentRepository = appointmentRepository;
+    }
+
+    // CREATE
+    public String savePatient(Patient patient){
+        if(patientRepository.existsBySsNumber(patient.getSsNumber())){
+            return "The social security number belongs to someone else";
+        }
+        patientRepository.save(patient);
+        return "Patient saved successfully";
+    }
+
+    // READ
+    public List<Patient> getAllPatients(){
+        return patientRepository.findAll();
+    }
+
+    public Optional<Patient> getPatientById(UUID id){
+        return patientRepository.findById(id);
+    }
+
+    // UPDATE
+    public String updatePatient(UUID id, Patient newData){
+        Optional<Patient> existing = patientRepository.findById(id);
+        if(existing.isEmpty()){
+            return "Patient not found";
+        }
+        Optional<Patient> sameSsn = patientRepository.findBySsNumber(newData.getSsNumber());
+        if(sameSsn.isPresent() && !sameSsn.get().getId().equals(id)){
+            return "The social security number belongs to someone else";
+        }
+        Patient patient = existing.get();
+        patient.setSsNumber(newData.getSsNumber());
+        patient.setFirstName(newData.getFirstName());
+        patient.setLastName(newData.getLastName());
+        patient.setDateOfBirth(newData.getDateOfBirth());
+        patientRepository.save(patient);
+        return "Patient updated successfully";
+    }
+
+    // DELETE
+    public String deletePatient(UUID id){
+        Optional<Patient> patient = patientRepository.findById(id);
+        if(patient.isEmpty()){
+            return "Patient not found";
+        }
+        if(appointmentRepository.existsByPatient(patient.get())){
+            return "Cannot delete: this patient has appointments";
+        }
+        patientRepository.delete(patient.get());
+        return "Patient deleted successfully";
+    }
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="controller/PatientController.java (new)">
+package kigali.clinc.clinicmanagement.controller;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import kigali.clinc.clinicmanagement.domain.Patient;
+import kigali.clinc.clinicmanagement.service.PatientService;
+
+@RestController
+@RequestMapping(value = "/api/patients")
+public class PatientController {
+
+    private final PatientService patientService;
+
+    public PatientController(PatientService patientService){
+        this.patientService = patientService;
+    }
+
+    @PostMapping(value = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> savePatient(@RequestBody Patient patient){
+        String message = patientService.savePatient(patient);
+        return toResponse(message, "Patient saved successfully", HttpStatus.CREATED);
+    }
+
+    @GetMapping(value = "/all", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Patient>> getAllPatients(){
+        return new ResponseEntity<>(patientService.getAllPatients(), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<?> getPatientById(@PathVariable UUID id){
+        Optional<Patient> patient = patientService.getPatientById(id);
+        if(patient.isPresent()){
+            return new ResponseEntity<>(patient.get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Patient not found", HttpStatus.NOT_FOUND);
+    }
+
+    @PutMapping(value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> updatePatient(@PathVariable UUID id, @RequestBody Patient patient){
+        String message = patientService.updatePatient(id, patient);
+        return toResponse(message, "Patient updated successfully", HttpStatus.OK);
+    }
+
+    @DeleteMapping(value = "/delete/{id}")
+    public ResponseEntity<String> deletePatient(@PathVariable UUID id){
+        String message = patientService.deletePatient(id);
+        return toResponse(message, "Patient deleted successfully", HttpStatus.OK);
+    }
+
+    private ResponseEntity<String> toResponse(String message, String successMessage, HttpStatus successStatus){
+        if(message.equals(successMessage)){
+            return new ResponseEntity<>(message, successStatus);
+        }
+        if(message.endsWith("not found")){
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+    }
+}
+</script>
+  </div>
+
+  <!-- ---------- APPOINTMENT ---------- -->
+  <div class="tabpanel" id="tab-appointment" role="tabpanel" hidden>
+    <p class="lead">An appointment links <b>one patient</b> and <b>one doctor</b> (two <code>@ManyToOne</code>). New appointments start as <code>SCHEDULED</code>. Rules: the date can't be in the past, and a <code>COMPLETED</code> or <code>CANCELLED</code> appointment can't be changed.</p>
+<script type="text/plain" class="code" data-lang="java" data-title="repository/AppointmentRepository.java (full)">
+package kigali.clinc.clinicmanagement.repository;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import kigali.clinc.clinicmanagement.domain.Appointment;
+import kigali.clinc.clinicmanagement.domain.AppointmentStatus;
+import kigali.clinc.clinicmanagement.domain.Doctor;
+import kigali.clinc.clinicmanagement.domain.Patient;
+
+@Repository
+public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
+
+    Boolean existsByDoctor(Doctor doctor);         // used by DoctorService.deleteDoctor
+
+    Boolean existsByPatient(Patient patient);      // used by PatientService.deletePatient
+
+    List<Appointment> findByDoctor_Id(UUID doctorId);
+
+    List<Appointment> findByPatient_Id(UUID patientId);
+
+    List<Appointment> findByStatus(AppointmentStatus status);
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="service/AppointmentService.java (new)">
+package kigali.clinc.clinicmanagement.service;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
+import kigali.clinc.clinicmanagement.domain.Appointment;
+import kigali.clinc.clinicmanagement.domain.AppointmentStatus;
+import kigali.clinc.clinicmanagement.domain.Doctor;
+import kigali.clinc.clinicmanagement.domain.Patient;
+import kigali.clinc.clinicmanagement.repository.AppointmentRepository;
+import kigali.clinc.clinicmanagement.repository.DoctorRepository;
+import kigali.clinc.clinicmanagement.repository.PatientRepository;
+
+@Service
+public class AppointmentService {
+
+    private final AppointmentRepository appointmentRepository;
+    private final PatientRepository patientRepository;
+    private final DoctorRepository doctorRepository;
+
+    public AppointmentService(AppointmentRepository appointmentRepository,
+                              PatientRepository patientRepository,
+                              DoctorRepository doctorRepository){
+        this.appointmentRepository = appointmentRepository;
+        this.patientRepository = patientRepository;
+        this.doctorRepository = doctorRepository;
+    }
+
+    // CREATE
+    public String saveAppointment(Appointment appointment, UUID patientId, UUID doctorId){
+        Optional<Patient> patient = patientRepository.findById(patientId);
+        if(patient.isEmpty()) return "Patient not found";
+
+        Optional<Doctor> doctor = doctorRepository.findById(doctorId);
+        if(doctor.isEmpty()) return "Doctor not found";
+
+        if(appointment.getAppointmentDate() == null
+                || appointment.getAppointmentDate().isBefore(LocalDate.now())){
+            return "Appointment date must be today or in the future";
+        }
+        appointment.setPatient(patient.get());
+        appointment.setDoctor(doctor.get());
+        appointment.setStatus(AppointmentStatus.SCHEDULED);   // always starts SCHEDULED
+        appointmentRepository.save(appointment);
+        return "Appointment is saved successfully";
+    }
+
+    // READ
+    public List<Appointment> getAllAppointments(){
+        return appointmentRepository.findAll();
+    }
+
+    public Optional<Appointment> getAppointmentById(UUID id){
+        return appointmentRepository.findById(id);
+    }
+
+    public List<Appointment> getAppointmentsByDoctor(UUID doctorId){
+        return appointmentRepository.findByDoctor_Id(doctorId);
+    }
+
+    public List<Appointment> getAppointmentsByPatient(UUID patientId){
+        return appointmentRepository.findByPatient_Id(patientId);
+    }
+
+    // UPDATE (date, reason, patient, doctor)
+    public String updateAppointment(UUID id, Appointment newData, UUID patientId, UUID doctorId){
+        Optional<Appointment> existing = appointmentRepository.findById(id);
+        if(existing.isEmpty()) return "Appointment not found";
+
+        Appointment appointment = existing.get();
+        if(isClosed(appointment)){
+            return "Cannot change a completed or cancelled appointment";
+        }
+        Optional<Patient> patient = patientRepository.findById(patientId);
+        if(patient.isEmpty()) return "Patient not found";
+
+        Optional<Doctor> doctor = doctorRepository.findById(doctorId);
+        if(doctor.isEmpty()) return "Doctor not found";
+
+        if(newData.getAppointmentDate() == null
+                || newData.getAppointmentDate().isBefore(LocalDate.now())){
+            return "Appointment date must be today or in the future";
+        }
+        appointment.setAppointmentDate(newData.getAppointmentDate());
+        appointment.setReason(newData.getReason());
+        appointment.setPatient(patient.get());
+        appointment.setDoctor(doctor.get());
+        appointmentRepository.save(appointment);
+        return "Appointment is updated successfully";
+    }
+
+    // UPDATE (status only): SCHEDULED → CONFIRMED → COMPLETED, or → CANCELLED
+    public String updateStatus(UUID id, AppointmentStatus status){
+        Optional<Appointment> existing = appointmentRepository.findById(id);
+        if(existing.isEmpty()) return "Appointment not found";
+
+        Appointment appointment = existing.get();
+        if(isClosed(appointment)){
+            return "Cannot change a completed or cancelled appointment";
+        }
+        appointment.setStatus(status);
+        appointmentRepository.save(appointment);
+        return "Status is updated successfully";
+    }
+
+    // DELETE
+    public String deleteAppointment(UUID id){
+        if(!appointmentRepository.existsById(id)) return "Appointment not found";
+        appointmentRepository.deleteById(id);
+        return "Appointment is deleted successfully";
+    }
+
+    private boolean isClosed(Appointment a){
+        return a.getStatus() == AppointmentStatus.COMPLETED || a.getStatus() == AppointmentStatus.CANCELLED;
+    }
+}
+</script>
+<script type="text/plain" class="code" data-lang="java" data-title="controller/AppointmentController.java (new)">
+package kigali.clinc.clinicmanagement.controller;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import kigali.clinc.clinicmanagement.domain.Appointment;
+import kigali.clinc.clinicmanagement.domain.AppointmentStatus;
+import kigali.clinc.clinicmanagement.service.AppointmentService;
+
+@RestController
+@RequestMapping(value = "/api/appointments")
+public class AppointmentController {
+
+    private final AppointmentService appointmentService;
+
+    public AppointmentController(AppointmentService appointmentService){
+        this.appointmentService = appointmentService;
+    }
+
+    // POST /api/appointments/save?patientId=...&doctorId=...
+    @PostMapping(value = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> save(@RequestBody Appointment appointment,
+                                       @RequestParam UUID patientId, @RequestParam UUID doctorId){
+        String message = appointmentService.saveAppointment(appointment, patientId, doctorId);
+        return toResponse(message, "Appointment is saved successfully", HttpStatus.CREATED);
+    }
+
+    // GET /api/appointments/all
+    @GetMapping(value = "/all", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Appointment>> getAll(){
+        return new ResponseEntity<>(appointmentService.getAllAppointments(), HttpStatus.OK);
+    }
+
+    // GET /api/appointments/{id}
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<?> getById(@PathVariable UUID id){
+        Optional<Appointment> appointment = appointmentService.getAppointmentById(id);
+        if(appointment.isPresent()){
+            return new ResponseEntity<>(appointment.get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Appointment not found", HttpStatus.NOT_FOUND);
+    }
+
+    // GET /api/appointments/doctor/{doctorId}
+    @GetMapping(value = "/doctor/{doctorId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Appointment>> getByDoctor(@PathVariable UUID doctorId){
+        return new ResponseEntity<>(appointmentService.getAppointmentsByDoctor(doctorId), HttpStatus.OK);
+    }
+
+    // GET /api/appointments/patient/{patientId}
+    @GetMapping(value = "/patient/{patientId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Appointment>> getByPatient(@PathVariable UUID patientId){
+        return new ResponseEntity<>(appointmentService.getAppointmentsByPatient(patientId), HttpStatus.OK);
+    }
+
+    // PUT /api/appointments/update/{id}?patientId=...&doctorId=...
+    @PutMapping(value = "/update/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> update(@PathVariable UUID id, @RequestBody Appointment appointment,
+                                         @RequestParam UUID patientId, @RequestParam UUID doctorId){
+        String message = appointmentService.updateAppointment(id, appointment, patientId, doctorId);
+        return toResponse(message, "Appointment is updated successfully", HttpStatus.OK);
+    }
+
+    // PUT /api/appointments/status/{id}?status=CONFIRMED
+    @PutMapping(value = "/status/{id}")
+    public ResponseEntity<String> updateStatus(@PathVariable UUID id, @RequestParam AppointmentStatus status){
+        String message = appointmentService.updateStatus(id, status);
+        return toResponse(message, "Status is updated successfully", HttpStatus.OK);
+    }
+
+    // DELETE /api/appointments/delete/{id}
+    @DeleteMapping(value = "/delete/{id}")
+    public ResponseEntity<String> delete(@PathVariable UUID id){
+        String message = appointmentService.deleteAppointment(id);
+        return toResponse(message, "Appointment is deleted successfully", HttpStatus.OK);
+    }
+
+    private ResponseEntity<String> toResponse(String message, String successMessage, HttpStatus successStatus){
+        if(message.equals(successMessage)){
+            return new ResponseEntity<>(message, successStatus);
+        }
+        if(message.endsWith("not found")){
+            return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+    }
+}
+</script>
+    <div class="callout info"><b class="t">Enum as a request parameter</b><p><code>?status=CONFIRMED</code> is converted to <code>AppointmentStatus.CONFIRMED</code> automatically. A wrong value (<code>?status=DONE</code>) gives <b>400</b>.</p></div>
+  </div>
+
+  <h3>The complete API</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Method</th><th>URL (base <code>http://localhost:1014</code>)</th><th>Body / params</th></tr></thead>
+      <tbody>
+        <tr><td colspan="3"><b>🏢 Office</b> <code>/api/office</code></td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/office/save</code></td><td><code>{"name":"Cardiology","officeNumber":101}</code></td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/api/office/all</code> · <code>/api/office/{id}</code></td><td>—</td></tr>
+        <tr><td><span class="m put">PUT</span></td><td><code>/api/office/update/{id}</code></td><td>same as save</td></tr>
+        <tr><td><span class="m del">DELETE</span></td><td><code>/api/office/delete/{id}</code></td><td>—</td></tr>
+        <tr><td colspan="3"><b>🎓 Specialization</b> <code>/api/specializations</code></td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/specializations/save</code></td><td><code>{"name":"Pediatrics"}</code></td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/all</code> · <code>/{id}</code></td><td>—</td></tr>
+        <tr><td><span class="m put">PUT</span> <span class="m del">DELETE</span></td><td><code>/update/{id}</code> · <code>/delete/{id}</code></td><td>—</td></tr>
+        <tr><td colspan="3"><b>🩺 Doctor</b> <code>/api/doctors</code></td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/doctors/save?officeNumber=101</code></td><td><code>{"firstName":"Jean","lastName":"Mugabo","dateOfBirth":"1985-03-12"}</code></td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/all</code> · <code>/{id}</code> · <code>/search?name=je</code></td><td>—</td></tr>
+        <tr><td><span class="m put">PUT</span></td><td><code>/update/{id}?officeNumber=102</code></td><td>same as save</td></tr>
+        <tr><td><span class="m del">DELETE</span></td><td><code>/delete/{id}</code></td><td>—</td></tr>
+        <tr><td><span class="m put">PUT</span> <span class="m del">DELETE</span></td><td><code>/{doctorId}/specializations/{specializationId}</code></td><td>add / remove a specialization</td></tr>
+        <tr><td colspan="3"><b>🧑 Patient</b> <code>/api/patients</code></td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/patients/save</code></td><td><code>{"ssNumber":"1199880012345678","firstName":"Aline","lastName":"Uwase","dateOfBirth":"1998-07-04"}</code></td></tr>
+        <tr><td><span class="m get">GET</span> <span class="m put">PUT</span> <span class="m del">DELETE</span></td><td><code>/all</code> · <code>/{id}</code> · <code>/update/{id}</code> · <code>/delete/{id}</code></td><td>—</td></tr>
+        <tr><td colspan="3"><b>📅 Appointment</b> <code>/api/appointments</code></td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/save?patientId=…&amp;doctorId=…</code></td><td><code>{"appointmentDate":"2026-11-20","reason":"Fever"}</code></td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/all</code> · <code>/{id}</code> · <code>/doctor/{doctorId}</code> · <code>/patient/{patientId}</code></td><td>—</td></tr>
+        <tr><td><span class="m put">PUT</span></td><td><code>/update/{id}?patientId=…&amp;doctorId=…</code></td><td>same as save</td></tr>
+        <tr><td><span class="m put">PUT</span></td><td><code>/status/{id}?status=CONFIRMED</code></td><td>SCHEDULED · CONFIRMED · COMPLETED · CANCELLED</td></tr>
+        <tr><td><span class="m del">DELETE</span></td><td><code>/delete/{id}</code></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== POSTMAN -->
+<section id="postman">
+  <h2><span class="num">B+</span> Test the backend in Postman, in this order</h2>
+  <p class="lead"><b>Rule of the day:</b> if it doesn't work in Postman, it won't work in React. Debug the backend first.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Request</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span class="m post">POST</span> <code>/api/office/save</code> <code>{"name":"Cardiology","officeNumber":101}</code></td><td>201, then 409 if sent again</td></tr>
+        <tr><td>2</td><td><span class="m post">POST</span> office 102 "Pediatrics", then <span class="m get">GET</span> <code>/api/office/all</code></td><td>200, a JSON array with <code>id</code>s</td></tr>
+        <tr><td>3</td><td><span class="m post">POST</span> <code>/api/specializations/save</code> <code>{"name":"Cardiology"}</code></td><td>201</td></tr>
+        <tr><td>4</td><td><span class="m post">POST</span> <code>/api/doctors/save?officeNumber=101</code></td><td>201, then 409 for a second doctor in 101</td></tr>
+        <tr><td>5</td><td><span class="m put">PUT</span> <code>/api/doctors/{doctorId}/specializations/{specId}</code>, then <span class="m get">GET</span> <code>/api/doctors/all</code></td><td>The doctor now shows <code>office</code> and <code>specializations</code></td></tr>
+        <tr><td>6</td><td><span class="m del">DELETE</span> <code>/api/office/delete/{id of 101}</code></td><td><b>409</b>: a doctor is assigned</td></tr>
+        <tr><td>7</td><td><span class="m post">POST</span> <code>/api/patients/save</code></td><td>201, 409 for the same <code>ssNumber</code></td></tr>
+        <tr><td>8</td><td><span class="m post">POST</span> <code>/api/appointments/save?patientId=…&amp;doctorId=…</code></td><td>201, and status is <code>SCHEDULED</code></td></tr>
+        <tr><td>9</td><td><span class="m put">PUT</span> <code>/api/appointments/status/{id}?status=CANCELLED</code>, then try <code>CONFIRMED</code></td><td>200, then <b>409</b></td></tr>
+        <tr><td>10</td><td><span class="m del">DELETE</span> the doctor, then the patient</td><td><b>409</b>: they have appointments</td></tr>
+        <tr><td>11</td><td><span class="m get">GET</span> <code>/api/doctors/not-a-uuid</code></td><td><b>400</b>: invalid UUID</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== USE EFFECT -->
+<section id="useeffect">
+  <h2><span class="num">C</span> Concept: <code>useEffect</code></h2>
+  <p class="lead">A component's job is to <b>return JSX</b>. Anything else (calling an API, timers, changing <code>document.title</code>) is a <b>side effect</b>, and it belongs in <code>useEffect</code>.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">Why not call the API directly in the component?</h4>
+<script type="text/plain" class="code" data-lang="jsx" data-title="❌ infinite loop">
+function OfficePage() {
+  const [offices, setOffices] = useState([]);
+
+  // runs on EVERY render:
+  axios.get(url).then(res => setOffices(res.data));
+  // setOffices → re-render → axios.get → setOffices → …
+  return <ul>…</ul>;
+}
+</script>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">With useEffect: "after rendering, do this once"</h4>
+<script type="text/plain" class="code" data-lang="jsx" data-title="✅ correct">
+function OfficePage() {
+  const [offices, setOffices] = useState([]);
+
+  useEffect(() => {
+    axios.get(url).then(res => setOffices(res.data));
+  }, []);   // [] = only after the FIRST render
+
+  return <ul>…</ul>;
+}
+</script>
+    </div>
+  </div>
+
+  <h3>The anatomy</h3>
+<script type="text/plain" class="code" data-lang="jsx" data-title="syntax">
+import { useEffect, useState } from "react";
+
+useEffect(() => {
+  // 1. EFFECT: runs after React has painted the screen
+
+  return () => {
+    // 2. CLEANUP (optional): runs before the effect runs again,
+    //    and when the component disappears (unmount)
+  };
+}, [dep1, dep2]);  // 3. DEPENDENCY ARRAY: decides WHEN the effect re-runs
+</script>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Dependency array</th><th>When does the effect run?</th><th>Clinic example</th></tr></thead>
+      <tbody>
+        <tr><td><code>[]</code></td><td>Once, after the first render (mount)</td><td>Load all offices when the page opens</td></tr>
+        <tr><td><code>[search]</code></td><td>After the first render <b>and</b> every time <code>search</code> changes</td><td>Search doctors while the user types (Ex 6)</td></tr>
+        <tr><td><code>[selectedDoctorId]</code></td><td>Whenever the selected doctor changes</td><td>Load that doctor's appointments (Ex 8)</td></tr>
+        <tr><td><i>(no array)</i></td><td>After <b>every</b> render. Rarely what you want.</td><td>Almost never for API calls</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="callout warn">
+      <b class="t">Don't make the effect function itself <code>async</code></b>
+<script type="text/plain" class="code" data-lang="jsx" data-title="async inside useEffect">
+// ❌ useEffect(async () => { ... }, [])
+//    returns a Promise, but React expects a cleanup function
+// ✅ declare an async function inside, then call it
+useEffect(() => {
+  async function fetchOffices() {
+    const response = await clinicApi.get("/office/all");
+    setOffices(response.data);
+  }
+  fetchOffices();
+}, []);
+</script>
+    </div>
+    <div class="callout info">
+      <b class="t">"Why do I see TWO GET requests in the Network tab?"</b>
+      <p>A new Vite project wraps <code>&lt;App/&gt;</code> in <code>&lt;StrictMode&gt;</code> (see <code>main.jsx</code>). In <b>development only</b>, React mounts → unmounts → mounts again to help you find effects without proper cleanup. That causes 2 requests. It's normal and doesn't happen in the production build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== AXIOS -->
+<section id="axios">
+  <h2><span class="num">D</span> Concept: Axios</h2>
+  <p class="lead">Axios is a promise-based HTTP client. Compared with the built-in <code>fetch</code>, it converts JSON automatically, <b>throws on 4xx/5xx</b>, and lets us set the base URL once.</p>
+
+  <div class="grid2">
+<script type="text/plain" class="code" data-lang="js" data-title="fetch (built-in)">
+const res = await fetch("http://localhost:1014/api/office/save", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(office),         // manual
+});
+if (!res.ok) { /* 409 does NOT throw! check yourself */ }
+const text = await res.text();          // manual
+</script>
+<script type="text/plain" class="code" data-lang="js" data-title="axios">
+const res = await axios.post(
+  "http://localhost:1014/api/office/save",
+  office                                 // auto JSON
+);
+// 409 → throws → goes to catch
+console.log(res.status, res.data);       // auto parsed
+</script>
+  </div>
+
+  <h3>The four methods we need</h3>
+<script type="text/plain" class="code" data-lang="js" data-title="axios cheat sheet">
+axios.get(url, config)              // READ
+axios.post(url, data, config)       // CREATE
+axios.put(url, data, config)        // UPDATE
+axios.delete(url, config)           // DELETE
+
+// config examples
+{ params: { officeNumber: 101 } }   // → ?officeNumber=101   (for @RequestParam)
+{ params: { status: "CONFIRMED" } } // → ?status=CONFIRMED
+{ signal: controller.signal }       // cancel a request (Ex 6)
+</script>
+
+  <h3>What you get back</h3>
+  <div class="grid2">
+<script type="text/plain" class="code" data-lang="js" data-title="success → response">
+const response = await clinicApi.get("/office/all");
+response.data      // [ {id, name, officeNumber}, … ]
+response.status    // 200
+</script>
+<script type="text/plain" class="code" data-lang="js" data-title="failure → error (in catch)">
+try { … } catch (error) {
+  if (error.response) {        // server answered with 4xx / 5xx
+    error.response.status      // 409
+    error.response.data        // "Office with that number 101 already exists"
+  } else if (error.request) {  // no answer: server down, wrong port, CORS
+    "Network Error"
+  }
+}
+</script>
+  </div>
+  <div class="callout info"><b class="t">Our backend returns plain text messages</b><p>Save, update, and delete return a <code>String</code> like <code>"Office is saved Successfully"</code>. Axios puts it in <code>response.data</code> (or <code>error.response.data</code>), so we can show it to the user directly.</p></div>
+</section>
+
+<!-- ===================================================== SETUP -->
+<section id="setup">
+  <h2><span class="num">E</span> Create the React app (new project)</h2>
+  <p class="lead">A fresh project, created from zero for the clinic.</p>
+<script type="text/plain" class="code" data-lang="bash" data-title="terminal">
+npm create vite@latest clinic-frontend -- --template react
+cd clinic-frontend
+npm install
+npm install axios
+npm run dev          # → http://localhost:5173
+</script>
+  <div class="callout info"><b class="t">Clean the template first</b><p>Delete the demo content in <code>App.jsx</code> and the styles in <code>App.css</code> / <code>index.css</code> that we don't need. Keep <code>main.jsx</code> as it is.</p></div>
+
+  <h3>Folder structure we'll build</h3>
+<script type="text/plain" class="code" data-lang="plaintext" data-title="clinic-frontend/src">
+src/
+├── api/
+│   └── clinicApi.js            ← ONE axios instance + error helper
+├── services/
+│   ├── officeService.js        ← all /office calls
+│   ├── doctorService.js        ← all /doctors calls
+│   ├── patientService.js       ← Ex 7
+│   └── appointmentService.js   ← Ex 8
+├── components/
+│   ├── OfficePage.jsx
+│   ├── DoctorPage.jsx
+│   ├── PatientPage.jsx         ← Ex 7
+│   └── AppointmentPage.jsx     ← Ex 8
+├── App.jsx                     ← simple menu (useState) to switch pages
+└── main.jsx
+</script>
+
+  <h3>The shared Axios instance</h3>
+<script type="text/plain" class="code" data-lang="js" data-title="src/api/clinicApi.js">
+import axios from "axios";
+
+// One place for the backend address
+const clinicApi = axios.create({
+  baseURL: "http://localhost:1014/api",
+  headers: { "Content-Type": "application/json" },
+  timeout: 5000,
+});
+
+// Turn any axios error into a readable message for the user
+export function readError(error) {
+  if (error.response) {
+    const data = error.response.data;
+    const text = typeof data === "string" ? data : JSON.stringify(data);
+    return `${error.response.status}: ${text}`;
+  }
+  if (error.request) {
+    return "Cannot reach the server. Is Spring Boot running on port 1014? (or CORS blocked)";
+  }
+  return error.message;
+}
+
+export default clinicApi;
+</script>
+
+<script type="text/plain" class="code" data-lang="js" data-title="src/services/officeService.js">
+import clinicApi from "../api/clinicApi";
+
+export const getAllOffices = () => clinicApi.get("/office/all");
+export const getOfficeById = (id) => clinicApi.get(`/office/${id}`);
+export const createOffice  = (office) => clinicApi.post("/office/save", office);
+export const updateOffice  = (id, office) => clinicApi.put(`/office/update/${id}`, office);
+export const deleteOffice  = (id) => clinicApi.delete(`/office/delete/${id}`);
+</script>
+
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/App.jsx (simple navigation with useState)">
+import { useState } from "react";
+import OfficePage from "./components/OfficePage";
+import DoctorPage from "./components/DoctorPage";
+
+function App() {
+  const [page, setPage] = useState("offices");
+
+  return (
+    <div style={{ maxWidth: 960, margin: "0 auto", padding: 20 }}>
+      <h1>🩺 Clinic Management System</h1>
+      <nav style={{ display: "flex", gap: 8, marginBottom: 20 }}>
+        <button onClick={() => setPage("offices")}>Offices</button>
+        <button onClick={() => setPage("doctors")}>Doctors</button>
+        {/* Ex 7 & 8: add Patients and Appointments buttons */}
+      </nav>
+
+      {page === "offices" ? <OfficePage /> : <DoctorPage />}
+    </div>
+  );
+}
+
+export default App;
+</script>
+  <div class="callout info"><b class="t">Tip</b><p>Until Exercise 5, create <code>DoctorPage.jsx</code> as a placeholder that just returns <code>&lt;p&gt;Coming soon&lt;/p&gt;</code>.</p></div>
+</section>
+
+<!-- ===================================================== EX 1 -->
+<section id="ex1">
+<div class="exercise" data-ex="1">
+  <div class="head">
+    <div><h3>Exercise 1 · READ: list all offices</h3>
+      <div class="meta"><span class="m get">GET</span><span class="tag">useEffect + []</span><span class="tag">loading / error state</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> when <code>OfficePage</code> opens, load <code>/office/all</code> and show the offices in a table.</p>
+  <ol class="steps">
+    <li>Create three state variables: <code>offices</code> (array), <code>loading</code> (starts <code>true</code>), and <code>error</code> (string).</li>
+    <li>In a <code>useEffect</code> with <code>[]</code>, declare an <code>async</code> function that calls <code>getAllOffices()</code> and stores <code>response.data</code>.</li>
+    <li>Use <code>try / catch / finally</code>: on error, store <code>readError(err)</code>, and <b>always</b> set loading to <code>false</code>.</li>
+    <li>Render "Loading…", the error, an "empty" message, or the table with <code>offices.map(...)</code>. Each row needs <code>key={office.id}</code>.</li>
+  </ol>
+  <div class="callout info"><b class="t">Test the error path too</b><p>Stop Spring Boot and refresh. You should see "Cannot reach the server…", not a blank page.</p></div>
+  <details class="solution"><summary>Solution: OfficePage.jsx (READ only)</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/OfficePage.jsx">
+import { useEffect, useState } from "react";
+import { getAllOffices } from "../services/officeService";
+import { readError } from "../api/clinicApi";
+
+function OfficePage() {
+  const [offices, setOffices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchOffices() {
+      try {
+        const response = await getAllOffices();
+        setOffices(response.data);
+      } catch (err) {
+        setError(readError(err));
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchOffices();
+  }, []); // [] → run once, when the page opens
+
+  if (loading) return <p>Loading offices…</p>;
+  if (error) return <p style={{ color: "crimson" }}>{error}</p>;
+
+  return (
+    <div>
+      <h2>Offices ({offices.length})</h2>
+      {offices.length === 0 ? (
+        <p>No office yet. Create one!</p>
+      ) : (
+        <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%" }}>
+          <thead>
+            <tr><th>Number</th><th>Name</th></tr>
+          </thead>
+          <tbody>
+            {offices.map((office) => (
+              <tr key={office.id}>
+                <td>{office.officeNumber}</td>
+                <td>{office.name}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
+export default OfficePage;
+</script>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================================================== EX 2 -->
+<section id="ex2">
+<div class="exercise" data-ex="2">
+  <div class="head">
+    <div><h3>Exercise 2 · CREATE: add an office</h3>
+      <div class="meta"><span class="m post">POST</span><span class="tag">controlled form</span><span class="tag">handle 409</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> a form (name + office number) that saves an office, shows the server message, and refreshes the table.</p>
+  <ol class="steps">
+    <li>Move the loading logic into a function <code>loadOffices()</code> outside the effect so we can call it again after saving. Call it from <code>useEffect(..., [])</code>.</li>
+    <li>Add state <code>form = { name: "", officeNumber: "" }</code> and <code>message</code>. Use <b>one</b> <code>handleChange</code> for all inputs with <code>[e.target.name]</code>.</li>
+    <li><b>Controlled inputs:</b> give each input <code>value={form.name}</code> so React can also <i>clear</i> the form.</li>
+    <li>In <code>handleSubmit</code>: <code>e.preventDefault()</code>, then <code>createOffice({ ...form, officeNumber: Number(form.officeNumber) })</code>. Java expects an <code>int</code>, not the string <code>"101"</code>.</li>
+    <li>On success: show <code>response.data</code>, clear the form, and call <code>loadOffices()</code>. On error, show <code>readError(err)</code>.</li>
+    <li>Save office <b>101</b> twice. The second time you should see <code>409: Office with that number 101 already exists</code>.</li>
+  </ol>
+  <details class="solution"><summary>Solution: OfficePage.jsx (READ + CREATE)</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="OfficePage.jsx (READ + CREATE)">
+import { useEffect, useState } from "react";
+import { getAllOffices, createOffice } from "../services/officeService";
+import { readError } from "../api/clinicApi";
+
+const emptyForm = { name: "", officeNumber: "" };
+
+function OfficePage() {
+  const [offices, setOffices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [form, setForm] = useState(emptyForm);
+
+  async function loadOffices() {
+    try {
+      setLoading(true);
+      const response = await getAllOffices();
+      setOffices(response.data);
+      setError("");
+    } catch (err) {
+      setError(readError(err));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadOffices();
+  }, []);
+
+  function handleChange(e) {
+    // e.target.name is "name" or "officeNumber"
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();               // stop the page reload
+    setMessage(""); setError("");
+    const payload = { name: form.name, officeNumber: Number(form.officeNumber) };
+    try {
+      const response = await createOffice(payload);
+      setMessage(response.data);      // "Office is saved Successfully"
+      setForm(emptyForm);
+      loadOffices();                  // refresh the table
+    } catch (err) {
+      setError(readError(err));       // e.g. 409 already exists
+    }
+  }
+
+  return (
+    <div>
+      <h2>Offices</h2>
+
+      <form onSubmit={handleSubmit} style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+        <input name="name" placeholder="Office name" value={form.name}
+               onChange={handleChange} required />
+        <input name="officeNumber" type="number" placeholder="Number"
+               value={form.officeNumber} onChange={handleChange} required />
+        <button type="submit">Save</button>
+      </form>
+
+      {message && <p style={{ color: "green" }}>{message}</p>}
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
+
+      {loading ? (
+        <p>Loading…</p>
+      ) : (
+        <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%" }}>
+          <thead>
+            <tr><th>Number</th><th>Name</th></tr>
+          </thead>
+          <tbody>
+            {offices.map((office) => (
+              <tr key={office.id}>
+                <td>{office.officeNumber}</td>
+                <td>{office.name}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
+export default OfficePage;
+</script>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================================================== EX 3 -->
+<section id="ex3">
+<div class="exercise" data-ex="3">
+  <div class="head">
+    <div><h3>Exercise 3 · UPDATE: edit an office</h3>
+      <div class="meta"><span class="m put">PUT</span><span class="tag">reuse the same form</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> an <b>Edit</b> button on each row fills the form. The same form then sends a <code>PUT</code> instead of a <code>POST</code>.</p>
+  <ol class="steps">
+    <li>Add state <code>editingId</code> (starts <code>null</code>).</li>
+    <li><code>startEdit(office)</code>: <code>setEditingId(office.id)</code> and <code>setForm({ name: office.name, officeNumber: office.officeNumber })</code>.</li>
+    <li>In <code>handleSubmit</code>: if <code>editingId</code> is set, call <code>updateOffice(editingId, payload)</code>; otherwise call <code>createOffice(payload)</code>.</li>
+    <li>The button text changes: "Update" or "Save". Add a <b>Cancel</b> button that resets the form and <code>editingId</code>.</li>
+    <li>Test: change office 101 to number 102 when 102 already exists. You should see a <b>409</b>.</li>
+  </ol>
+  <details class="solution"><summary>Solution: edit logic</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="OfficePage.jsx (UPDATE parts)">
+import { getAllOffices, createOffice, updateOffice } from "../services/officeService";
+
+const [editingId, setEditingId] = useState(null);
+
+function startEdit(office) {
+  setEditingId(office.id);
+  setForm({ name: office.name, officeNumber: office.officeNumber });
+  setMessage(""); setError("");
+}
+
+function cancelEdit() {
+  setEditingId(null);
+  setForm(emptyForm);
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  setMessage(""); setError("");
+  const payload = { name: form.name, officeNumber: Number(form.officeNumber) };
+  try {
+    const response = editingId
+      ? await updateOffice(editingId, payload)   // PUT
+      : await createOffice(payload);             // POST
+    setMessage(response.data);
+    cancelEdit();
+    loadOffices();
+  } catch (err) {
+    setError(readError(err));
+  }
+}
+
+// in the form
+<button type="submit">{editingId ? "Update" : "Save"}</button>
+{editingId && <button type="button" onClick={cancelEdit}>Cancel</button>}
+
+// table: add an "Actions" column header, then in each row:
+<td><button onClick={() => startEdit(office)}>Edit</button></td>
+</script>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================================================== EX 4 -->
+<section id="ex4">
+<div class="exercise" data-ex="4">
+  <div class="head">
+    <div><h3>Exercise 4 · DELETE: remove an office</h3>
+      <div class="meta"><span class="m del">DELETE</span><span class="tag">confirm first</span><span class="tag">business rule</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> a <b>Delete</b> button asks for confirmation, deletes the office, and refreshes the table.</p>
+  <ol class="steps">
+    <li><code>handleDelete(office)</code>: stop if <code>window.confirm(...)</code> returns <code>false</code>.</li>
+    <li>Call <code>deleteOffice(office.id)</code>, show the message, and reload.</li>
+    <li>Test the business rule: try to delete an office that has a doctor. You should get <b>409: Cannot delete: a doctor is assigned to this office</b>.</li>
+  </ol>
+  <div class="callout warn"><b class="t">Discussion: why not just delete?</b><p><code>doctor.office_id</code> is a <b>foreign key</b> to <code>office.id</code>. Without our check, PostgreSQL refuses and the user sees an ugly <b>500</b>. Business rules belong in the <b>service</b>, and React only displays the result.</p></div>
+  <details class="solution"><summary>Solution: delete logic</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="OfficePage.jsx (DELETE parts)">
+import { getAllOffices, createOffice, updateOffice, deleteOffice } from "../services/officeService";
+
+async function handleDelete(office) {
+  if (!window.confirm(`Delete office ${office.officeNumber} - ${office.name}?`)) return;
+  setMessage(""); setError("");
+  try {
+    const response = await deleteOffice(office.id);
+    setMessage(response.data);
+    loadOffices();
+  } catch (err) {
+    setError(readError(err));   // 409 when a doctor uses this office
+  }
+}
+
+// in each table row
+<td>
+  <button onClick={() => startEdit(office)}>Edit</button>{" "}
+  <button onClick={() => handleDelete(office)} style={{ color: "crimson" }}>Delete</button>
+</td>
+</script>
+  </div></details>
+  <div class="callout ok"><b class="t">🎉 Office CRUD complete</b><p>Open DevTools → <b>Network</b> and show the class each request: method, URL, status, request payload, and response. It's the best debugging habit for today.</p></div>
+</div>
+</section>
+
+<!-- ===================================================== EX 5 -->
+<section id="ex5">
+<div class="exercise" data-ex="5">
+  <div class="head">
+    <div><h3>Exercise 5 · Doctors page (with the office relationship)</h3>
+      <div class="meta"><span class="tag">Promise.all</span><span class="tag">axios params</span><span class="tag">select dropdown</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> the same CRUD as Office, for doctors. The new difficulty is that a doctor <b>belongs to an office</b>, and the backend expects it as <code>?officeNumber=</code>, not in the body.</p>
+  <ol class="steps">
+    <li>Create <code>doctorService.js</code> (below). Axios <code>params</code> become <code>?officeNumber=101</code> for <code>@RequestParam</code>.</li>
+    <li>In <code>DoctorPage</code>, load doctors <b>and</b> offices in one effect with <code>Promise.all</code> (two requests in parallel).</li>
+    <li>Form fields: first name, last name, date of birth (<code>type="date"</code> gives <code>"1985-03-12"</code>, which is what <code>LocalDate</code> expects), and a <b>dropdown</b> of offices.</li>
+    <li>The dropdown shows only <b>free</b> offices, plus the current office when editing.</li>
+    <li>Table: name, date of birth, <code>doctor.office?.officeNumber</code> (<code>?.</code> protects against a missing office), specializations (<code>d.specializations.map(s =&gt; s.name).join(", ")</code>), and Edit / Delete.</li>
+  </ol>
+<script type="text/plain" class="code" data-lang="js" data-title="src/services/doctorService.js">
+import clinicApi from "../api/clinicApi";
+
+export const getAllDoctors = () => clinicApi.get("/doctors/all");
+export const createDoctor  = (doctor, officeNumber) =>
+  clinicApi.post("/doctors/save", doctor, { params: { officeNumber } });
+export const updateDoctor  = (id, doctor, officeNumber) =>
+  clinicApi.put(`/doctors/update/${id}`, doctor, { params: { officeNumber } });
+export const deleteDoctor  = (id) => clinicApi.delete(`/doctors/delete/${id}`);
+export const searchDoctors = (name, signal) =>
+  clinicApi.get("/doctors/search", { params: { name }, signal });
+</script>
+  <details class="solution"><summary>Solution: DoctorPage.jsx</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/DoctorPage.jsx">
+import { useEffect, useState } from "react";
+import { getAllDoctors, createDoctor, updateDoctor, deleteDoctor } from "../services/doctorService";
+import { getAllOffices } from "../services/officeService";
+import { readError } from "../api/clinicApi";
+
+const emptyForm = { firstName: "", lastName: "", dateOfBirth: "", officeNumber: "" };
+
+function DoctorPage() {
+  const [doctors, setDoctors] = useState([]);
+  const [offices, setOffices] = useState([]);
+  const [form, setForm] = useState(emptyForm);
+  const [editingId, setEditingId] = useState(null);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  async function loadData() {
+    try {
+      // two requests at the same time
+      const [doctorRes, officeRes] = await Promise.all([getAllDoctors(), getAllOffices()]);
+      setDoctors(doctorRes.data);
+      setOffices(officeRes.data);
+    } catch (err) {
+      setError(readError(err));
+    }
+  }
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  // offices already used by OTHER doctors
+  const usedNumbers = doctors
+    .filter((d) => d.id !== editingId)
+    .map((d) => d.office?.officeNumber);
+  const freeOffices = offices.filter((o) => !usedNumbers.includes(o.officeNumber));
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  function startEdit(doctor) {
+    setEditingId(doctor.id);
+    setForm({
+      firstName: doctor.firstName,
+      lastName: doctor.lastName,
+      dateOfBirth: doctor.dateOfBirth,
+      officeNumber: doctor.office?.officeNumber ?? "",
+    });
+  }
+
+  function resetForm() {
+    setEditingId(null);
+    setForm(emptyForm);
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setMessage(""); setError("");
+    const { officeNumber, ...doctor } = form;   // officeNumber goes in the URL, not the body
+    try {
+      const response = editingId
+        ? await updateDoctor(editingId, doctor, Number(officeNumber))
+        : await createDoctor(doctor, Number(officeNumber));
+      setMessage(response.data);
+      resetForm();
+      loadData();
+    } catch (err) {
+      setError(readError(err));
+    }
+  }
+
+  async function handleDelete(doctor) {
+    if (!window.confirm(`Delete Dr. ${doctor.firstName} ${doctor.lastName}?`)) return;
+    setMessage(""); setError("");
+    try {
+      const response = await deleteDoctor(doctor.id);
+      setMessage(response.data);
+      loadData();
+    } catch (err) {
+      setError(readError(err));   // 409 when the doctor has appointments
+    }
+  }
+
+  return (
+    <div>
+      <h2>Doctors</h2>
+      <form onSubmit={handleSubmit} style={{ display: "grid", gap: 8, maxWidth: 400 }}>
+        <input name="firstName" placeholder="First name" value={form.firstName} onChange={handleChange} required />
+        <input name="lastName" placeholder="Last name" value={form.lastName} onChange={handleChange} required />
+        <input name="dateOfBirth" type="date" value={form.dateOfBirth} onChange={handleChange} required />
+        <select name="officeNumber" value={form.officeNumber} onChange={handleChange} required>
+          <option value="">-- choose a free office --</option>
+          {freeOffices.map((o) => (
+            <option key={o.id} value={o.officeNumber}>{o.officeNumber} - {o.name}</option>
+          ))}
+        </select>
+        <div>
+          <button type="submit">{editingId ? "Update" : "Save"}</button>{" "}
+          {editingId && <button type="button" onClick={resetForm}>Cancel</button>}
+        </div>
+      </form>
+
+      {message && <p style={{ color: "green" }}>{message}</p>}
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
+
+      <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%", marginTop: 16 }}>
+        <thead>
+          <tr><th>Name</th><th>Date of birth</th><th>Office</th><th>Specializations</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {doctors.map((d) => (
+            <tr key={d.id}>
+              <td>{d.firstName} {d.lastName}</td>
+              <td>{d.dateOfBirth}</td>
+              <td>{d.office ? `${d.office.officeNumber} - ${d.office.name}` : "—"}</td>
+              <td>{d.specializations.map((s) => s.name).join(", ") || "—"}</td>
+              <td>
+                <button onClick={() => startEdit(d)}>Edit</button>{" "}
+                <button onClick={() => handleDelete(d)} style={{ color: "crimson" }}>Delete</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default DoctorPage;
+</script>
+  </div></details>
+  <div class="callout info"><b class="t">Bonus</b><p>Add a specialization dropdown + "Add" button on each row. It calls <code>clinicApi.put(`/doctors/${d.id}/specializations/${specId}`)</code>, then <code>loadData()</code>. A "×" next to each specialization name calls <code>clinicApi.delete(...)</code> on the same URL.</p></div>
+</div>
+</section>
+
+<!-- ===================================================== EX 6 -->
+<section id="ex6">
+<div class="exercise" data-ex="6">
+  <div class="head">
+    <div><h3>Exercise 6 · Live search: useEffect with a dependency + cleanup</h3>
+      <div class="meta"><span class="m get">GET</span><span class="tag">[search]</span><span class="tag">debounce</span><span class="tag">AbortController</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> a search box above the doctors table. While the user types, show the doctors whose first name contains the text. The backend is ready: <code>GET /api/doctors/search?name=je</code>, which uses our repository method <code>findByFirstNameContainingIgnoreCase</code>.</p>
+  <ol class="steps">
+    <li>Add state <code>search</code> and an input above the table.</li>
+    <li><code>useEffect(() =&gt; { … }, [search])</code>: the effect re-runs every time <code>search</code> changes.</li>
+    <li><b>Debounce:</b> wait 400 ms after the last key press with <code>setTimeout</code>, so typing "Jonathan" doesn't send 8 requests.</li>
+    <li><b>Cleanup:</b> return a function that clears the timer and <b>aborts</b> the previous request, so a slow old response can't overwrite a newer one.</li>
+  </ol>
+  <details class="solution"><summary>Solution</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="DoctorPage.jsx (search effect)">
+import axios from "axios";
+import { searchDoctors } from "../services/doctorService";
+
+const [search, setSearch] = useState("");
+
+useEffect(() => {
+  const controller = new AbortController();
+
+  const timer = setTimeout(async () => {
+    try {
+      const response = await searchDoctors(search, controller.signal);
+      setDoctors(response.data);
+    } catch (err) {
+      if (!axios.isCancel(err)) setError(readError(err));  // ignore aborted requests
+    }
+  }, 400);
+
+  // CLEANUP: runs before the next effect (= next key press) and on unmount
+  return () => {
+    clearTimeout(timer);
+    controller.abort();
+  };
+}, [search]);   // ← re-run whenever search changes
+
+// JSX, above the table
+<input placeholder="Search doctor by first name…" value={search}
+       onChange={(e) => setSearch(e.target.value)} />
+</script>
+  <div class="callout info"><b class="t">Teaching moment</b><p>This effect also runs on mount (search = ""), and an empty search returns all doctors. So it can <b>replace</b> the doctor part of <code>loadData()</code>. Ask the class: "Which effect now loads the doctors, and which one loads the offices?"</p></div>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================================================== EX 7 -->
+<section id="ex7">
+<div class="exercise" data-ex="7">
+  <div class="head">
+    <div><h3>Exercise 7 · Patients page (homework)</h3>
+      <div class="meta"><span class="tag">individual work</span><span class="tag">full CRUD</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p>The backend is ready (<code>/api/patients</code>, see the Patient tab in Part B). Build the frontend on your own:</p>
+  <ol class="steps">
+    <li><code>patientService.js</code> with <code>getAllPatients</code>, <code>createPatient</code>, <code>updatePatient</code>, <code>deletePatient</code>.</li>
+    <li><code>PatientPage.jsx</code> + a "Patients" button in <code>App.jsx</code>. You now have 3+ pages, so switch from a ternary to <code>{page === "patients" &amp;&amp; &lt;PatientPage /&gt;}</code>.</li>
+    <li>Form: social security number, first name (<b>required</b>: the column is <code>nullable = false</code>), last name, date of birth.</li>
+    <li>Show "Loading…" while fetching, a friendly message when the list is empty, and the server message (green) or error (red) after every action.</li>
+    <li>Test the rules: the same SSN twice → <b>409</b>. Delete a patient with appointments → <b>409</b>.</li>
+    <li>Bonus: show each patient's <b>age</b>, computed from <code>dateOfBirth</code>.</li>
+  </ol>
+  <div class="callout warn"><b class="t">Remember</b><p>JSON keys must match the Java <b>field names</b> (<code>ssNumber</code>, <code>firstName</code>, …), not the database column names (<code>social_security_number</code>).</p></div>
+</div>
+</section>
+
+<!-- ===================================================== EX 8 -->
+<section id="ex8">
+<div class="exercise" data-ex="8">
+  <div class="head">
+    <div><h3>Exercise 8 · Appointments page (challenge)</h3>
+      <div class="meta"><span class="tag">@ManyToOne × 2</span><span class="tag">enum status</span><span class="tag">useEffect([selectedDoctorId])</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p>The backend is ready (<code>/api/appointments</code>, see the Appointment tab in Part B).</p>
+  <ol class="steps">
+    <li><b>Book:</b> a form with a <b>patient dropdown</b>, a <b>doctor dropdown</b>, date, and reason. Load both lists in one effect with <code>Promise.all</code>. Send <code>patientId</code> and <code>doctorId</code> with <code>params</code>.</li>
+    <li><b>Filter:</b> a "Doctor" dropdown above the table. Store <code>selectedDoctorId</code> and load <code>/appointments/doctor/{id}</code> in <code>useEffect(…, [selectedDoctorId])</code>. When nothing is selected, load <code>/appointments/all</code>.</li>
+    <li><b>Table:</b> date, patient name, doctor name, reason, and status (a coloured badge per status).</li>
+    <li><b>Status buttons:</b> Confirm / Complete / Cancel call <code>clinicApi.put(`/appointments/status/${id}`, null, { params: { status: "CONFIRMED" } })</code>. Hide buttons that make no sense (none on a cancelled or completed appointment).</li>
+    <li><b>Edit &amp; delete</b> like the other pages.</li>
+    <li>Discussion: the backend refuses past dates. Should React <i>also</i> block them (<code>&lt;input type="date" min={today}&gt;</code>)? Why do we keep the server check anyway?</li>
+  </ol>
+  <div class="callout info"><b class="t">Hint: <code>put</code> with no body</b><p>The signature is <code>put(url, data, config)</code>. When there's no body, pass <code>null</code> as <code>data</code> so <code>{ params }</code> lands in the right place.</p></div>
+  <div class="callout ok"><b class="t">Extra bonus</b><p>A <b>Specializations</b> page (CRUD on <code>/api/specializations</code>). It's the simplest entity, so it's good practice to do it without looking at the Office solution.</p></div>
+</div>
+</section>
+
+<!-- ===================================================== ERRORS -->
+<section id="errors">
+  <h2><span class="num">⚑</span> Common errors &amp; fixes</h2>
+  <p class="lead">Keep this open during the lab. Always look at the <b>browser console</b>, the <b>Network</b> tab, <b>and</b> the Spring Boot console.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>You see…</th><th>Meaning</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><code>…has been blocked by CORS policy</code></td><td>Spring did not allow origin <code>localhost:5173</code></td><td>Check <code>CorsConfig</code> (A4): exact origin, no trailing <code>/</code>, method listed. Restart Spring.</td></tr>
+        <tr><td><code>AxiosError: Network Error</code> / <code>ERR_CONNECTION_REFUSED</code></td><td>Backend not running, wrong port, or CORS</td><td>Is Spring running on <b>1014</b>? Is <code>baseURL</code> <code>http://</code> (not https)?</td></tr>
+        <tr><td><code>404 Not Found</code> with an HTML/JSON error page</td><td>The URL matches no mapping</td><td>Compare with the controller: <code>/api/office</code> (singular) vs <code>/api/doctors</code>, <code>/api/patients</code> (plural)!</td></tr>
+        <tr><td><code>404</code> with "… not found"</td><td>Our service: that id doesn't exist</td><td>Reload the list. The record was probably deleted.</td></tr>
+        <tr><td><code>405 Method Not Allowed</code></td><td>Right URL, wrong HTTP method</td><td><code>put</code> vs <code>post</code>? Is <code>@PutMapping</code> there?</td></tr>
+        <tr><td><code>400 Bad Request</code></td><td>Missing <code>@RequestParam</code>, invalid UUID, or wrong enum</td><td>Use <code>{ params: { … } }</code>; <code>Number(...)</code> for numbers; status in CAPITALS.</td></tr>
+        <tr><td><code>415 Unsupported Media Type</code></td><td>Body not sent as JSON</td><td>Send a JS object (Axios sets JSON), not <code>FormData</code>.</td></tr>
+        <tr><td><code>409 Conflict</code></td><td>A business rule from our service</td><td>Not a bug! Show <code>error.response.data</code> to the user.</td></tr>
+        <tr><td><code>500</code> + "Infinite recursion" / "nesting depth" in the logs</td><td>A bidirectional relationship serialized in a loop</td><td><code>@JsonIgnore</code> on the back-reference (A3).</td></tr>
+        <tr><td><code>500</code> + "violates foreign key constraint"</td><td>Deleting a row that another table still references</td><td>Check in the service first and return 409 (see Part B).</td></tr>
+        <tr><td>Every office save says "already exists"</td><td><code>Optional != null</code> bug</td><td>Use <code>existsByOfficeNumber</code> (A2).</td></tr>
+        <tr><td>Spring won't start: "…expects at least 2 arguments"</td><td>Derived query with too few parameters</td><td>Fix <code>findByFirstNameOrLastName</code> (A1).</td></tr>
+        <tr><td>Spring won't start: "No property 'xyz' found for type…"</td><td>A repository method name doesn't match a field</td><td>Use the Java field names exactly: <code>existsBySsNumber</code>, <code>findByDoctor_Id</code>…</td></tr>
+        <tr><td>Requests repeat forever in the Network tab</td><td><code>setState</code> in an effect with no / wrong dependency array</td><td>Add <code>[]</code>, or only the values the effect truly depends on.</td></tr>
+        <tr><td>Each request appears twice (dev only)</td><td>React <code>StrictMode</code></td><td>Normal. See <a href="#useeffect">section C</a>.</td></tr>
+        <tr><td><code>Cannot read properties of undefined (reading 'map')</code></td><td>State is <code>undefined</code> or not an array</td><td><code>useState([])</code>, and store <code>response.data</code> (not <code>response</code>).</td></tr>
+        <tr><td>Warning: Each child in a list should have a unique "key"</td><td>Missing <code>key</code> in <code>.map()</code></td><td><code>key={office.id}</code>. Use the database id, not the index.</td></tr>
+        <tr><td>The form doesn't clear after saving</td><td>Uncontrolled input (no <code>value=</code>)</td><td>Add <code>value={form.xxx}</code> to every input.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== WRAP -->
+<section id="wrap">
+  <h2><span class="num">✓</span> End-of-lesson self-check</h2>
+  <p class="lead">Ask these at the end. Students should answer without looking at the code.</p>
+  <div class="card">
+    <ol class="steps">
+      <li>Why must API calls go inside <code>useEffect</code> and not directly in the component body?</li>
+      <li>What's the difference between <code>[]</code>, <code>[search]</code>, and no dependency array?</li>
+      <li>When does a cleanup function run? Why did we need one in Exercise 6?</li>
+      <li>Where do you find the server's message in an Axios error? And in a success response?</li>
+      <li>Why does <code>officeNumber</code> go in <code>params</code> for doctors, but in the body for offices?</li>
+      <li>Why do we check "doctor assigned to office" in the service instead of letting the database fail?</li>
+      <li>What does <code>@JsonIgnore</code> solve, and on which side of the relationship do we put it?</li>
+      <li>What's the difference between status 404 and 409 in our API?</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>
+(function(){
+  /* ---------- render code blocks ---------- */
+  const langMap = { jsx: "javascript", js: "javascript", java: "java", bash: "bash", plaintext: "plaintext" };
+  document.querySelectorAll('script.code[type="text/plain"]').forEach(function(s){
+    const text = s.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+    const wrap = document.createElement("div");
+    wrap.className = "codeblock";
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const label = document.createElement("span");
+    label.textContent = s.dataset.title || s.dataset.lang || "";
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = "Copy";
+    btn.addEventListener("click", function(){
+      const done = function(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy"; }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      else { fallbackCopy(text); done(); }
+    });
+    bar.append(label, btn);
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.className = "language-" + (langMap[s.dataset.lang] || "plaintext");
+    code.textContent = text;
+    pre.appendChild(code);
+    wrap.append(bar, pre);
+    s.replaceWith(wrap);
+    if (window.hljs) { try { hljs.highlightElement(code); } catch(e){} }
+  });
+  function fallbackCopy(t){
+    const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch(e){} ta.remove();
+  }
+
+  /* ---------- storage helpers ---------- */
+  function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll(".tabs").forEach(function(tabs){
+    const buttons = tabs.querySelectorAll("button[data-target]");
+    function show(id){
+      buttons.forEach(function(b){
+        const on = b.dataset.target === id;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        const panel = document.getElementById(b.dataset.target);
+        if (panel) panel.hidden = !on;
+      });
+      set("clinic-tab-" + tabs.dataset.tabs, id);
+    }
+    buttons.forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.target); }); });
+    const saved = get("clinic-tab-" + tabs.dataset.tabs);
+    if (saved && document.getElementById(saved)) show(saved);
+  });
+
+  /* ---------- theme ---------- */
+  const root = document.documentElement;
+  const hlLight = document.getElementById("hl-light"), hlDark = document.getElementById("hl-dark");
+  function isDark(){
+    const t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncHl(){ const d = isDark(); hlDark.disabled = !d; hlLight.disabled = d; }
+  const savedTheme = get("clinic-theme"); if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  syncHl();
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncHl);
+  document.getElementById("btnTheme").addEventListener("click", function(){
+    const next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next); set("clinic-theme", next); syncHl();
+  });
+
+  /* ---------- presenter mode ---------- */
+  const bp = document.getElementById("btnPresenter");
+  if (get("clinic-presenter") === "1") document.body.classList.add("presenter");
+  bp.addEventListener("click", function(){
+    document.body.classList.toggle("presenter");
+    set("clinic-presenter", document.body.classList.contains("presenter") ? "1" : "0");
+  });
+
+  /* ---------- solutions toggle ---------- */
+  const bs = document.getElementById("btnSolutions");
+  let open = false;
+  bs.addEventListener("click", function(){
+    open = !open;
+    document.querySelectorAll("details.solution").forEach(function(d){ d.open = open; });
+    bs.textContent = open ? "🙈 Hide solutions" : "👁 Show solutions";
+  });
+
+  /* ---------- exercise progress ---------- */
+  const exercises = document.querySelectorAll(".exercise[data-ex]");
+  function updateProgress(){
+    const done = document.querySelectorAll(".exercise.is-done").length;
+    document.getElementById("progressBar").style.width = (done / exercises.length * 100) + "%";
+    document.getElementById("progressLabel").textContent = done + " / " + exercises.length + " exercises done";
+  }
+  exercises.forEach(function(ex){
+    const cb = ex.querySelector(".done input");
+    const key = "clinic-ex-" + ex.dataset.ex;
+    if (get(key) === "1") { cb.checked = true; ex.classList.add("is-done"); }
+    cb.addEventListener("change", function(){
+      ex.classList.toggle("is-done", cb.checked); set(key, cb.checked ? "1" : "0"); updateProgress();
+    });
+  });
+  updateProgress();
+
+  /* ---------- active TOC link ---------- */
+  const links = Array.from(document.querySelectorAll("nav.toc a[href^='#']"));
+  const map = new Map(links.map(function(a){ return [a.getAttribute("href").slice(1), a]; }));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          links.forEach(function(a){ a.classList.remove("active"); });
+          const a = map.get(en.target.id); if (a) a.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

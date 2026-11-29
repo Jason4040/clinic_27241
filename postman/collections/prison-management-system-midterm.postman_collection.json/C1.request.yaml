@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/wardens/by-duty?name=esc
+method: GET
+queryParams:
+  name: esc
+order: 20000

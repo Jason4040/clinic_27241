@@ -1,0 +1,9 @@
+$kind: http-request
+name: F2
+description: ""
+url: http://localhost:8082/api/visits/between?start=2026-10-28&end=2026-10-28
+method: GET
+queryParams:
+  start: 2026-10-28
+  end: 2026-10-28
+order: 55000

@@ -1,0 +1,39 @@
+$kind: http-request
+name: http://localhost:8082/api/wardens/save
+description: ""
+url: http://localhost:8082/api/wardens/save
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"firstName\": \"Jean\",\r
+
+    \  \"lastName\": \"Habimana\",\r
+
+    \  \"badgeNumber\": \"BDG-001\",\r
+
+    \  \"block\": {\r
+
+    \    \"blockNumber\": 1\r
+
+    \  },\r
+
+    \  \"duties\": [\r
+
+    \    {\r
+
+    \      \"id\": \"97fa976b-06de-47d0-8b91-f2aec0885d73\"\r
+
+    \    },\r
+
+    \    {\r
+
+    \      \"id\": \"fa2bab52-0bdc-44af-858d-517d1fd47c50\"\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+order: 8000

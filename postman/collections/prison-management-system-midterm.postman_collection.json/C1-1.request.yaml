@@ -1,0 +1,8 @@
+$kind: http-request
+name: C1
+description: ""
+url: http://localhost:8082/api/wardens/by-duty?name=ZZZ
+method: GET
+queryParams:
+  name: ZZZ
+order: 21000

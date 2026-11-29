@@ -1,0 +1,11 @@
+$kind: http-request
+name: D4
+description: ""
+url: http://localhost:8082/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478cb/block?blockNumber=4
+method: PATCH
+queryParams:
+  blockNumber: "4"
+body:
+  type: json
+  content: ""
+order: 42000

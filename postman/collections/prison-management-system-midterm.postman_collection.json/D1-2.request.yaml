@@ -1,0 +1,31 @@
+$kind: http-request
+name: D1
+description: ""
+url: http://localhost:8082/api/visits/save
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"visitDate\": \"2026-12-01\",\r
+
+    \  \"visitorName\": \"Throwaway Visitor\",\r
+
+    \  \"relationship\": \"Friend\",\r
+
+    \  \"inmate\": {\r
+
+    \    \"id\": \"{{inmate_INM2026034}}\"\r
+
+    \  },\r
+
+    \  \"warden\": {\r
+
+    \    \"id\": \"{{warden_Eric}}\"\r
+
+    \  },\r
+
+    \  \"status\": \"CONDUCTED\"\r
+
+    }"
+order: 28000

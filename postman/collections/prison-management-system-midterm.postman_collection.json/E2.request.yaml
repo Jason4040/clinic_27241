@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/visit-notes/inmate/INM-0000
+method: GET
+order: 48000

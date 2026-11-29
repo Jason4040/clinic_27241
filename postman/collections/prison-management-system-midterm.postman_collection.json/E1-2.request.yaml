@@ -1,0 +1,19 @@
+$kind: http-request
+name: E1
+description: ""
+url: http://localhost:8082/api/visit-notes/save?visitId=e3a10d2a-2382-4257-bfeb-1e34658f55bc
+method: POST
+queryParams:
+  visitId: e3a10d2a-2382-4257-bfeb-1e34658f55bc
+body:
+  type: json
+  content: "{\r
+
+    \  \"subject\": \"Family visit\",\r
+
+    \  \"observation\": \"No prohibited items found\",\r
+
+    \  \"durationMinutes\": 30\r
+
+    }"
+order: 47000

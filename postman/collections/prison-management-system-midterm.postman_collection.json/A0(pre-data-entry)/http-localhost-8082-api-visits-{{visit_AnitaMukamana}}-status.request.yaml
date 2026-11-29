@@ -1,0 +1,8 @@
+$kind: http-request
+name: http://localhost:8082/api/visits/{{visit_AnitaMukamana}}/status
+description: ""
+url: http://localhost:8082/api/visits/edfddaf0-95d4-451b-9c1e-e33723954216/status?status=APPROVED
+method: PATCH
+queryParams:
+  status: APPROVED
+order: 20000

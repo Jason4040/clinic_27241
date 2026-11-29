@@ -1,0 +1,1641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Router Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hl-light">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hl-dark" disabled>
+<style>
+:root{
+  --bg:#f6f8f8; --surface:#ffffff; --surface-2:#eef3f3; --text:#14201f; --muted:#5a6b69;
+  --border:#d7e2e1; --accent:#0f766e; --accent-soft:#d5f0ec; --accent-text:#0b5a54;
+  --warn:#b45309; --warn-soft:#fdf0dc; --danger:#b42318; --danger-soft:#fde4e1;
+  --info:#1d4ed8; --info-soft:#e0e9fd; --ok:#15803d; --ok-soft:#dcf3e3;
+  --code-bg:#f3f6f6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --base:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1514; --surface:#151f1e; --surface-2:#1b2827; --text:#e4eeec; --muted:#93a7a4;
+    --border:#2a3a38; --accent:#2dd4bf; --accent-soft:#123a35; --accent-text:#7ee8d9;
+    --warn:#fbbf24; --warn-soft:#3a2c10; --danger:#f87171; --danger-soft:#3b1716;
+    --info:#93b4ff; --info-soft:#18264a; --ok:#4ade80; --ok-soft:#123321;
+    --code-bg:#0f1918; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#151f1e; --surface-2:#1b2827; --text:#e4eeec; --muted:#93a7a4;
+  --border:#2a3a38; --accent:#2dd4bf; --accent-soft:#123a35; --accent-text:#7ee8d9;
+  --warn:#fbbf24; --warn-soft:#3a2c10; --danger:#f87171; --danger-soft:#3b1716;
+  --info:#93b4ff; --info-soft:#18264a; --ok:#4ade80; --ok-soft:#123321;
+  --code-bg:#0f1918; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--base);line-height:1.6}
+body.presenter{--base:20px}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:.1em .35em;border-radius:5px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px 24px 24px;border-right:1px solid var(--border)}
+nav.toc .brand{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+nav.toc .sub{color:var(--muted);font-size:.8rem;margin-bottom:18px}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li a{display:block;padding:5px 10px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.88rem}
+nav.toc li a:hover{background:var(--surface-2);color:var(--text)}
+nav.toc li a.active{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+nav.toc .group{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 10px 4px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+button{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 10px;border-radius:8px}
+button:hover{border-color:var(--accent)}
+main{padding:32px 48px 96px;min-width:0}
+header.hero{background:linear-gradient(135deg,var(--accent-soft),var(--surface));border:1px solid var(--border);border-radius:18px;padding:32px;margin-bottom:32px}
+.hero .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.hero h1{font-size:2.1rem;line-height:1.15;margin:8px 0 10px}
+.hero p{color:var(--muted);margin:0;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border)}
+section{margin:0 0 56px}
+section>h2{font-size:1.55rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+section>h2 .num{font-size:.8rem;background:var(--accent);color:var(--surface);border-radius:8px;padding:2px 8px}
+section>.lead{color:var(--muted);margin:0 0 18px}
+h3{font-size:1.15rem;margin:28px 0 8px}
+h4{margin:18px 0 6px;font-size:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.callout{border-radius:12px;padding:14px 18px;margin:14px 0;border:1px solid transparent}
+.callout b.t{display:block;margin-bottom:2px}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.callout.warn b.t{color:var(--warn)}
+.callout.danger{background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 30%,transparent)}
+.callout.danger b.t{color:var(--danger)}
+.callout.info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 30%,transparent)}
+.callout.info b.t{color:var(--info)}
+.callout.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.callout.ok b.t{color:var(--ok)}
+.callout p{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tablewrap table{margin:0}
+.m{font-family:var(--mono);font-size:.78rem;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.m.get{background:var(--info-soft);color:var(--info)}
+.m.post{background:var(--ok-soft);color:var(--ok)}
+.m.put{background:var(--warn-soft);color:var(--warn)}
+.m.del{background:var(--danger-soft);color:var(--danger)}
+.tag{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.tag.new{background:var(--ok-soft);color:var(--ok)}
+.tag.exists{background:var(--info-soft);color:var(--info)}
+.codeblock{margin:12px 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code-bg)}
+.codeblock .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--border);background:var(--surface-2);font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+.codeblock .bar button{padding:3px 9px;font-size:.75rem;flex:none}
+.codeblock pre{margin:0;padding:14px 16px;overflow-x:auto}
+.codeblock pre code{background:none;padding:0;font-size:.84rem;line-height:1.55;display:block}
+.codeblock pre code.hljs{background:transparent;padding:0}
+details.solution{border:1px dashed var(--accent);border-radius:12px;margin:14px 0;background:var(--surface)}
+details.solution>summary{cursor:pointer;padding:10px 16px;font-weight:600;color:var(--accent-text);list-style:none}
+details.solution>summary::-webkit-details-marker{display:none}
+details.solution>summary::before{content:"▸ "}
+details.solution[open]>summary::before{content:"▾ "}
+details.solution .inner{padding:0 16px 10px}
+.exercise{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:14px;padding:20px 22px;margin:22px 0;box-shadow:var(--shadow)}
+.exercise .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.exercise .head h3{margin:0}
+.exercise .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.done{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer;user-select:none}
+.done input{width:18px;height:18px;accent-color:var(--accent)}
+.exercise.is-done{border-left-color:var(--ok);opacity:.85}
+ol.steps{padding-left:22px}
+ol.steps li{margin:6px 0}
+.diagram{width:100%;height:auto;display:block}
+.diagram text{font-family:var(--font);fill:var(--text)}
+.diagram .muted{fill:var(--muted)}
+.diagram .box{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.diagram .box.acc{fill:var(--accent-soft);stroke:var(--accent)}
+.diagram .arrow{stroke:var(--accent);stroke-width:2;fill:none}
+.diagram .arrow.back{stroke:var(--muted);stroke-dasharray:5 4}
+.diagram .ah{fill:var(--accent)}
+.diagram .ah.back{fill:var(--muted)}
+.agenda{display:grid;gap:8px}
+.agenda .row{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+.agenda .row b{color:var(--accent-text);font-family:var(--mono);font-size:.85rem}
+.progress{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.progress-label{font-size:.75rem;color:var(--muted);margin-top:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:1px solid var(--border);padding-bottom:8px}
+.tabs button{border-radius:999px;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabpanel[hidden]{display:none}
+.tabpanel>.lead{color:var(--muted);margin:14px 0 4px}
+.known{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.known span{font-size:.82rem;padding:4px 10px;border-radius:8px;background:var(--ok-soft);color:var(--ok)}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc .group{display:none}
+  main{padding:20px 16px 64px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  header.hero{padding:22px}
+  .hero h1{font-size:1.6rem}
+  .agenda .row{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  nav.toc,.tabs,.tools{display:none}.layout{display:block}
+  .tabpanel[hidden]{display:block}
+}
+.pg-urlbar{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);overflow:hidden}
+.pg-origin{padding:8px 4px 8px 12px;font-family:var(--mono);font-size:.85rem;color:var(--muted);white-space:nowrap}
+.pg-urlbar input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-family:var(--mono);font-size:.9rem;padding:8px 12px 8px 0;outline:none}
+.pg-urlbar:focus-within{border-color:var(--accent)}
+.pg-examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pg-examples button{font-family:var(--mono);font-size:.75rem;padding:3px 8px}
+#pgRoutes td{font-family:var(--mono);font-size:.78rem;padding:6px 10px}
+#pgRoutes tr.hit td{background:var(--accent-soft);color:var(--accent-text);font-weight:700}
+#pgRoutes tr.cand td{background:var(--warn-soft)}
+.pg-result{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--surface-2);font-size:.9rem}
+.pg-result .k{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+.pg-result .k:first-child{margin-top:0}
+.pg-result pre{margin:4px 0 0;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-all}
+.pg-tree{margin:6px 0 0;font-family:var(--mono);font-size:.82rem}
+.pg-tree div{border:1.5px solid var(--accent);border-radius:8px;padding:6px 10px;margin-top:6px;background:var(--surface)}
+.pg-legend{font-size:.75rem;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Lesson contents">
+  <div class="brand">🩺 Clinic Lab · Part 3</div>
+  <div class="sub">React Router: real pages &amp; URLs for the clinic frontend</div>
+  <ol>
+    <li class="group">Orientation</li>
+    <li><a href="#agenda">Today's plan</a></li>
+    <li><a href="#why">Why a router?</a></li>
+    <li class="group">Concepts</li>
+    <li><a href="#install">A. Install &amp; BrowserRouter</a></li>
+    <li><a href="#routes">B. Routes &amp; Route</a></li>
+    <li><a href="#links">C. Link &amp; NavLink</a></li>
+    <li><a href="#layout">D. Layout &amp; Outlet</a></li>
+    <li><a href="#params">E. URL params</a></li>
+    <li><a href="#navigate">F. useNavigate</a></li>
+    <li><a href="#search">G. Query string</a></li>
+    <li><a href="#playground">Route matcher playground</a></li>
+    <li class="group">Hands-on (React)</li>
+    <li><a href="#ex1">Ex 1 · Replace useState menu</a></li>
+    <li><a href="#ex2">Ex 2 · Layout, NavLink, 404</a></li>
+    <li><a href="#ex3">Ex 3 · Doctor detail page</a></li>
+    <li><a href="#ex4">Ex 4 · Office form pages</a></li>
+    <li><a href="#ex5">Ex 5 · Search in the URL</a></li>
+    <li><a href="#ex6">Ex 6 · Patients (homework)</a></li>
+    <li><a href="#ex7">Ex 7 · Nested tabs (challenge)</a></li>
+    <li class="group">Reference</li>
+    <li><a href="#cheatsheet">Cheat sheet</a></li>
+    <li><a href="#errors">Common errors</a></li>
+    <li><a href="#wrap">Self-check</a></li>
+  </ol>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="progress-label" id="progressLabel">0 / 7 exercises done</div>
+  <div class="tools">
+    <button id="btnPresenter" title="Bigger text for the projector">🔍 Presenter</button>
+    <button id="btnSolutions">👁 Show solutions</button>
+    <button id="btnTheme">🌓 Theme</button>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Web Technology &amp; Internet · ReactJS · Monday group</div>
+  <h1>Clinic Management System: pages and URLs with React Router</h1>
+  <p>Last time, our <code>clinic-frontend</code> learned to talk to the Spring Boot API with <b>Axios</b> and to load data with <b>useEffect</b>. But it still switches pages with a <code>useState</code> menu: the URL never changes, refresh always goes back to Offices, and the browser's back button leaves the app. Today we give every screen its <b>own URL</b> with <b>React Router</b>.</p>
+  <div class="chips">
+    <span class="chip">🧭 React Router v7 (declarative mode)</span>
+    <span class="chip">🔗 Link · NavLink</span>
+    <span class="chip">🧱 Layout + Outlet</span>
+    <span class="chip">🆔 useParams</span>
+    <span class="chip">↪️ useNavigate</span>
+    <span class="chip">🔎 useSearchParams</span>
+    <span class="chip">🍃 Same backend · port 1014</span>
+  </div>
+</header>
+
+<!-- ===================================================== AGENDA -->
+<section id="agenda">
+  <h2><span class="num">0</span> Today's plan</h2>
+  <p class="lead">A suggested flow. Adjust the timing to the class.</p>
+  <div class="agenda">
+    <div class="row"><b>Warm-up</b><span>Start Spring Boot (port 1014) and the Part 2 project <code>clinic-frontend</code>. Check that Offices and Doctors still load. Show the problem: refresh, back button, copy the URL.</span></div>
+    <div class="row"><b>Part A–G</b><span>Concepts with small examples: BrowserRouter, Routes/Route, Link/NavLink, Layout + Outlet, <code>useParams</code>, <code>useNavigate</code>, <code>useSearchParams</code>. Try the route matcher playground together.</span></div>
+    <div class="row"><b>Ex 1–4</b><span>Live coding together: replace the <code>useState</code> menu, add a layout with a 404 page, a doctor detail page, and separate "new / edit office" pages.</span></div>
+    <div class="row"><b>Ex 5</b><span>Students: move the doctor search into the URL (<code>/doctors?name=je</code>).</span></div>
+    <div class="row"><b>Ex 6–7</b><span>Homework / challenge: Patient routes (list, detail, new, edit) and nested tabs inside the doctor page.</span></div>
+  </div>
+  <div class="card">
+    <b>What you already know (we build on it today):</b>
+    <div class="known">
+      <span>✔ Components, props, <code>useState</code></span>
+      <span>✔ <code>useEffect</code> + dependency array</span>
+      <span>✔ Axios + <code>clinicApi.js</code> + <code>readError</code></span>
+      <span>✔ Services: <code>officeService</code>, <code>doctorService</code></span>
+      <span>✔ <code>OfficePage</code> &amp; <code>DoctorPage</code> (CRUD)</span>
+      <span>✔ Live search with debounce + cleanup</span>
+    </div>
+    <p style="margin:12px 0 0"><b>New today:</b> client-side routing, <code>&lt;BrowserRouter&gt;</code>, <code>&lt;Routes&gt;</code>, <code>&lt;Route&gt;</code>, <code>&lt;Link&gt;</code>, <code>&lt;NavLink&gt;</code>, <code>&lt;Outlet&gt;</code>, <code>&lt;Navigate&gt;</code>, and the hooks <code>useParams</code>, <code>useNavigate</code>, <code>useSearchParams</code>, <code>useLocation</code>.</p>
+  </div>
+</section>
+
+<!-- ===================================================== WHY -->
+<section id="why">
+  <h2><span class="num">1</span> Why do we need a router?</h2>
+  <p class="lead">Our app is a <b>Single Page Application (SPA)</b>: the browser downloads <code>index.html</code> once, and React changes what's on the screen. A router keeps the <b>URL</b> and the <b>screen</b> in sync, without asking the server for a new page.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">❌ Today: navigation with <code>useState</code></h4>
+<script type="text/plain" class="code" data-lang="jsx" data-title="App.jsx (Part 2)">
+const [page, setPage] = useState("offices");
+<button onClick={() => setPage("doctors")}>Doctors</button>
+{page === "offices" ? <OfficePage /> : <DoctorPage />}
+// URL is ALWAYS http://localhost:5173/
+</script>
+      <ul>
+        <li>Refresh (F5) → back to Offices, always.</li>
+        <li>Back button → leaves the app.</li>
+        <li>You can't send a link to "Dr. Mugabo's page".</li>
+        <li>No way to open a detail page in a new tab.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">✅ With React Router: the URL decides</h4>
+<script type="text/plain" class="code" data-lang="jsx" data-title="App.jsx (today)">
+<Routes>
+  <Route path="/offices" element={<OfficePage />} />
+  <Route path="/doctors" element={<DoctorPage />} />
+  <Route path="/doctors/:id" element={<DoctorDetailPage />} />
+</Routes>
+</script>
+      <ul>
+        <li><code>/doctors</code> stays <code>/doctors</code> after a refresh.</li>
+        <li>Back / forward work like on any website.</li>
+        <li><code>/doctors/3f2a…</code> is a link you can share or bookmark.</li>
+        <li>Still no page reload: it's fast, and state stays in memory.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>How it works</h3>
+  <div class="card">
+    <svg class="diagram" viewBox="0 0 900 250" role="img" aria-label="The browser URL is read by BrowserRouter, Routes finds the matching Route, its element is rendered, and that component calls the API with axios inside useEffect">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+        <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah back"/></marker>
+      </defs>
+      <rect class="box" x="10" y="60" width="170" height="100" rx="14"/>
+      <text x="95" y="92" text-anchor="middle" font-weight="700" font-size="16">Address bar</text>
+      <text x="95" y="116" text-anchor="middle" class="muted" font-size="12">/doctors/3f2a…</text>
+      <text x="95" y="138" text-anchor="middle" font-size="12">Link click · back · F5</text>
+      <rect class="box acc" x="235" y="60" width="180" height="100" rx="14"/>
+      <text x="325" y="92" text-anchor="middle" font-weight="700" font-size="16">BrowserRouter</text>
+      <text x="325" y="116" text-anchor="middle" font-size="12">watches the URL</text>
+      <text x="325" y="138" text-anchor="middle" font-size="12">(History API)</text>
+      <rect class="box acc" x="470" y="60" width="180" height="100" rx="14"/>
+      <text x="560" y="92" text-anchor="middle" font-weight="700" font-size="16">Routes</text>
+      <text x="560" y="116" text-anchor="middle" font-size="12">picks the best Route</text>
+      <text x="560" y="138" text-anchor="middle" font-size="12">path="/doctors/:id"</text>
+      <rect class="box" x="705" y="60" width="185" height="100" rx="14"/>
+      <text x="797" y="92" text-anchor="middle" font-weight="700" font-size="16">DoctorDetailPage</text>
+      <text x="797" y="116" text-anchor="middle" font-size="12">useParams() → id</text>
+      <text x="797" y="138" text-anchor="middle" font-size="12">useEffect → axios</text>
+      <path class="arrow" d="M184 110 L228 110" marker-end="url(#ah)"/>
+      <path class="arrow" d="M419 110 L463 110" marker-end="url(#ah)"/>
+      <path class="arrow" d="M654 110 L698 110" marker-end="url(#ah)"/>
+      <path class="arrow back" d="M797 165 L797 205 L95 205 L95 168" marker-end="url(#ahb)"/>
+      <text x="446" y="226" text-anchor="middle" class="muted" font-size="13">&lt;Link to="/doctors"&gt; or navigate("/doctors") changes the URL, and the cycle starts again. No request to the server for HTML.</text>
+    </svg>
+  </div>
+
+  <div class="callout info"><b class="t">Two different kinds of "routes"</b><p><b>Spring Boot routes</b> (<code>@GetMapping("/api/doctors/all")</code>, port 1014) answer with <b>JSON</b>. <b>React Router routes</b> (<code>/doctors</code>, port 5173) decide which <b>component</b> to show. A React page usually calls one or more API routes inside <code>useEffect</code>. Keep the two apart: the frontend URL <code>/doctors/3f2a…</code> calls the backend URL <code>/api/doctors/3f2a…</code>.</p></div>
+
+  <h3>The routes we'll build today</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Frontend URL (port 5173)</th><th>Component</th><th>Backend calls (port 1014)</th><th>Exercise</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td><code>HomePage</code></td><td>counts: offices, doctors</td><td>Ex 1</td></tr>
+        <tr><td><code>/offices</code></td><td><code>OfficePage</code> (list)</td><td><span class="m get">GET</span> <code>/api/office/all</code></td><td>Ex 1</td></tr>
+        <tr><td><code>/offices/new</code></td><td><code>OfficeFormPage</code></td><td><span class="m post">POST</span> <code>/api/office/save</code></td><td>Ex 4</td></tr>
+        <tr><td><code>/offices/:id/edit</code></td><td><code>OfficeFormPage</code></td><td><span class="m get">GET</span> <code>/api/office/{id}</code> → <span class="m put">PUT</span> <code>/api/office/update/{id}</code></td><td>Ex 4</td></tr>
+        <tr><td><code>/doctors</code> · <code>/doctors?name=je</code></td><td><code>DoctorPage</code></td><td><span class="m get">GET</span> <code>/api/doctors/search?name=je</code></td><td>Ex 1, 5</td></tr>
+        <tr><td><code>/doctors/:id</code></td><td><code>DoctorDetailPage</code></td><td><span class="m get">GET</span> <code>/api/doctors/{id}</code> + <code>/api/appointments/doctor/{id}</code></td><td>Ex 3, 7</td></tr>
+        <tr><td><code>/patients</code>, <code>/patients/:id</code>, …</td><td>Patient pages</td><td><code>/api/patients/…</code>, <code>/api/appointments/patient/{id}</code></td><td>Ex 6</td></tr>
+        <tr><td><code>*</code> (anything else)</td><td><code>NotFoundPage</code></td><td>—</td><td>Ex 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== A INSTALL -->
+<section id="install">
+  <h2><span class="num">A</span> Install React Router and wrap the app</h2>
+  <p class="lead">One package, one wrapper. <code>&lt;BrowserRouter&gt;</code> must sit <b>above</b> every component that uses routing, so we put it in <code>main.jsx</code>.</p>
+<script type="text/plain" class="code" data-lang="bash" data-title="terminal (inside clinic-frontend)">
+npm install react-router
+npm run dev
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/main.jsx">
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import "./index.css";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+);
+</script>
+  <div class="grid2">
+    <div class="callout info"><b class="t"><code>react-router</code> or <code>react-router-dom</code>?</b><p>Since version 7, everything is in the package <code>react-router</code>. Many tutorials (v6) still use <code>react-router-dom</code>. The components and hooks are the same, only the import changes. Pick <b>one</b> and use it everywhere.</p></div>
+    <div class="callout warn"><b class="t">Rule</b><p>Every hook from today (<code>useNavigate</code>, <code>useParams</code>…) and every <code>&lt;Link&gt;</code> only works <b>inside</b> <code>&lt;BrowserRouter&gt;</code>. If you forget it, you get: <i>"useNavigate() may be used only in the context of a &lt;Router&gt; component"</i>.</p></div>
+  </div>
+</section>
+
+<!-- ===================================================== B ROUTES -->
+<section id="routes">
+  <h2><span class="num">B</span> <code>&lt;Routes&gt;</code> and <code>&lt;Route&gt;</code>: "for this URL, show this component"</h2>
+  <p class="lead"><code>&lt;Routes&gt;</code> looks at the current URL, chooses the <b>best matching</b> <code>&lt;Route&gt;</code>, and renders its <code>element</code>. Only one route (branch) is shown at a time.</p>
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/App.jsx (first version)">
+import { Routes, Route } from "react-router";
+import HomePage from "./components/HomePage";
+import OfficePage from "./components/OfficePage";
+import DoctorPage from "./components/DoctorPage";
+import NotFoundPage from "./components/NotFoundPage";
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/offices" element={<OfficePage />} />
+      <Route path="/doctors" element={<DoctorPage />} />
+      <Route path="*" element={<NotFoundPage />} />   {/* anything else */}
+    </Routes>
+  );
+}
+
+export default App;
+</script>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Path pattern</th><th>Matches</th><th>Doesn't match</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>/offices</code></td><td><code>/offices</code>, <code>/offices/</code>, <code>/OFFICES</code></td><td><code>/offices/new</code></td><td>Static. Not case-sensitive by default.</td></tr>
+        <tr><td><code>/doctors/:id</code></td><td><code>/doctors/3f2a</code>, <code>/doctors/abc</code></td><td><code>/doctors</code>, <code>/doctors/3f2a/edit</code></td><td><code>:id</code> is a <b>dynamic segment</b> = one piece of the URL.</td></tr>
+        <tr><td><code>/offices/:id/edit</code></td><td><code>/offices/7c1e/edit</code></td><td><code>/offices/7c1e</code></td><td>Static and dynamic parts can be mixed.</td></tr>
+        <tr><td><code>*</code></td><td>everything</td><td>—</td><td>"Splat". Used last, for the 404 page.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout ok"><b class="t">Order doesn't matter</b><p>React Router <b>ranks</b> the routes: static segments beat dynamic ones, and <code>*</code> loses to everything. So <code>/offices/new</code> wins over <code>/offices/:id</code> for the URL <code>/offices/new</code>, wherever you write it. Try it in the <a href="#playground">playground</a>.</p></div>
+</section>
+
+<!-- ===================================================== C LINKS -->
+<section id="links">
+  <h2><span class="num">C</span> <code>&lt;Link&gt;</code> and <code>&lt;NavLink&gt;</code>: change the URL without reloading</h2>
+  <p class="lead">A normal <code>&lt;a href&gt;</code> asks the server for a new page: the whole app restarts and all state is lost. <code>&lt;Link to&gt;</code> renders an <code>&lt;a&gt;</code> too, but intercepts the click and only changes the URL.</p>
+  <div class="grid2">
+<script type="text/plain" class="code" data-lang="jsx" data-title="❌ full page reload">
+<a href="/doctors">Doctors</a>
+// Network tab: index.html, main.jsx… downloaded again
+// every useState is reset
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="✅ client-side navigation">
+import { Link } from "react-router";
+
+<Link to="/doctors">Doctors</Link>
+<Link to={`/doctors/${doctor.id}`}>{doctor.firstName}</Link>
+</script>
+  </div>
+  <h3><code>&lt;NavLink&gt;</code> = a Link that knows if it's active</h3>
+  <p>Perfect for menus. When its <code>to</code> matches the current URL, it gets the CSS class <code>active</code> (and <code>aria-current="page"</code>). You can also pass a function to <code>className</code> or <code>style</code>.</p>
+<script type="text/plain" class="code" data-lang="jsx" data-title="NavLink">
+import { NavLink } from "react-router";
+
+<NavLink to="/" end>Home</NavLink>        {/* end: active ONLY on "/" exactly */}
+<NavLink to="/offices">Offices</NavLink>  {/* active on /offices and /offices/new… */}
+
+// or choose the class yourself:
+<NavLink to="/doctors" className={({ isActive }) => (isActive ? "nav active" : "nav")}>
+  Doctors
+</NavLink>
+</script>
+  <div class="callout warn"><b class="t">Why <code>end</code> on Home?</b><p>Every URL starts with <code>/</code>, so without <code>end</code>, "Home" is <b>always</b> highlighted. <code>end</code> means "the URL must end here".</p></div>
+</section>
+
+<!-- ===================================================== D LAYOUT -->
+<section id="layout">
+  <h2><span class="num">D</span> Layout routes and <code>&lt;Outlet&gt;</code>: the menu is written once</h2>
+  <p class="lead">Every page needs the same title and menu. Put them in a <b>layout</b> component, and nest the page routes inside the layout route. <code>&lt;Outlet /&gt;</code> marks the spot where the child page appears.</p>
+
+  <div class="card">
+    <svg class="diagram" viewBox="0 0 900 230" role="img" aria-label="The Layout component contains a header and a NavLink menu, and an Outlet where the matching child route renders, such as OfficePage or DoctorDetailPage">
+      <rect class="box acc" x="20" y="15" width="430" height="200" rx="14"/>
+      <text x="40" y="42" font-weight="700" font-size="15">&lt;Layout&gt;  (path="/")</text>
+      <rect class="box" x="40" y="55" width="390" height="40" rx="8"/>
+      <text x="235" y="80" text-anchor="middle" font-size="13">🩺 Clinic · Home | Offices | Doctors | Patients</text>
+      <rect class="box" x="40" y="105" width="390" height="95" rx="8" stroke-dasharray="6 4"/>
+      <text x="235" y="145" text-anchor="middle" font-weight="700" font-size="14">&lt;Outlet /&gt;</text>
+      <text x="235" y="168" text-anchor="middle" class="muted" font-size="12">the matching child route renders here</text>
+      <text x="490" y="40" font-weight="700" font-size="14">URL → what fills the Outlet</text>
+      <text x="490" y="72" font-size="13">/                     → &lt;HomePage /&gt;  (index route)</text>
+      <text x="490" y="98" font-size="13">/offices              → &lt;OfficePage /&gt;</text>
+      <text x="490" y="124" font-size="13">/offices/new          → &lt;OfficeFormPage /&gt;</text>
+      <text x="490" y="150" font-size="13">/doctors/3f2a…        → &lt;DoctorDetailPage /&gt;</text>
+      <text x="490" y="176" font-size="13">/hello                → &lt;NotFoundPage /&gt;</text>
+      <text x="490" y="208" class="muted" font-size="12">The header and menu stay; only the Outlet changes.</text>
+    </svg>
+  </div>
+
+  <div class="grid2">
+<script type="text/plain" class="code" data-lang="jsx" data-title="App.jsx (nested routes)">
+<Routes>
+  <Route path="/" element={<Layout />}>
+    <Route index element={<HomePage />} />          {/* "/" itself */}
+    <Route path="offices" element={<OfficePage />} /> {/* no leading / */}
+    <Route path="doctors" element={<DoctorPage />} />
+    <Route path="*" element={<NotFoundPage />} />
+  </Route>
+</Routes>
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="components/Layout.jsx">
+import { NavLink, Outlet } from "react-router";
+
+function Layout() {
+  return (
+    <div className="container">
+      <h1>🩺 Clinic Management System</h1>
+      <nav className="menu">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/offices">Offices</NavLink>
+        <NavLink to="/doctors">Doctors</NavLink>
+      </nav>
+      <Outlet />   {/* child page goes here */}
+    </div>
+  );
+}
+export default Layout;
+</script>
+  </div>
+  <div class="grid2">
+    <div class="callout info"><b class="t">Index route</b><p><code>&lt;Route index&gt;</code> has no <code>path</code>. It's the child shown when the URL is exactly the parent's path (<code>/</code>). Think "default child".</p></div>
+    <div class="callout warn"><b class="t">Relative paths in children</b><p>Inside a nested route, write <code>path="offices"</code>, not <code>"/offices"</code>. The child path is added to the parent's path: <code>/</code> + <code>offices</code>.</p></div>
+  </div>
+</section>
+
+<!-- ===================================================== E PARAMS -->
+<section id="params">
+  <h2><span class="num">E</span> URL parameters with <code>useParams</code></h2>
+  <p class="lead">One route, many doctors. <code>:id</code> in the path is a placeholder; <code>useParams()</code> gives its value. It's the frontend twin of Spring's <code>@PathVariable</code>.</p>
+  <div class="grid2">
+<script type="text/plain" class="code" data-lang="java" data-title="Spring (backend) · @PathVariable">
+// GET http://localhost:1014/api/doctors/3f2a…
+@GetMapping("/{id}")
+public ResponseEntity<?> getDoctorById(@PathVariable UUID id) {
+    …
+}
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="React Router (frontend) · useParams">
+// http://localhost:5173/doctors/3f2a…
+<Route path="doctors/:id" element={<DoctorDetailPage />} />
+
+function DoctorDetailPage() {
+  const { id } = useParams();   // "3f2a…"  (always a string)
+  …
+}
+</script>
+  </div>
+  <h3>Params + useEffect: load the record for THIS id</h3>
+<script type="text/plain" class="code" data-lang="jsx" data-title="the pattern">
+const { id } = useParams();
+const [doctor, setDoctor] = useState(null);
+
+useEffect(() => {
+  async function load() {
+    const response = await clinicApi.get(`/doctors/${id}`);
+    setDoctor(response.data);
+  }
+  load();
+}, [id]);   // ← id, not []!
+</script>
+  <div class="callout danger"><b class="t">The #1 router bug: <code>[]</code> instead of <code>[id]</code></b><p>When you go from <code>/doctors/A</code> to <code>/doctors/B</code>, React Router does <b>not</b> destroy <code>DoctorDetailPage</code>; it keeps the same component and only changes <code>id</code>. With <code>[]</code>, the effect doesn't run again, and you still see doctor A with the URL of doctor B. Every value from the URL that the effect uses goes in the dependency array.</p></div>
+</section>
+
+<!-- ===================================================== F NAVIGATE -->
+<section id="navigate">
+  <h2><span class="num">F</span> Navigate from code: <code>useNavigate</code> and <code>&lt;Navigate&gt;</code></h2>
+  <p class="lead"><code>&lt;Link&gt;</code> is for when the user <b>clicks</b>. <code>useNavigate()</code> is for when <b>your code</b> decides, typically after a successful save.</p>
+<script type="text/plain" class="code" data-lang="jsx" data-title="useNavigate">
+import { useNavigate } from "react-router";
+
+const navigate = useNavigate();
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const response = await createOffice(payload);
+  navigate("/offices", { state: { message: response.data } });  // go to the list
+}
+
+navigate(-1);                          // like the browser's Back button
+navigate(`/doctors/${id}`);            // go to a detail page
+navigate("/offices", { replace: true }); // replace the history entry (Back won't return here)
+</script>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">Reading the message on the next page: <code>useLocation</code></h4>
+<script type="text/plain" class="code" data-lang="jsx" data-title="OfficePage.jsx">
+import { useLocation } from "react-router";
+
+const location = useLocation();
+const flash = location.state?.message;   // "Office is saved Successfully"
+
+{flash && <p style={{ color: "green" }}>{flash}</p>}
+</script>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Redirect while rendering: <code>&lt;Navigate&gt;</code></h4>
+<script type="text/plain" class="code" data-lang="jsx" data-title="redirect an old URL">
+import { Navigate } from "react-router";
+
+// old bookmark /office → new URL /offices
+<Route path="office" element={<Navigate to="/offices" replace />} />
+</script>
+      <p style="margin:6px 0 0">Never call <code>navigate()</code> directly in the component body. Call it in an event handler or an effect, or render <code>&lt;Navigate&gt;</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== G SEARCH PARAMS -->
+<section id="search">
+  <h2><span class="num">G</span> The query string with <code>useSearchParams</code></h2>
+  <p class="lead">Everything after <code>?</code> in the URL. It's like <code>useState</code>, but the value lives <b>in the URL</b>: it survives refresh, the back button works, and the link can be shared. Twin of Spring's <code>@RequestParam</code>.</p>
+  <div class="grid2">
+<script type="text/plain" class="code" data-lang="jsx" data-title="useState (Part 2)">
+const [search, setSearch] = useState("");
+// URL: /doctors        (search is lost on F5)
+setSearch("je");
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="useSearchParams (today)">
+const [searchParams, setSearchParams] = useSearchParams();
+const search = searchParams.get("name") ?? "";
+// URL: /doctors?name=je   (kept on F5, shareable)
+setSearchParams({ name: "je" });
+</script>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Where</th><th>Path param</th><th>Query param</th></tr></thead>
+      <tbody>
+        <tr><td>Example</td><td><code>/doctors/3f2a</code></td><td><code>/doctors?name=je&amp;office=101</code></td></tr>
+        <tr><td>Use it for</td><td><b>Which</b> record (identity)</td><td>Filters, search, sorting, page number (optional)</td></tr>
+        <tr><td>React Router</td><td><code>useParams()</code></td><td><code>useSearchParams()</code></td></tr>
+        <tr><td>Spring Boot</td><td><code>@PathVariable</code></td><td><code>@RequestParam</code></td></tr>
+        <tr><td>Axios</td><td><code>`/doctors/${id}`</code></td><td><code>{ params: { name } }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== PLAYGROUND -->
+<section id="playground">
+  <h2><span class="num">▶</span> Route matcher playground</h2>
+  <p class="lead">These are the routes of our clinic app (nested inside <code>Layout</code>). Type a URL or click an example: see which route wins, what <code>useParams()</code> and <code>useSearchParams()</code> return, and which components render.</p>
+  <div class="card">
+    <div class="pg-urlbar">
+      <span class="pg-origin">localhost:5173</span>
+      <input id="pgInput" type="text" value="/doctors/3f2a-91c4" aria-label="Path to test" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="pg-examples" id="pgExamples"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <h4 style="margin-top:0">Route table</h4>
+        <div class="tablewrap"><table id="pgRoutes"><thead><tr><th>path</th><th>element</th><th>score</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Result</h4>
+        <div id="pgResult" class="pg-result"></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout info"><b class="t">Questions to ask the class</b><p>Why does <code>/patients/new</code> pick <code>patients/new</code> and not <code>patients/:id</code>? What does <code>useParams()</code> return on <code>/offices</code>? What happens with <code>/doctors/3f2a/extra</code>? And with <code>/OFFICES/</code>?</p></div>
+</section>
+
+<!-- ===================================================== EX 1 -->
+<section id="ex1">
+<div class="exercise" data-ex="1">
+  <div class="head">
+    <div><h3>Exercise 1 · Replace the useState menu with routes</h3>
+      <div class="meta"><span class="tag">BrowserRouter</span><span class="tag">Routes / Route</span><span class="tag">Link</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> <code>/offices</code> shows the office page, <code>/doctors</code> shows the doctor page, and <code>/</code> shows a small home page. Refresh keeps you on the same page.</p>
+  <ol class="steps">
+    <li><code>npm install react-router</code> and wrap <code>&lt;App /&gt;</code> in <code>&lt;BrowserRouter&gt;</code> in <code>main.jsx</code> (Part A).</li>
+    <li>Create <code>components/HomePage.jsx</code>: a welcome title and two <code>&lt;Link&gt;</code>s, "Manage offices" and "Manage doctors".</li>
+    <li>In <code>App.jsx</code>, delete <code>const [page, setPage]</code> and the buttons. Add <code>&lt;Routes&gt;</code> with three routes.</li>
+    <li>Keep a menu at the top with <code>&lt;Link&gt;</code> (we'll improve it in Ex 2).</li>
+    <li>Test: open <code>http://localhost:5173/doctors</code> directly, press F5, then use Back and Forward.</li>
+  </ol>
+  <div class="callout info"><b class="t">Bonus: home page with numbers</b><p>Load <code>getAllOffices()</code> and <code>getAllDoctors()</code> with <code>Promise.all</code> in a <code>useEffect(…, [])</code>, and show "5 offices · 3 doctors". It's a good revision of Part 2.</p></div>
+  <details class="solution"><summary>Solution: App.jsx + HomePage.jsx</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/App.jsx">
+import { Routes, Route, Link } from "react-router";
+import HomePage from "./components/HomePage";
+import OfficePage from "./components/OfficePage";
+import DoctorPage from "./components/DoctorPage";
+
+function App() {
+  return (
+    <div style={{ maxWidth: 960, margin: "0 auto", padding: 20 }}>
+      <h1>🩺 Clinic Management System</h1>
+      <nav style={{ display: "flex", gap: 12, marginBottom: 20 }}>
+        <Link to="/">Home</Link>
+        <Link to="/offices">Offices</Link>
+        <Link to="/doctors">Doctors</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/offices" element={<OfficePage />} />
+        <Route path="/doctors" element={<DoctorPage />} />
+      </Routes>
+    </div>
+  );
+}
+
+export default App;
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/HomePage.jsx (with the bonus)">
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { getAllOffices } from "../services/officeService";
+import { getAllDoctors } from "../services/doctorService";
+import { readError } from "../api/clinicApi";
+
+function HomePage() {
+  const [counts, setCounts] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadCounts() {
+      try {
+        const [officeRes, doctorRes] = await Promise.all([getAllOffices(), getAllDoctors()]);
+        setCounts({ offices: officeRes.data.length, doctors: doctorRes.data.length });
+      } catch (err) {
+        setError(readError(err));
+      }
+    }
+    loadCounts();
+  }, []);
+
+  return (
+    <div>
+      <h2>Welcome 👋</h2>
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
+      {counts && <p>{counts.offices} offices · {counts.doctors} doctors</p>}
+      <ul>
+        <li><Link to="/offices">Manage offices</Link></li>
+        <li><Link to="/doctors">Manage doctors</Link></li>
+      </ul>
+    </div>
+  );
+}
+
+export default HomePage;
+</script>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================================================== EX 2 -->
+<section id="ex2">
+<div class="exercise" data-ex="2">
+  <div class="head">
+    <div><h3>Exercise 2 · Layout, active menu, and a 404 page</h3>
+      <div class="meta"><span class="tag">nested routes</span><span class="tag">Outlet</span><span class="tag">NavLink</span><span class="tag">path="*"</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> move the title and menu to a <code>Layout</code> component, highlight the current page in the menu, and show a friendly page for unknown URLs.</p>
+  <ol class="steps">
+    <li>Create <code>components/Layout.jsx</code> with the title, a <code>&lt;nav&gt;</code> of <code>&lt;NavLink&gt;</code>s, and <code>&lt;Outlet /&gt;</code>.</li>
+    <li>In <code>App.jsx</code>, nest the pages inside <code>&lt;Route path="/" element={&lt;Layout /&gt;}&gt;</code>. Home becomes an <b>index</b> route. Child paths have <b>no leading slash</b>.</li>
+    <li>Add CSS for <code>.menu a.active</code> in <code>index.css</code>. Don't forget <code>end</code> on the Home link.</li>
+    <li>Create <code>NotFoundPage.jsx</code> ("Page not found" + a Link back home) and add <code>&lt;Route path="*"&gt;</code> as the last child.</li>
+    <li>Test: <code>/hello</code> shows the 404 page <b>inside</b> the layout (menu still visible).</li>
+  </ol>
+  <details class="solution"><summary>Solution: Layout.jsx, NotFoundPage.jsx, App.jsx, CSS</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/Layout.jsx">
+import { NavLink, Outlet } from "react-router";
+
+function Layout() {
+  return (
+    <div className="container">
+      <h1>🩺 Clinic Management System</h1>
+      <nav className="menu">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/offices">Offices</NavLink>
+        <NavLink to="/doctors">Doctors</NavLink>
+        {/* Ex 6: <NavLink to="/patients">Patients</NavLink> */}
+      </nav>
+      <main>
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+export default Layout;
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/NotFoundPage.jsx">
+import { Link, useLocation } from "react-router";
+
+function NotFoundPage() {
+  const location = useLocation();
+  return (
+    <div>
+      <h2>404 · Page not found</h2>
+      <p>There is no page at <code>{location.pathname}</code>.</p>
+      <Link to="/">← Back to home</Link>
+    </div>
+  );
+}
+
+export default NotFoundPage;
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/App.jsx">
+import { Routes, Route } from "react-router";
+import Layout from "./components/Layout";
+import HomePage from "./components/HomePage";
+import OfficePage from "./components/OfficePage";
+import DoctorPage from "./components/DoctorPage";
+import NotFoundPage from "./components/NotFoundPage";
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="offices" element={<OfficePage />} />
+        <Route path="doctors" element={<DoctorPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export default App;
+</script>
+<script type="text/plain" class="code" data-lang="css" data-title="src/index.css (add)">
+.container { max-width: 960px; margin: 0 auto; padding: 20px; font-family: system-ui, sans-serif; }
+.menu { display: flex; gap: 6px; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+.menu a { padding: 6px 12px; border-radius: 8px; text-decoration: none; color: #333; }
+.menu a:hover { background: #eef3f3; }
+.menu a.active { background: #0f766e; color: white; }   /* added by NavLink */
+</script>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================================================== EX 3 -->
+<section id="ex3">
+<div class="exercise" data-ex="3">
+  <div class="head">
+    <div><h3>Exercise 3 · Doctor detail page: <code>/doctors/:id</code></h3>
+      <div class="meta"><span class="m get">GET</span><span class="tag">useParams</span><span class="tag">useEffect([id])</span><span class="tag">Link in a table</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> click a doctor's name in the table to open their page: personal info, office, specializations, and their <b>appointments</b>. The backend already has <code>GET /api/doctors/{id}</code> and <code>GET /api/appointments/doctor/{doctorId}</code>.</p>
+  <ol class="steps">
+    <li>Add <code>getDoctorById</code> to <code>doctorService.js</code>, and create <code>appointmentService.js</code> with <code>getAppointmentsByDoctor</code>.</li>
+    <li>Add the route <code>&lt;Route path="doctors/:id" element={&lt;DoctorDetailPage /&gt;} /&gt;</code>.</li>
+    <li>In <code>DoctorPage</code>'s table, wrap the name in <code>&lt;Link to={`/doctors/${d.id}`}&gt;</code>.</li>
+    <li>In <code>DoctorDetailPage</code>: read <code>id</code> with <code>useParams()</code>, then load the doctor and their appointments with <code>Promise.all</code> inside <code>useEffect(…, [id])</code>.</li>
+    <li>Handle three states: loading, error (try <code>/doctors/123</code> → <b>400</b>, and a valid but unknown UUID → <b>404 Doctor not found</b>), and the data.</li>
+    <li>Add a "← Back" button that calls <code>navigate(-1)</code>.</li>
+  </ol>
+<script type="text/plain" class="code" data-lang="js" data-title="src/services/doctorService.js (add)">
+export const getDoctorById = (id) => clinicApi.get(`/doctors/${id}`);
+</script>
+<script type="text/plain" class="code" data-lang="js" data-title="src/services/appointmentService.js (new)">
+import clinicApi from "../api/clinicApi";
+
+export const getAllAppointments       = () => clinicApi.get("/appointments/all");
+export const getAppointmentsByDoctor  = (doctorId) => clinicApi.get(`/appointments/doctor/${doctorId}`);
+export const getAppointmentsByPatient = (patientId) => clinicApi.get(`/appointments/patient/${patientId}`);
+</script>
+  <details class="solution"><summary>Solution: DoctorDetailPage.jsx</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/DoctorDetailPage.jsx">
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { getDoctorById } from "../services/doctorService";
+import { getAppointmentsByDoctor } from "../services/appointmentService";
+import { readError } from "../api/clinicApi";
+
+function DoctorDetailPage() {
+  const { id } = useParams();          // from the URL /doctors/:id
+  const navigate = useNavigate();
+
+  const [doctor, setDoctor] = useState(null);
+  const [appointments, setAppointments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function load() {
+      setLoading(true);
+      setError("");
+      try {
+        const [doctorRes, apptRes] = await Promise.all([
+          getDoctorById(id),
+          getAppointmentsByDoctor(id),
+        ]);
+        setDoctor(doctorRes.data);
+        setAppointments(apptRes.data);
+      } catch (err) {
+        setError(readError(err));      // 400 invalid UUID · 404 Doctor not found
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+  }, [id]);                            // ← reload when the URL id changes
+
+  if (loading) return <p>Loading doctor…</p>;
+  if (error) return (
+    <div>
+      <p style={{ color: "crimson" }}>{error}</p>
+      <Link to="/doctors">← All doctors</Link>
+    </div>
+  );
+
+  return (
+    <div>
+      <button onClick={() => navigate(-1)}>← Back</button>
+      <h2>Dr. {doctor.firstName} {doctor.lastName}</h2>
+      <p><b>Date of birth:</b> {doctor.dateOfBirth}</p>
+      <p><b>Office:</b> {doctor.office ? `${doctor.office.officeNumber} - ${doctor.office.name}` : "—"}</p>
+      <p><b>Specializations:</b> {doctor.specializations.map((s) => s.name).join(", ") || "—"}</p>
+
+      <h3>Appointments ({appointments.length})</h3>
+      {appointments.length === 0 ? (
+        <p>No appointment yet.</p>
+      ) : (
+        <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%" }}>
+          <thead>
+            <tr><th>Date</th><th>Patient</th><th>Reason</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {appointments.map((a) => (
+              <tr key={a.id}>
+                <td>{a.appointmentDate}</td>
+                <td>{a.patient.firstName} {a.patient.lastName}</td>
+                <td>{a.reason}</td>
+                <td>{a.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
+export default DoctorDetailPage;
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="DoctorPage.jsx (table cell) + App.jsx (route)">
+// DoctorPage.jsx
+import { Link } from "react-router";
+<td><Link to={`/doctors/${d.id}`}>{d.firstName} {d.lastName}</Link></td>
+
+// App.jsx, inside the Layout route
+<Route path="doctors/:id" element={<DoctorDetailPage />} />
+</script>
+  </div></details>
+  <div class="callout warn"><b class="t">Teaching moment: prove why <code>[id]</code> matters</b><p>Add a "Jump to…" dropdown on the detail page: <code>&lt;select onChange={(e) =&gt; navigate(`/doctors/${e.target.value}`)}&gt;</code> listing all doctors. It works. Now change <code>[id]</code> to <code>[]</code> and jump again: the URL changes but the page shows the old doctor. Ask: "Why didn't the effect run?"</p></div>
+</div>
+</section>
+
+<!-- ===================================================== EX 4 -->
+<section id="ex4">
+<div class="exercise" data-ex="4">
+  <div class="head">
+    <div><h3>Exercise 4 · Office form pages: <code>/offices/new</code> and <code>/offices/:id/edit</code></h3>
+      <div class="meta"><span class="m post">POST</span><span class="m put">PUT</span><span class="tag">one component, two routes</span><span class="tag">useNavigate</span><span class="tag">location.state</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> move the office form out of the list into its own page. The <b>same</b> component handles create and edit: if the URL has an <code>:id</code>, it's an edit. After saving, go back to the list and show the server's message there.</p>
+  <ol class="steps">
+    <li>Add two routes that render the same <code>OfficeFormPage</code>: <code>offices/new</code> and <code>offices/:id/edit</code>.</li>
+    <li>In <code>OfficeFormPage</code>: <code>const { id } = useParams();</code> and <code>const isEdit = Boolean(id);</code>.</li>
+    <li><code>useEffect(…, [id])</code>: in edit mode, load <code>getOfficeById(id)</code> and fill the form. In create mode, reset to the empty form.</li>
+    <li>On submit: <code>updateOffice</code> or <code>createOffice</code>. On success: <code>navigate("/offices", { state: { message: response.data } })</code>. On error (<b>409</b>), stay on the form and show it.</li>
+    <li>In <code>OfficePage</code>: remove the form and <code>editingId</code>. Add a <code>&lt;Link to="/offices/new"&gt;+ New office&lt;/Link&gt;</code>, and change "Edit" to <code>&lt;Link to={`/offices/${office.id}/edit`}&gt;</code>. Show <code>location.state?.message</code> at the top.</li>
+    <li>Keep <b>Delete</b> on the list page: it doesn't need a page of its own.</li>
+  </ol>
+  <details class="solution"><summary>Solution: OfficeFormPage.jsx</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/OfficeFormPage.jsx">
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { createOffice, getOfficeById, updateOffice } from "../services/officeService";
+import { readError } from "../api/clinicApi";
+
+const emptyForm = { name: "", officeNumber: "" };
+
+function OfficeFormPage() {
+  const { id } = useParams();          // undefined on /offices/new
+  const isEdit = Boolean(id);
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState(emptyForm);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(isEdit);
+
+  useEffect(() => {
+    if (!id) {                         // create mode
+      setForm(emptyForm);
+      setLoading(false);
+      return;
+    }
+    async function loadOffice() {      // edit mode: pre-fill the form
+      try {
+        setLoading(true);
+        const response = await getOfficeById(id);
+        setForm({ name: response.data.name, officeNumber: response.data.officeNumber });
+      } catch (err) {
+        setError(readError(err));      // 404 Office not found
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadOffice();
+  }, [id]);
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    const payload = { name: form.name, officeNumber: Number(form.officeNumber) };
+    try {
+      const response = isEdit
+        ? await updateOffice(id, payload)
+        : await createOffice(payload);
+      // success → back to the list, carrying the server message
+      navigate("/offices", { state: { message: response.data } });
+    } catch (err) {
+      setError(readError(err));        // 409 → stay here and show it
+    }
+  }
+
+  if (loading) return <p>Loading office…</p>;
+
+  return (
+    <div>
+      <h2>{isEdit ? "Edit office" : "New office"}</h2>
+      <form onSubmit={handleSubmit} style={{ display: "grid", gap: 8, maxWidth: 360 }}>
+        <input name="name" placeholder="Office name" value={form.name} onChange={handleChange} required />
+        <input name="officeNumber" type="number" placeholder="Number"
+               value={form.officeNumber} onChange={handleChange} required />
+        <div>
+          <button type="submit">{isEdit ? "Update" : "Save"}</button>{" "}
+          <Link to="/offices">Cancel</Link>
+        </div>
+      </form>
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
+    </div>
+  );
+}
+
+export default OfficeFormPage;
+</script>
+  </div></details>
+  <details class="solution"><summary>Solution: OfficePage.jsx (list only) + routes</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/components/OfficePage.jsx">
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router";
+import { getAllOffices, deleteOffice } from "../services/officeService";
+import { readError } from "../api/clinicApi";
+
+function OfficePage() {
+  const location = useLocation();
+  const [offices, setOffices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState(location.state?.message ?? "");  // from the form page
+  const [error, setError] = useState("");
+
+  async function loadOffices() {
+    try {
+      setLoading(true);
+      const response = await getAllOffices();
+      setOffices(response.data);
+    } catch (err) {
+      setError(readError(err));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadOffices();
+  }, []);
+
+  async function handleDelete(office) {
+    if (!window.confirm(`Delete office ${office.officeNumber} - ${office.name}?`)) return;
+    setMessage(""); setError("");
+    try {
+      const response = await deleteOffice(office.id);
+      setMessage(response.data);
+      loadOffices();
+    } catch (err) {
+      setError(readError(err));   // 409 when a doctor uses this office
+    }
+  }
+
+  return (
+    <div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <h2>Offices ({offices.length})</h2>
+        <Link to="/offices/new">+ New office</Link>
+      </div>
+
+      {message && <p style={{ color: "green" }}>{message}</p>}
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
+
+      {loading ? (
+        <p>Loading…</p>
+      ) : (
+        <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%" }}>
+          <thead>
+            <tr><th>Number</th><th>Name</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            {offices.map((office) => (
+              <tr key={office.id}>
+                <td>{office.officeNumber}</td>
+                <td>{office.name}</td>
+                <td>
+                  <Link to={`/offices/${office.id}/edit`}>Edit</Link>{" "}
+                  <button onClick={() => handleDelete(office)} style={{ color: "crimson" }}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
+export default OfficePage;
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="App.jsx (inside the Layout route)">
+<Route path="offices" element={<OfficePage />} />
+<Route path="offices/new" element={<OfficeFormPage />} />
+<Route path="offices/:id/edit" element={<OfficeFormPage />} />
+</script>
+  </div></details>
+  <div class="callout info"><b class="t">Discussion: "Why is the success message still there after F5?"</b><p><code>location.state</code> is saved in the browser history entry, so it survives a refresh of that entry. It's fine for a flash message. To remove it, call <code>navigate(".", { replace: true, state: null })</code> after reading it, or hide it after a few seconds with a <code>setTimeout</code> in an effect (with cleanup!).</p></div>
+</div>
+</section>
+
+<!-- ===================================================== EX 5 -->
+<section id="ex5">
+<div class="exercise" data-ex="5">
+  <div class="head">
+    <div><h3>Exercise 5 · Doctor search in the URL: <code>/doctors?name=je</code></h3>
+      <div class="meta"><span class="tag">useSearchParams</span><span class="tag">replace: true</span><span class="tag">reuse the Part 2 effect</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> in Part 2 (Ex 6), <code>search</code> was a <code>useState</code>. Move it into the query string, so a search survives refresh and can be shared ("send me the link of the search").</p>
+  <ol class="steps">
+    <li>Replace <code>const [search, setSearch] = useState("")</code> with <code>useSearchParams()</code>, and read <code>searchParams.get("name") ?? ""</code>.</li>
+    <li>In the input's <code>onChange</code>: if the text is empty, <code>setSearchParams({})</code>, else <code>setSearchParams({ name: text })</code>.</li>
+    <li>Pass <code>{ replace: true }</code> so each key press <b>replaces</b> the history entry. Otherwise Back has to undo letter by letter!</li>
+    <li>Keep the debounced effect from Part 2 with <code>[search]</code> as the dependency: nothing else changes.</li>
+    <li>Test: type "je", press F5, copy the URL into another tab, then click "Doctors" in the menu (it clears the search).</li>
+  </ol>
+  <details class="solution"><summary>Solution</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="DoctorPage.jsx (search parts)">
+import axios from "axios";
+import { Link, useSearchParams } from "react-router";
+import { searchDoctors } from "../services/doctorService";
+
+const [searchParams, setSearchParams] = useSearchParams();
+const search = searchParams.get("name") ?? "";        // the URL is now the state
+
+function handleSearchChange(e) {
+  const text = e.target.value;
+  setSearchParams(text ? { name: text } : {}, { replace: true });
+}
+
+// same effect as Part 2: it already depends on [search]
+useEffect(() => {
+  const controller = new AbortController();
+  const timer = setTimeout(async () => {
+    try {
+      const response = await searchDoctors(search, controller.signal);
+      setDoctors(response.data);
+    } catch (err) {
+      if (!axios.isCancel(err)) setError(readError(err));
+    }
+  }, 400);
+  return () => { clearTimeout(timer); controller.abort(); };
+}, [search]);
+
+// JSX
+<input placeholder="Search doctor by first name…" value={search} onChange={handleSearchChange} />
+</script>
+  </div></details>
+  <div class="callout ok"><b class="t">Bonus: filter offices with the URL</b><p>On <code>/offices?free=true</code>, show only offices that no doctor uses (you need doctors and offices, like in Part 2 Ex 5). Add a checkbox "Only free offices" that toggles the parameter. Remember: <code>searchParams.get("free")</code> is the <b>string</b> <code>"true"</code>, not the boolean.</p></div>
+</div>
+</section>
+
+<!-- ===================================================== EX 6 -->
+<section id="ex6">
+<div class="exercise" data-ex="6">
+  <div class="head">
+    <div><h3>Exercise 6 · Patient routes (homework)</h3>
+      <div class="meta"><span class="tag">individual work</span><span class="tag">4 routes</span><span class="tag">reuse Ex 3 + Ex 4</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p>In Part 2 (Ex 7) you built a <code>PatientPage</code>. Now give patients real URLs, using the same patterns as offices and doctors:</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>URL</th><th>Component</th><th>Shows / does</th></tr></thead>
+      <tbody>
+        <tr><td><code>/patients</code></td><td><code>PatientPage</code></td><td>Table. Name links to the detail page. "+ New patient" link. Delete button.</td></tr>
+        <tr><td><code>/patients/new</code></td><td><code>PatientFormPage</code></td><td>Empty form → <span class="m post">POST</span> → navigate to <code>/patients</code> with the message</td></tr>
+        <tr><td><code>/patients/:id/edit</code></td><td><code>PatientFormPage</code></td><td>Pre-filled form → <span class="m put">PUT</span> → navigate back</td></tr>
+        <tr><td><code>/patients/:id</code></td><td><code>PatientDetailPage</code></td><td>Patient info, age, and their appointments (<code>/api/appointments/patient/{id}</code>). Each doctor name links to <code>/doctors/:doctorId</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="steps">
+    <li>Add a "Patients" <code>NavLink</code> in <code>Layout</code>.</li>
+    <li>On <code>DoctorDetailPage</code>, make each patient name a link to <code>/patients/:id</code>. Now you can jump doctor → patient → doctor… and Back takes you through the whole path.</li>
+    <li>Test the errors: <code>/patients/not-a-uuid</code> (400), a deleted patient's URL (404), same SSN twice (409, stays on the form).</li>
+  </ol>
+  <div class="callout warn"><b class="t">Remember</b><p><code>useParams()</code> returns <b>strings</b>. The ids are UUIDs, so it's fine to put them directly in the URL. But if you compare an id from the URL with a number, convert it first.</p></div>
+</div>
+</section>
+
+<!-- ===================================================== EX 7 -->
+<section id="ex7">
+<div class="exercise" data-ex="7">
+  <div class="head">
+    <div><h3>Exercise 7 · Nested tabs in the doctor page (challenge)</h3>
+      <div class="meta"><span class="tag">Outlet inside a page</span><span class="tag">useOutletContext</span><span class="tag">relative links</span></div></div>
+    <label class="done"><input type="checkbox"> Done</label>
+  </div>
+  <p><b>Goal:</b> split <code>DoctorDetailPage</code> into tabs that each have a URL: <code>/doctors/:id</code> shows <b>Profile</b>, <code>/doctors/:id/appointments</code> shows <b>Appointments</b>. The doctor's header (name, office) stays visible on both tabs.</p>
+  <ol class="steps">
+    <li>Nest two child routes under <code>doctors/:id</code>: an <b>index</b> route (<code>DoctorProfile</code>) and <code>appointments</code> (<code>DoctorAppointments</code>).</li>
+    <li><code>DoctorDetailPage</code> keeps loading the doctor, renders the header and two <code>NavLink</code>s, then an <code>&lt;Outlet /&gt;</code>.</li>
+    <li>Use <b>relative</b> links: <code>&lt;NavLink to="" end&gt;Profile&lt;/NavLink&gt;</code> and <code>&lt;NavLink to="appointments"&gt;</code> (no slash = relative to the current route).</li>
+    <li>Share the loaded doctor with the tabs without loading it twice: <code>&lt;Outlet context={{ doctor }} /&gt;</code> and <code>const { doctor } = useOutletContext()</code> in the child.</li>
+    <li><code>DoctorAppointments</code> loads only the appointments, with <code>useEffect(…, [id])</code>. Add a status filter in the query string: <code>/doctors/:id/appointments?status=CONFIRMED</code>.</li>
+  </ol>
+  <details class="solution"><summary>Solution: routes + DoctorDetailPage (shell)</summary><div class="inner">
+<script type="text/plain" class="code" data-lang="jsx" data-title="App.jsx (inside the Layout route)">
+<Route path="doctors/:id" element={<DoctorDetailPage />}>
+  <Route index element={<DoctorProfile />} />
+  <Route path="appointments" element={<DoctorAppointments />} />
+</Route>
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="DoctorDetailPage.jsx (return part)">
+return (
+  <div>
+    <h2>Dr. {doctor.firstName} {doctor.lastName}</h2>
+    <p>Office {doctor.office?.officeNumber ?? "—"}</p>
+    <nav className="menu">
+      <NavLink to="" end>Profile</NavLink>
+      <NavLink to="appointments">Appointments</NavLink>
+    </nav>
+    <Outlet context={{ doctor }} />
+  </div>
+);
+</script>
+<script type="text/plain" class="code" data-lang="jsx" data-title="DoctorAppointments.jsx">
+import { useEffect, useState } from "react";
+import { useParams, useSearchParams, useOutletContext, Link } from "react-router";
+import { getAppointmentsByDoctor } from "../services/appointmentService";
+import { readError } from "../api/clinicApi";
+
+const STATUSES = ["SCHEDULED", "CONFIRMED", "COMPLETED", "CANCELLED"];
+
+function DoctorAppointments() {
+  const { id } = useParams();                 // params of the parent are visible here too
+  const { doctor } = useOutletContext();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const status = searchParams.get("status") ?? "";
+  const [appointments, setAppointments] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    getAppointmentsByDoctor(id)
+      .then((res) => setAppointments(res.data))
+      .catch((err) => setError(readError(err)));
+  }, [id]);
+
+  const shown = status ? appointments.filter((a) => a.status === status) : appointments;
+
+  return (
+    <div>
+      <select value={status} onChange={(e) => setSearchParams(e.target.value ? { status: e.target.value } : {})}>
+        <option value="">All statuses</option>
+        {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+      </select>
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
+      <p>{shown.length} appointment(s) for Dr. {doctor.lastName}</p>
+      <ul>
+        {shown.map((a) => (
+          <li key={a.id}>
+            {a.appointmentDate} · <Link to={`/patients/${a.patient.id}`}>{a.patient.firstName} {a.patient.lastName}</Link> · {a.reason} · <b>{a.status}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default DoctorAppointments;
+</script>
+  </div></details>
+  <div class="callout info"><b class="t">Going further (for curious students)</b><p>React Router also has a <b>data mode</b>: <code>createBrowserRouter([...])</code> + <code>&lt;RouterProvider&gt;</code>, where each route can have a <code>loader</code> that fetches data <i>before</i> the page renders (no <code>useEffect</code>, no loading state in the component). Same ideas as today, organised differently. Try it after you're comfortable with today's version.</p></div>
+</div>
+</section>
+
+<!-- ===================================================== CHEATSHEET -->
+<section id="cheatsheet">
+  <h2><span class="num">★</span> Cheat sheet</h2>
+  <p class="lead">Everything from today on one screen. All imports come from <code>"react-router"</code>.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Piece</th><th>What it does</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;BrowserRouter&gt;</code></td><td>Turns routing on. Once, in <code>main.jsx</code>.</td><td><code>&lt;BrowserRouter&gt;&lt;App /&gt;&lt;/BrowserRouter&gt;</code></td></tr>
+        <tr><td><code>&lt;Routes&gt;</code> / <code>&lt;Route&gt;</code></td><td>URL pattern → component</td><td><code>&lt;Route path="doctors/:id" element={&lt;DoctorDetailPage /&gt;} /&gt;</code></td></tr>
+        <tr><td><code>index</code></td><td>Default child of a parent route</td><td><code>&lt;Route index element={&lt;HomePage /&gt;} /&gt;</code></td></tr>
+        <tr><td><code>path="*"</code></td><td>Catch-all (404)</td><td><code>&lt;Route path="*" element={&lt;NotFoundPage /&gt;} /&gt;</code></td></tr>
+        <tr><td><code>&lt;Link&gt;</code></td><td>Navigation link, no reload</td><td><code>&lt;Link to="/offices/new"&gt;New&lt;/Link&gt;</code></td></tr>
+        <tr><td><code>&lt;NavLink&gt;</code></td><td>Link + <code>active</code> class</td><td><code>&lt;NavLink to="/" end&gt;Home&lt;/NavLink&gt;</code></td></tr>
+        <tr><td><code>&lt;Outlet&gt;</code></td><td>Where a child route renders</td><td><code>&lt;Outlet context={{ doctor }} /&gt;</code></td></tr>
+        <tr><td><code>&lt;Navigate&gt;</code></td><td>Redirect while rendering</td><td><code>&lt;Navigate to="/offices" replace /&gt;</code></td></tr>
+        <tr><td><code>useParams()</code></td><td>Dynamic segments (strings)</td><td><code>const { id } = useParams();</code></td></tr>
+        <tr><td><code>useNavigate()</code></td><td>Navigate from code</td><td><code>navigate("/offices", { state: { message } })</code> · <code>navigate(-1)</code></td></tr>
+        <tr><td><code>useSearchParams()</code></td><td>Read / write <code>?key=value</code></td><td><code>searchParams.get("name")</code> · <code>setSearchParams({ name })</code></td></tr>
+        <tr><td><code>useLocation()</code></td><td>Current URL info + state</td><td><code>location.pathname</code> · <code>location.state?.message</code></td></tr>
+        <tr><td><code>useOutletContext()</code></td><td>Read the parent's <code>Outlet context</code></td><td><code>const { doctor } = useOutletContext();</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Final App.jsx (after Ex 1–5)</h3>
+<script type="text/plain" class="code" data-lang="jsx" data-title="src/App.jsx">
+import { Routes, Route, Navigate } from "react-router";
+import Layout from "./components/Layout";
+import HomePage from "./components/HomePage";
+import OfficePage from "./components/OfficePage";
+import OfficeFormPage from "./components/OfficeFormPage";
+import DoctorPage from "./components/DoctorPage";
+import DoctorDetailPage from "./components/DoctorDetailPage";
+import NotFoundPage from "./components/NotFoundPage";
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<HomePage />} />
+
+        <Route path="offices" element={<OfficePage />} />
+        <Route path="offices/new" element={<OfficeFormPage />} />
+        <Route path="offices/:id/edit" element={<OfficeFormPage />} />
+        <Route path="office" element={<Navigate to="/offices" replace />} />
+
+        <Route path="doctors" element={<DoctorPage />} />
+        <Route path="doctors/:id" element={<DoctorDetailPage />} />
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export default App;
+</script>
+<script type="text/plain" class="code" data-lang="plaintext" data-title="clinic-frontend/src (after today)">
+src/
+├── api/
+│   └── clinicApi.js
+├── services/
+│   ├── officeService.js        ← + getOfficeById (already there)
+│   ├── doctorService.js        ← + getDoctorById
+│   ├── patientService.js
+│   └── appointmentService.js   ← NEW (Ex 3)
+├── components/
+│   ├── Layout.jsx              ← NEW: title + NavLink menu + <Outlet />
+│   ├── HomePage.jsx            ← NEW
+│   ├── NotFoundPage.jsx        ← NEW
+│   ├── OfficePage.jsx          ← list only now
+│   ├── OfficeFormPage.jsx      ← NEW: /offices/new and /offices/:id/edit
+│   ├── DoctorPage.jsx          ← search in the URL
+│   ├── DoctorDetailPage.jsx    ← NEW: /doctors/:id
+│   └── Patient…                ← Ex 6
+├── App.jsx                     ← <Routes> instead of useState
+└── main.jsx                    ← <BrowserRouter>
+</script>
+</section>
+
+<!-- ===================================================== ERRORS -->
+<section id="errors">
+  <h2><span class="num">⚑</span> Common errors &amp; fixes</h2>
+  <p class="lead">Keep this open during the lab. Look at the <b>browser console</b> first: React Router's warnings are usually very clear.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>You see…</th><th>Meaning</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><code>useNavigate() may be used only in the context of a &lt;Router&gt; component</code> (same for <code>useParams</code>, <code>&lt;Link&gt;</code>…)</td><td>No <code>&lt;BrowserRouter&gt;</code> above this component</td><td>Wrap <code>&lt;App /&gt;</code> in <code>main.jsx</code> (Part A).</td></tr>
+        <tr><td><code>Failed to resolve import "react-router-dom"</code></td><td>You installed <code>react-router</code> but import from <code>react-router-dom</code> (or the opposite)</td><td>Use the same package name in <code>npm install</code> and every import.</td></tr>
+        <tr><td>The page flashes white, all state is lost on each click</td><td><code>&lt;a href&gt;</code> = full page reload</td><td>Use <code>&lt;Link to&gt;</code> / <code>&lt;NavLink to&gt;</code>.</td></tr>
+        <tr><td>Menu shows, but the page area is empty</td><td>The layout has no <code>&lt;Outlet /&gt;</code></td><td>Add <code>&lt;Outlet /&gt;</code> where the child should appear.</td></tr>
+        <tr><td><code>No routes matched location "/doctor"</code></td><td>Typo, or no route for that URL</td><td>Check the spelling (<code>doctors</code> plural). Add a <code>path="*"</code> route for a nice 404.</td></tr>
+        <tr><td>Nested route never matches, or warning about an absolute child path</td><td>Child path written with a leading <code>/</code></td><td>Inside a parent route, write <code>path="offices"</code>, not <code>"/offices"</code>.</td></tr>
+        <tr><td>"Home" is always highlighted in the menu</td><td>Every URL starts with <code>/</code></td><td><code>&lt;NavLink to="/" end&gt;</code>.</td></tr>
+        <tr><td><code>useParams()</code> gives <code>{}</code> or <code>undefined</code></td><td>The name in the path and in the code differ (<code>:id</code> vs <code>doctorId</code>), or the component isn't rendered by a route with that param</td><td>Use the same name: <code>path="doctors/:id"</code> ↔ <code>const { id } = useParams()</code>.</td></tr>
+        <tr><td>URL changes to another doctor, but the page shows the old one</td><td>Effect has <code>[]</code>: same component, so it doesn't run again</td><td>Put <code>[id]</code> in the dependency array (Part E).</td></tr>
+        <tr><td><code>GET /api/doctors/undefined</code> → 400 in the Network tab</td><td><code>id</code> was undefined when the request was sent</td><td>Check the param name; on a shared create/edit page, skip the request when <code>!id</code> (Ex 4).</td></tr>
+        <tr><td>Back button has to undo the search letter by letter</td><td>Every <code>setSearchParams</code> adds a history entry</td><td><code>setSearchParams(…, { replace: true })</code>.</td></tr>
+        <tr><td><code>You should call navigate() in a React.useEffect(), not when your component is first rendered</code></td><td><code>navigate()</code> in the component body</td><td>Call it in a handler / effect, or render <code>&lt;Navigate to="…" /&gt;</code>.</td></tr>
+        <tr><td>A filter like <code>?free=true</code> never works</td><td>Query values are <b>strings</b></td><td>Compare with <code>=== "true"</code>, or convert with <code>Number(...)</code>.</td></tr>
+        <tr><td>After deploying, refreshing <code>/doctors/3f2a</code> gives the server's 404</td><td>The server looks for a file at that path. (Vite dev already handles this.)</td><td>Configure the host to send <code>index.html</code> for all paths (SPA fallback / rewrite rule).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== WRAP -->
+<section id="wrap">
+  <h2><span class="num">✓</span> End-of-lesson self-check</h2>
+  <p class="lead">Ask these at the end. Students should answer without looking at the code.</p>
+  <div class="card">
+    <ol class="steps">
+      <li>What three problems of the <code>useState</code> menu does React Router solve?</li>
+      <li>Why must <code>&lt;BrowserRouter&gt;</code> be in <code>main.jsx</code> (above <code>App</code>)?</li>
+      <li>What's the difference between <code>&lt;a href&gt;</code>, <code>&lt;Link&gt;</code>, and <code>&lt;NavLink&gt;</code>?</li>
+      <li>What does <code>&lt;Outlet /&gt;</code> do? What is an <code>index</code> route?</li>
+      <li>On the URL <code>/doctors/3f2a/appointments?status=CONFIRMED</code>, what do <code>useParams()</code> and <code>searchParams.get("status")</code> return?</li>
+      <li>Why does <code>DoctorDetailPage</code>'s effect need <code>[id]</code> and not <code>[]</code>?</li>
+      <li>When do you use <code>&lt;Link&gt;</code>, and when <code>useNavigate()</code>?</li>
+      <li>Give the backend twin of <code>useParams</code> and of <code>useSearchParams</code>.</li>
+      <li>How can one component (<code>OfficeFormPage</code>) serve both <code>/offices/new</code> and <code>/offices/:id/edit</code>? How does it know which mode it's in?</li>
+      <li>We have both <code>patients/new</code> and <code>patients/:id</code>. Which one wins for <code>/patients/new</code>, and why?</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>
+(function(){
+  /* ---------- render code blocks ---------- */
+  const langMap = { jsx: "javascript", js: "javascript", java: "java", bash: "bash", css: "css", plaintext: "plaintext" };
+  document.querySelectorAll('script.code[type="text/plain"]').forEach(function(s){
+    const text = s.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+    const wrap = document.createElement("div");
+    wrap.className = "codeblock";
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const label = document.createElement("span");
+    label.textContent = s.dataset.title || s.dataset.lang || "";
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = "Copy";
+    btn.addEventListener("click", function(){
+      const done = function(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy"; }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      else { fallbackCopy(text); done(); }
+    });
+    bar.append(label, btn);
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.className = "language-" + (langMap[s.dataset.lang] || "plaintext");
+    code.textContent = text;
+    pre.appendChild(code);
+    wrap.append(bar, pre);
+    s.replaceWith(wrap);
+    if (window.hljs) { try { hljs.highlightElement(code); } catch(e){} }
+  });
+  function fallbackCopy(t){
+    const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch(e){} ta.remove();
+  }
+
+  /* ---------- storage helpers ---------- */
+  function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll(".tabs").forEach(function(tabs){
+    const buttons = tabs.querySelectorAll("button[data-target]");
+    function show(id){
+      buttons.forEach(function(b){
+        const on = b.dataset.target === id;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        const panel = document.getElementById(b.dataset.target);
+        if (panel) panel.hidden = !on;
+      });
+      set("router-tab-" + tabs.dataset.tabs, id);
+    }
+    buttons.forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.target); }); });
+    const saved = get("router-tab-" + tabs.dataset.tabs);
+    if (saved && document.getElementById(saved)) show(saved);
+  });
+
+  /* ---------- theme ---------- */
+  const root = document.documentElement;
+  const hlLight = document.getElementById("hl-light"), hlDark = document.getElementById("hl-dark");
+  function isDark(){
+    const t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncHl(){ const d = isDark(); hlDark.disabled = !d; hlLight.disabled = d; }
+  const savedTheme = get("clinic-theme"); if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  syncHl();
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncHl);
+  document.getElementById("btnTheme").addEventListener("click", function(){
+    const next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next); set("clinic-theme", next); syncHl();
+  });
+
+  /* ---------- presenter mode ---------- */
+  const bp = document.getElementById("btnPresenter");
+  if (get("clinic-presenter") === "1") document.body.classList.add("presenter");
+  bp.addEventListener("click", function(){
+    document.body.classList.toggle("presenter");
+    set("clinic-presenter", document.body.classList.contains("presenter") ? "1" : "0");
+  });
+
+  /* ---------- solutions toggle ---------- */
+  const bs = document.getElementById("btnSolutions");
+  let open = false;
+  bs.addEventListener("click", function(){
+    open = !open;
+    document.querySelectorAll("details.solution").forEach(function(d){ d.open = open; });
+    bs.textContent = open ? "🙈 Hide solutions" : "👁 Show solutions";
+  });
+
+  /* ---------- exercise progress ---------- */
+  const exercises = document.querySelectorAll(".exercise[data-ex]");
+  function updateProgress(){
+    const done = document.querySelectorAll(".exercise.is-done").length;
+    document.getElementById("progressBar").style.width = (done / exercises.length * 100) + "%";
+    document.getElementById("progressLabel").textContent = done + " / " + exercises.length + " exercises done";
+  }
+  exercises.forEach(function(ex){
+    const cb = ex.querySelector(".done input");
+    const key = "router-ex-" + ex.dataset.ex;
+    if (get(key) === "1") { cb.checked = true; ex.classList.add("is-done"); }
+    cb.addEventListener("change", function(){
+      ex.classList.toggle("is-done", cb.checked); set(key, cb.checked ? "1" : "0"); updateProgress();
+    });
+  });
+  updateProgress();
+
+  /* ---------- active TOC link ---------- */
+  const links = Array.from(document.querySelectorAll("nav.toc a[href^='#']"));
+  const map = new Map(links.map(function(a){ return [a.getAttribute("href").slice(1), a]; }));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          links.forEach(function(a){ a.classList.remove("active"); });
+          const a = map.get(en.target.id); if (a) a.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---------- route matcher playground ---------- */
+  (function(){
+    const input = document.getElementById("pgInput");
+    if (!input) return;
+    const ROUTES = [
+      { path: "/", index: true, chain: ["Layout", "HomePage"] },
+      { path: "/offices", chain: ["Layout", "OfficePage"] },
+      { path: "/offices/new", chain: ["Layout", "OfficeFormPage"] },
+      { path: "/offices/:id/edit", chain: ["Layout", "OfficeFormPage"] },
+      { path: "/office", chain: ["Layout", "Navigate → /offices"] },
+      { path: "/doctors", chain: ["Layout", "DoctorPage"] },
+      { path: "/doctors/:id", index: true, chain: ["Layout", "DoctorDetailPage", "DoctorProfile (Ex 7)"] },
+      { path: "/doctors/:id/appointments", chain: ["Layout", "DoctorDetailPage", "DoctorAppointments (Ex 7)"] },
+      { path: "/patients", chain: ["Layout", "PatientPage"] },
+      { path: "/patients/new", chain: ["Layout", "PatientFormPage"] },
+      { path: "/patients/:id", chain: ["Layout", "PatientDetailPage"] },
+      { path: "/patients/:id/edit", chain: ["Layout", "PatientFormPage"] },
+      { path: "/*", chain: ["Layout", "NotFoundPage"] }
+    ];
+    // same scoring idea as React Router: static 10, dynamic 3, empty 1, splat -2, index +2
+    ROUTES.forEach(function(r){
+      const segs = r.path.split("/");
+      let score = segs.length;
+      if (segs.indexOf("*") !== -1) score -= 2;
+      if (r.index) score += 2;
+      segs.filter(function(s){ return s !== "*"; }).forEach(function(s){
+        score += s.charAt(0) === ":" ? 3 : (s === "" ? 1 : 10);
+      });
+      r.score = score;
+    });
+    function display(p){ return p === "/*" ? "*" : p; }
+    function match(route, pathname){
+      const pat = route.path.split("/").filter(Boolean);
+      const url = pathname.split("/").filter(Boolean);
+      const params = {};
+      for (let i = 0; i < pat.length; i++){
+        if (pat[i] === "*"){ params["*"] = url.slice(i).join("/"); return params; }
+        if (i >= url.length) return null;
+        if (pat[i].charAt(0) === ":") params[pat[i].slice(1)] = decodeURIComponent(url[i]);
+        else if (pat[i].toLowerCase() !== url[i].toLowerCase()) return null;
+      }
+      return url.length === pat.length ? params : null;
+    }
+    const tbody = document.querySelector("#pgRoutes tbody");
+    ROUTES.forEach(function(r){
+      const tr = document.createElement("tr");
+      [display(r.path) + (r.index ? "  (index)" : ""), r.chain[r.chain.length - 1], String(r.score)].forEach(function(t){
+        const td = document.createElement("td"); td.textContent = t; tr.appendChild(td);
+      });
+      r.row = tr; tbody.appendChild(tr);
+    });
+    const examples = ["/", "/offices", "/offices/new", "/offices/7c1e/edit", "/office", "/doctors?name=je",
+      "/doctors/3f2a-91c4", "/doctors/3f2a-91c4/appointments?status=CONFIRMED", "/patients/new", "/patients/5b0d",
+      "/doctors/3f2a/extra", "/OFFICES/", "/hello"];
+    const ex = document.getElementById("pgExamples");
+    examples.forEach(function(e){
+      const b = document.createElement("button"); b.type = "button"; b.textContent = e;
+      b.addEventListener("click", function(){ input.value = e; run(); });
+      ex.appendChild(b);
+    });
+    const out = document.getElementById("pgResult");
+    function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    function run(){
+      let raw = input.value.trim() || "/";
+      if (raw.charAt(0) !== "/") raw = "/" + raw;
+      const q = raw.indexOf("?");
+      const pathname = q === -1 ? raw : raw.slice(0, q);
+      const search = q === -1 ? "" : raw.slice(q + 1);
+      let best = null; const cands = [];
+      ROUTES.forEach(function(r){
+        r.row.className = "";
+        const p = match(r, pathname);
+        if (p){ cands.push(r); if (!best || r.score > best.score) best = { route: r, params: p, score: r.score }; }
+      });
+      cands.forEach(function(r){ r.row.className = "cand"; });
+      out.textContent = "";
+      if (!best) return;
+      best.route.row.className = "hit";
+      out.appendChild(el("div", "k", "Winning route"));
+      out.appendChild(el("pre", null, 'path="' + display(best.route.path) + '"' + (cands.length > 1 ? "   (beat " + (cands.length - 1) + " other match" + (cands.length > 2 ? "es" : "") + " on score)" : "")));
+      out.appendChild(el("div", "k", "useParams()"));
+      out.appendChild(el("pre", null, JSON.stringify(best.params)));
+      const sp = {};
+      try { new URLSearchParams(search).forEach(function(v, k){ sp[k] = v; }); } catch(e){}
+      out.appendChild(el("div", "k", "searchParams (useSearchParams)"));
+      out.appendChild(el("pre", null, Object.keys(sp).length ? Object.keys(sp).map(function(k){ return 'get("' + k + '") → "' + sp[k] + '"'; }).join("\n") : "(empty)"));
+      out.appendChild(el("div", "k", "Rendered components"));
+      const tree = el("div", "pg-tree"); let parent = tree;
+      best.route.chain.forEach(function(c, i){
+        const box = el("div", null, "<" + c + ">" + (i < best.route.chain.length - 1 ? "  → <Outlet />" : ""));
+        parent.appendChild(box); parent = box;
+      });
+      out.appendChild(tree);
+      out.appendChild(el("div", "pg-legend", "Green row = winner · yellow rows = also matched, lower score"));
+    }
+    input.addEventListener("input", run);
+    run();
+  })();
+})();
+</script>
+</body>
+</html>

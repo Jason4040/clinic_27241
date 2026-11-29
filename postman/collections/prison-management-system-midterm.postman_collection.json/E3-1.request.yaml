@@ -1,0 +1,6 @@
+$kind: http-request
+name: E3
+description: ""
+url: http://localhost:8082/api/visit-notes/all
+method: GET
+order: 50000

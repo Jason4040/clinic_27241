@@ -1,0 +1,6 @@
+$kind: http-request
+name: A2
+description: ""
+url: http://localhost:8082/api/blocks/74d53b16-6e55-4cc0-a951-c495c63c9b2a
+method: GET
+order: 11000

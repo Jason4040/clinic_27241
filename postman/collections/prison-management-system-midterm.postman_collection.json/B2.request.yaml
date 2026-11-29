@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/visits/by-status?status=REQUESTED
+method: GET
+queryParams:
+  status: REQUESTED
+order: 17000

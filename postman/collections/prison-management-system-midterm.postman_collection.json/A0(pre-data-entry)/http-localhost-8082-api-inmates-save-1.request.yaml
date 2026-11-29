@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:8082/api/inmates/save
+description: ""
+url: http://localhost:8082/api/inmates/save
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"firstName\": \"Claire\",\r
+
+    \  \"lastName\": \"Hakizimana\",\r
+
+    \  \"inmateNumber\": \"INM-2026-035\",\r
+
+    \  \"nationalId\": \"1199980012345679\"\r
+
+    }"
+order: 12000

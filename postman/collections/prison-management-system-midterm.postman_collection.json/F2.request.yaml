@@ -1,0 +1,11 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/visits/cancel-day?wardenId=aa01febb-5ac6-4a0d-90db-449c6318fb1a&date=2026-10-28
+method: PATCH
+queryParams:
+  wardenId: aa01febb-5ac6-4a0d-90db-449c6318fb1a
+  date: 2026-10-28
+body:
+  type: json
+  content: ""
+order: 54000

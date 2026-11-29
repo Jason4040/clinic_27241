@@ -1,0 +1,5 @@
+$kind: http-request
+url: http://localhost:8082/api/duties/all
+method: GET
+examples: .resources/A1.resources/examples
+order: 1000

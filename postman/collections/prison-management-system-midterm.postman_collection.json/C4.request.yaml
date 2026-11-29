@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/inmates/of-warden/aa01febb-5ac6-4a0d-90db-449c6318fb1a
+method: GET
+order: 24000

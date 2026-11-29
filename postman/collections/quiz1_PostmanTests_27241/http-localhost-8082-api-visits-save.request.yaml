@@ -1,0 +1,29 @@
+$kind: http-request
+name: http://localhost:8082/api/visits/save
+description: ""
+url: http://localhost:8082/api/visits/save
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"visitDate\": \"2026-11-15\",\r
+
+    \  \"visitorName\": \"Esther Ingabire\",\r
+
+    \  \"relationship\": \"Wife\",\r
+
+    \  \"inmate\": {\r
+
+    \    \"id\": \"78f9f8f4-1d34-4d7c-9b28-7b9135425c58\"\r
+
+    \  },\r
+
+    \  \"warden\": {\r
+
+    \    \"id\": \"{{warden_Jean}}\"\r
+
+    \  }\r
+
+    }"
+order: 4503599627369184

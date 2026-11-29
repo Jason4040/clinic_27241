@@ -1,0 +1,808 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "prison-management-system-midterm.postman_collection",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8082"
+    }
+  ],
+  "paths": {
+    "/api/duties/save": {
+      "post": {
+        "summary": "saving duties",
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/blocks/all": {
+      "get": {
+        "summary": "New Request",
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ]
+      }
+    },
+    "/api/blocks/save": {
+      "post": {
+        "summary": "http://localhost:8082/api/blocks/save",
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "blockNumber": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "blockNumber": 2,
+                "name": "Block B"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/duties/all": {
+      "get": {
+        "summary": "http://localhost:8082/api/duties/all",
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ]
+      }
+    },
+    "/api/wardens/save": {
+      "post": {
+        "summary": "http://localhost:8082/api/wardens/save",
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  },
+                  "badgeNumber": {
+                    "type": "string"
+                  },
+                  "block": {
+                    "type": "object",
+                    "properties": {
+                      "blockNumber": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "duties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "firstName": "Jean",
+                "lastName": "Habimana",
+                "badgeNumber": "BDG-001",
+                "block": {
+                  "blockNumber": 1
+                },
+                "duties": [
+                  {
+                    "id": "97fa976b-06de-47d0-8b91-f2aec0885d73"
+                  },
+                  {
+                    "id": "fa2bab52-0bdc-44af-858d-517d1fd47c50"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inmates/save": {
+      "post": {
+        "summary": "http://localhost:8082/api/inmates/save",
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  },
+                  "inmateNumber": {
+                    "type": "string"
+                  },
+                  "nationalId": {
+                    "type": "string",
+                    "format": "utc-millisec"
+                  }
+                }
+              },
+              "example": {
+                "firstName": "Patrick",
+                "lastName": "Hakizimana",
+                "inmateNumber": "INM-2026-034",
+                "nationalId": "1199880012345678"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visits/save": {
+      "post": {
+        "summary": "http://localhost:8082/api/visits/save",
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "visitDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "visitorName": {
+                    "type": "string"
+                  },
+                  "relationship": {
+                    "type": "string"
+                  },
+                  "inmate": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "warden": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "visitDate": "2026-10-28",
+                "visitorName": "Mary Uwimana",
+                "relationship": "Mother",
+                "inmate": {
+                  "id": "78f9f8f4-1d34-4d7c-9b28-7b9135425c58"
+                },
+                "warden": {
+                  "id": "aa01febb-5ac6-4a0d-90db-449c6318fb1a"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visits/edfddaf0-95d4-451b-9c1e-e33723954216/status": {
+      "patch": {
+        "summary": "http://localhost:8082/api/visits/{{visit_AnitaMukamana}}/status",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "APPROVED"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ]
+      }
+    },
+    "/api/visits/39a0c31d-0c66-4073-9f09-fc6145a317d5/status": {
+      "patch": {
+        "summary": "http://localhost:8082/api/visits/39a0c31d-0c66-4073-9f09-fc6145a317d5/status",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "DENIED"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "A0(pre-data-entry)"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wardens/all": {
+      "get": {
+        "summary": "A1",
+        "responses": {}
+      }
+    },
+    "/api/duties/e3340881-58fe-4b14-9b3b-4620056b0efc": {
+      "get": {
+        "summary": "A2",
+        "responses": {}
+      }
+    },
+    "/api/duties/delete/4062647a-0f24-4fc7-be24-cbe5c710852c": {
+      "delete": {
+        "summary": "A2",
+        "responses": {}
+      }
+    },
+    "/api/duties/update/e3340881-58fe-4b14-9b3b-4620056b0efc": {
+      "put": {
+        "summary": "A2",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Temp Duty Updated"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/blocks/74d53b16-6e55-4cc0-a951-c495c63c9b2a": {
+      "get": {
+        "summary": "A2",
+        "responses": {}
+      }
+    },
+    "/api/blocks/74d53b16-6e55-4cc0-a951-c495c63c9b2": {
+      "get": {
+        "summary": "A2",
+        "responses": {}
+      }
+    },
+    "/api/blocks/update/74d53b16-6e55-4cc0-a951-c495c63c9b2a": {
+      "put": {
+        "summary": "A2",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "blockNumber": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "blockNumber": 9,
+                "name": "Temp Block updated"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/blocks/delete/74d53b16-6e55-4cc0-a951-c495c63c9b2a": {
+      "delete": {
+        "summary": "A2",
+        "responses": {}
+      }
+    },
+    "/api/inmates/by-last-name": {
+      "get": {
+        "summary": "B1",
+        "parameters": [
+          {
+            "name": "lastName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "HAKIZIMANA"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/api/visits/by-status": {
+      "get": {
+        "summary": "B2",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "REQUESTED"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/api/visits/between": {
+      "get": {
+        "summary": "B3",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-10-01"
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-10-31"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/api/wardens/by-duty": {
+      "get": {
+        "summary": "C1",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "esc"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/api/blocks/free": {
+      "get": {
+        "summary": "C2",
+        "responses": {}
+      }
+    },
+    "/api/duties/unused": {
+      "get": {
+        "summary": "C3",
+        "responses": {}
+      }
+    },
+    "/api/inmates/of-warden/aa01febb-5ac6-4a0d-90db-449c6318fb1a": {
+      "get": {
+        "summary": "C4",
+        "responses": {}
+      }
+    },
+    "/api/inmates/of-warden/aa01febb-5ac6-4a0d-90db-449c6318fb1": {
+      "get": {
+        "summary": "C4",
+        "responses": {}
+      }
+    },
+    "/api/visits/all": {
+      "get": {
+        "summary": "D1",
+        "responses": {}
+      }
+    },
+    "/api/visits/84cf0c0a-cbf9-4680-a7c3-57805202bf6/status": {
+      "patch": {
+        "summary": "D2",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "APPROVED"
+          }
+        ],
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visits/e3a10d2a-2382-4257-bfeb-1e34658f55bc/status": {
+      "patch": {
+        "summary": "D2",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "REQUESTED"
+          }
+        ],
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visits/84cf0c0a-cbf9-4680-a7c3-57805202bf6f/status": {
+      "patch": {
+        "summary": "D2",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "APPROVED"
+          }
+        ],
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visits/update/84cf0c0a-cbf9-4680-a7c3-57805202bf6f": {
+      "put": {
+        "summary": "D2",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "relationship": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "relationship": "Neighbour",
+                "status": "CONDUCTED"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visits/84cf0c0a-cbf9-4680-a7c3-57805202bf6f": {
+      "get": {
+        "summary": "D2",
+        "responses": {}
+      }
+    },
+    "/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478c/duties/fa2bab52-0bdc-44af-858d-517d1fd47c50": {
+      "put": {
+        "summary": "D3",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478cb/duties/fa2bab52-0bdc-44af-858d-517d1fd47c5": {
+      "put": {
+        "summary": "D3",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478cb/duties/fa2bab52-0bdc-44af-858d-517d1fd47c50": {
+      "put": {
+        "summary": "D3",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478cb": {
+      "get": {
+        "summary": "D3",
+        "responses": {}
+      }
+    },
+    "/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478cb/block": {
+      "patch": {
+        "summary": "D4",
+        "parameters": [
+          {
+            "name": "blockNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 99
+          }
+        ],
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visit-notes/save": {
+      "post": {
+        "summary": "E1",
+        "parameters": [
+          {
+            "name": "visitId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "54f007fa-1302-49e7-8183-b13cab913c1"
+          }
+        ],
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string"
+                  },
+                  "observation": {
+                    "type": "string"
+                  },
+                  "durationMinutes": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "subject": "Family visit",
+                "observation": "No prohibited items found",
+                "durationMinutes": 30
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visit-notes/inmate/INM-0000": {
+      "get": {
+        "summary": "E2",
+        "responses": {}
+      }
+    },
+    "/api/visits/delete/e3a10d2a-2382-4257-bfeb-1e34658f55bc": {
+      "delete": {
+        "summary": "E3",
+        "responses": {}
+      }
+    },
+    "/api/visit-notes/all": {
+      "get": {
+        "summary": "E3",
+        "responses": {}
+      }
+    },
+    "/api/visit-notes/delete/9100dc77-3abe-440f-8049-12e478985f3b": {
+      "delete": {
+        "summary": "E3",
+        "responses": {}
+      }
+    },
+    "/api/visits/delete/84cf0c0a-cbf9-4680-a7c3-57805202bf6f": {
+      "delete": {
+        "summary": "E3",
+        "responses": {}
+      }
+    },
+    "/api/visits/stats/by-status": {
+      "get": {
+        "summary": "F1",
+        "responses": {}
+      }
+    },
+    "/api/visits/cancel-day": {
+      "patch": {
+        "summary": "F2",
+        "parameters": [
+          {
+            "name": "wardenId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "aa01febb-5ac6-4a0d-90db-449c6318fb1a"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-10-28"
+          }
+        ],
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/summary": {
+      "get": {
+        "summary": "Bonus1",
+        "responses": {}
+      }
+    },
+    "/api/visits/page": {
+      "get": {
+        "summary": "Bonus2",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 0
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 5
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "visitDate,desc"
+          }
+        ],
+        "responses": {}
+      }
+    }
+  }
+}

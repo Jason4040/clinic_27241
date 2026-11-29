@@ -1,0 +1,6 @@
+$kind: http-request
+name: A2
+description: ""
+url: http://localhost:8082/api/duties/delete/4062647a-0f24-4fc7-be24-cbe5c710852c
+method: DELETE
+order: 7000

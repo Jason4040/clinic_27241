@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8082/api/blocks/save
+description: ""
+url: http://localhost:8082/api/blocks/save
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"blockNumber\": 2,\r
+
+    \  \"name\": \"Block B\"\r
+
+    }"
+order: 4000

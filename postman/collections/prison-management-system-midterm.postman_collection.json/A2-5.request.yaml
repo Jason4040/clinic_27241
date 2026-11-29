@@ -1,0 +1,15 @@
+$kind: http-request
+name: A2
+description: ""
+url: http://localhost:8082/api/blocks/save
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"blockNumber\": 9,\r
+
+    \  \"name\": \"Temp Block\"\r
+
+    }"
+order: 9000

@@ -1,0 +1,13 @@
+$kind: http-request
+name: A2
+description: ""
+url: http://localhost:8082/api/duties/update/e3340881-58fe-4b14-9b3b-4620056b0efc
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Temp Duty Updated\"\r
+
+    }"
+order: 8000

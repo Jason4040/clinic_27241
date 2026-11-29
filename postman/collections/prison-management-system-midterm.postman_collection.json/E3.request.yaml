@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/visits/delete/e3a10d2a-2382-4257-bfeb-1e34658f55bc
+method: DELETE
+order: 49000

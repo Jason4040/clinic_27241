@@ -1,0 +1,11 @@
+$kind: http-request
+name: D2
+description: ""
+url: http://localhost:8082/api/visits/39a0c31d-0c66-4073-9f09-fc6145a317d5/status?status=APPROVED
+method: PATCH
+queryParams:
+  status: APPROVED
+body:
+  type: json
+  content: ""
+order: 32000

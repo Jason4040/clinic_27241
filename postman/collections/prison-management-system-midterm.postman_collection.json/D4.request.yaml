@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478cb/block?blockNumber=99
+method: PATCH
+queryParams:
+  blockNumber: "99"
+body:
+  type: json
+  content: ""
+order: 40000

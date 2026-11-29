@@ -1,0 +1,6 @@
+$kind: http-request
+name: A1
+url: http://localhost:8082/api/wardens/all
+method: GET
+examples: .resources/A1-1.resources/examples
+order: 3000

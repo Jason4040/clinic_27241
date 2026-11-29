@@ -1,0 +1,8 @@
+$kind: http-request
+name: B2
+description: ""
+url: http://localhost:8082/api/visits/by-status?status=FLY
+method: GET
+queryParams:
+  status: FLY
+order: 18000

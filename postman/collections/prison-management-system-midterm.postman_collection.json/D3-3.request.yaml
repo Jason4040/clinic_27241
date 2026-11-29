@@ -1,0 +1,6 @@
+$kind: http-request
+name: D3
+description: ""
+url: http://localhost:8082/api/wardens/a24449c7-c767-4546-8dad-d2bbb23478cb
+method: GET
+order: 39000

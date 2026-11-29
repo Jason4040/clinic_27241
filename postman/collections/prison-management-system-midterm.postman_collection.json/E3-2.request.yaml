@@ -1,0 +1,6 @@
+$kind: http-request
+name: E3
+description: ""
+url: http://localhost:8082/api/visit-notes/delete/9100dc77-3abe-440f-8049-12e478985f3b
+method: DELETE
+order: 51000

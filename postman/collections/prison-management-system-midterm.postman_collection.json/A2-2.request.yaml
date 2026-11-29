@@ -1,0 +1,6 @@
+$kind: http-request
+name: A2
+description: ""
+url: http://localhost:8082/api/duties/e3340881-58fe-4b14-9b3b-4620056b0efc
+method: GET
+order: 6000

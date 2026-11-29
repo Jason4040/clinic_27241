@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/duties/save
+method: POST
+body:
+  type: json
+  content: "{\r\n  \"name\": \"Temp Duty\"\r\n}"
+order: 4000

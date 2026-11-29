@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/visits/stats/by-status
+method: GET
+order: 53000
